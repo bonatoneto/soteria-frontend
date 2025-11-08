@@ -1,6 +1,6 @@
 "use client";
 import { useDividers } from "@/contexts/DividersContext";
-import { ReactNode, useEffect, useRef } from "react";
+import { ElementType, ReactNode, useEffect, useRef } from "react";
 
 type Variant = "primary" | "secondary";
 
@@ -9,6 +9,7 @@ interface SectionProps {
   variant?: Variant;
   className?: string;
   id?: string;
+  as?: ElementType;
 }
 
 export default function Section({
@@ -16,6 +17,7 @@ export default function Section({
   variant = "primary",
   className = "snap",
   id,
+  as: Component = "section",
 }: SectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { setVariant } = useDividers();
@@ -45,8 +47,8 @@ export default function Section({
   }, [variant, setVariant]);
 
   return (
-    <section ref={sectionRef} className={className} id={id}>
+    <Component ref={sectionRef} className={className} id={id}>
       {children}
-    </section>
+    </Component>
   );
 }

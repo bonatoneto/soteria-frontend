@@ -17,5 +17,60 @@ export const MOCK_CLIENTS: ClientApresentationProps[] = [
     segment: "Assistência familiar",
     description:
       "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, operava com dados fragmentados entre vendas e atendimento, impactando diretamente na tomada de decisões estratégicas e limitando o potencial do time comercial. Conduzimos um projeto de transformação digital que resultou em um aumento de 77% na produtividade dos consultores  e na geração de inteligência estratégica em todo o ciclo de relacionamento.",
+  },
+];
+
+export const MOCK_DRIVE = [
+  {
+    uid: "human-first",
+    title: "Human-First",
+    text: "Para nós, as pessoas são o ponto de partida e o destino de tudo o que fazemos. Por isso, entendemos suas necessidades e desenvolvemos soluções que impactam tanto suas vidas quanto os negócios.",
+  },
+  {
+    uid: "t-shape-strategy",
+    title: "T-Shape Strategy",
+    text: "Somente unindo visão sistêmica e profundidade é possível descobrir os reais problemas e combinar os elementos certos para construir soluções que criem novas e melhores realidades.",
+  },
+  {
+    uid: "tech-dna",
+    title: "Tech DNA",
+    text: "Para que as empresas alcancem o próximo nível de maturidade, a estratégia deve ser pensada de forma digital. Para nós, a tecnologia não é apenas uma ferramenta, mas uma visão de mundo.",
+  },
+  {
+    uid: "craft-solutions",
+    title: "Craft Solutions",
+    text: "Se cada contexto é único, cada solução deve ser cuidadosamente elaborada sob medida, como em uma alfaiataria. Grandes resultados são fruto da soma dos pequenos detalhes."
+  },
+  {
+    uid: "results-oriented",
+    title: "Results Oriented",
+    text: "Nosso modelo de negócio foi projetado com um único objetivo: otimizar ao máximo os resultados. Para isso, equilibramos eficiência e inovação, considerando tanto o presente quanto o futuro dos negócios."
   }
-]
+];
+
+export const MOCK_TESTIMONIALS = [
+  {
+    id: 1,
+    text: "Revitalizar o relacionamento com o cliente exige mais do que um discurso: é preciso traduzir o estratégico em práticas operacionais do dia a dia. O modelo da Soteria aborda exatamente esse desafio e entrega valor real através da orquestração entre estratégia, cultura e tecnologia, evitando o 'vazamento de valor' presente em outras abordagens.",
+    author: "Douglas Granitz",
+    role: "Presidente na Hilton International Industries – USA"
+  },
+  {
+    id: 2,
+    text: "A parceria com a Soteria transformou completamente nossa operação. A implementação foi rápida e os resultados superaram nossas expectativas. A equipe demonstrou profundo conhecimento técnico e uma capacidade impressionante de traduzir necessidades de negócio em soluções práticas.",
+    author: "Maria Silva",
+    role: "Diretora de Operações na Tech Innovations"
+  },
+  {
+    id: 3,
+    text: "O que mais nos impressionou foi a abordagem centrada no ser humano. A Soteria não apenas entregou tecnologia, mas transformou a cultura da nossa organização. Os resultados em produtividade e satisfação da equipe foram além do esperado.",
+    author: "Carlos Mendes",
+    role: "CEO na Future Retail Group"
+  },
+  {
+    id: 4,
+    text: "Trabalhar com a Soteria foi uma experiência única. A combinação de visão estratégica com execução impecável nos permitiu alcançar resultados que pareciam impossíveis. Recomendo fortemente para qualquer empresa que busca transformação real.",
+    author: "Ana Paula Costa",
+    role: "VP de Marketing na Global Solutions"
+  }
+];

@@ -1,8 +1,9 @@
 "use client";
 
 import { useDividers } from "@/contexts/DividersContext";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { ReactNode } from "react";
+import { ReactNode, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
 type GridItemProps = {
@@ -32,6 +33,11 @@ const variantStyles = {
   secondary: "text-basic-gray-02",
 };
 
+const variantColors = {
+  primary: "#C6C4C4",
+  secondary: "#737373",
+};
+
 export function GridItem({
   children,
   colStart,
@@ -43,6 +49,8 @@ export function GridItem({
   className = "",
 }: GridItemProps) {
   const { variant } = useDividers();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   const gridStyle: React.CSSProperties = {
     ...(colStart && colSpan && { gridColumn: `${colStart} / span ${colSpan}` }),
@@ -64,10 +72,19 @@ export function GridItem({
     className
   );
 
+  const targetColor = variantColors[variant];
+
   return (
-    <div className={mergedClasses} style={gridStyle}>
+    <motion.div
+      ref={ref}
+      className={mergedClasses}
+      style={gridStyle}
+      initial={{ color: "#C6C4C4" }}
+      animate={isInView ? { color: targetColor } : { color: "#C6C4C4" }}
+      transition={{ duration: 1.0, ease: "easeInOut" }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -87,8 +104,9 @@ export default function GridContainer({
         <>
           {coverType === "video" ? (
             <video
-              className="absolute inset-0 object-cover opacity-30 w-full h-full"
+              className="absolute inset-0 object-cover w-full h-full"
               src={cover}
+              style={{ opacity: coverOpacity ?? 1 }}
               autoPlay
               loop
               muted
@@ -96,7 +114,7 @@ export default function GridContainer({
           ) : (
             <Image
               className="object-cover w-full h-full"
-              style={{ opacity: coverOpacity ?? 0.3 }}
+              style={{ opacity: coverOpacity ?? 1 }}
               src={cover}
               alt="Background Cases"
               fill

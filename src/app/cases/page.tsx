@@ -1,10 +1,8 @@
 'use client'
 
 import CasePreview from "@/components/CasesPreview/CasePreview";
-import FooterComponent from "@/components/Footer";
 import AnimatedMenu from "@/components/Menu";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
-import Link from "next/link";
 
 const CASES = [
   {

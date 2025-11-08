@@ -2,8 +2,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Image from "next/image";
-import CloseButton from "../../../public/Close-button.png";
-import MenuButton from "../../../public/Menu-button.png";
+import CloseButton from "../../../public/assets/icons/Close-button.png";
+import MenuButton from "../../../public/assets/icons/Menu-button.png";
 
 export default function AnimatedMenu() {
   const [isActive, setIsActive] = useState(false);

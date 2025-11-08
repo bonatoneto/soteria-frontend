@@ -1,5 +1,4 @@
 import DividersLayout from "@/components/DividersLayout";
-import SmoothScroll from "@/components/SmoothScroll";
 import { DividersProvider } from "@/contexts/DividersContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -36,7 +35,7 @@ export default function RootLayout({
             middleLabel="the transition"
             bottomLabel="to the future"
           >
-            <SmoothScroll>{children}</SmoothScroll>
+            {children}
           </DividersLayout>
         </DividersProvider>
       </body>

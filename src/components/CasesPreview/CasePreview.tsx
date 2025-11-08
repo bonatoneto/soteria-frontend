@@ -48,7 +48,6 @@ export default function CasePreview({
           </p>
         </GridContainer>
 
-        {/* View component that follows cursor */}
         <div
           className="pointer-events-none absolute z-50"
           style={{

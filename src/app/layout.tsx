@@ -1,3 +1,6 @@
+import DividersLayout from "@/components/DividersLayout";
+import SmoothScroll from "@/components/SmoothScroll";
+import { DividersProvider } from "@/contexts/DividersContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -23,11 +26,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`font-primary ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <DividersProvider>
+          <DividersLayout
+            topLabel="orchestrating"
+            middleLabel="the transition"
+            bottomLabel="to the future"
+          >
+            <SmoothScroll>{children}</SmoothScroll>
+          </DividersLayout>
+        </DividersProvider>
       </body>
     </html>
   );

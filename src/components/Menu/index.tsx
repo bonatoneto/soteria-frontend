@@ -1,18 +1,33 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import { useMenu } from "@/contexts/MenuContext";
 import { gsap } from "gsap";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import CloseButton from "../../../public/assets/icons/Close-button.png";
 import MenuButton from "../../../public/assets/icons/Menu-button.png";
 
 export default function AnimatedMenu() {
   const [isActive, setIsActive] = useState(false);
+  const { setIsMenuOpen } = useMenu();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const itemsRef = useRef<(HTMLParagraphElement | null)[]>([]);
   const leftRef = useRef<(HTMLParagraphElement | null)[]>([]);
+  const hasOpenedOnce = useRef(false);
+
+  // Inicializa o painel fora da tela
+  useEffect(() => {
+    if (panelRef.current) {
+      gsap.set(panelRef.current, { xPercent: 100 });
+    }
+  }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(isActive);
+  }, [isActive, setIsMenuOpen]);
 
   useEffect(() => {
     if (isActive) {
+      hasOpenedOnce.current = true;
       const tl = gsap.timeline();
 
       // abre o painel
@@ -50,26 +65,50 @@ export default function AnimatedMenu() {
         },
         "-=0.5"
       );
-    } else {
-      // animação de fechamento
+    } else if (hasOpenedOnce.current) {
+      // animação de fechamento - inverso da abertura
+      // só executa se o menu já foi aberto pelo menos uma vez
       const tl = gsap.timeline();
-      const items = itemsRef.current.filter(Boolean);
 
-      if (items.length > 0) {
-        tl.to(items, {
-          y: 60,
+      // Filtra elementos válidos
+      const leftItems = leftRef.current.filter(Boolean);
+      const rightItems = itemsRef.current.filter(Boolean);
+
+      // anima opções de idioma (primeiro a sair)
+      if (leftItems.length > 0) {
+        tl.to(leftItems, {
+          y: 40,
           opacity: 0,
-          duration: 0.3,
-          ease: "power3.in",
-          stagger: 0.05,
+          duration: 0.6,
+          ease: "power2.in",
+          stagger: 0.1,
         });
       }
 
-      tl.to(
-        panelRef.current,
-        { xPercent: 100, duration: 0.4, ease: "power3.in" },
-        "-=0.2"
-      );
+      // anima links da direita (segundo a sair)
+      if (rightItems.length > 0) {
+        tl.to(
+          rightItems,
+          {
+            y: 60,
+            opacity: 0,
+            rotate: 5,
+            duration: 0.8,
+            ease: "power4.in",
+            stagger: 0.08,
+          },
+          leftItems.length > 0 ? "-=0.4" : 0
+        );
+      }
+
+      // fecha o painel (último)
+      if (panelRef.current) {
+        tl.to(
+          panelRef.current,
+          { xPercent: 100, duration: 0.6, ease: "power4.in" },
+          rightItems.length > 0 || leftItems.length > 0 ? "-=0.5" : 0
+        );
+      }
     }
   }, [isActive]);
 
@@ -78,58 +117,61 @@ export default function AnimatedMenu() {
       {!isActive && (
         <div
           onClick={() => setIsActive(true)}
-          className="fixed top-14 right-12 cursor-pointer z-[1000]"
+          className="fixed top-14 right-12 cursor-pointer z-1000"
         >
           <Image src={MenuButton} width={48} height={48} alt="menu" />
         </div>
       )}
 
-      {isActive && (
-        <div
-          ref={panelRef}
-          className="fixed inset-0 bg-[#737373] flex flex-col justify-between px-12 py-24 z-[999] overflow-hidden"
-        >
-          {/* Botão fechar */}
+      <div
+        ref={panelRef}
+        className="fixed inset-0 bg-[#737373] flex flex-col justify-between px-12 py-24 z-999 overflow-hidden"
+        style={{
+          pointerEvents: isActive ? "auto" : "none",
+        }}
+      >
+        {/* Botão fechar */}
+        {isActive && (
           <div
             onClick={() => setIsActive(false)}
             className="fixed top-14 right-12 cursor-pointer z-1000"
           >
             <Image src={CloseButton} width={32} height={32} alt="close" />
           </div>
+        )}
 
-          {/* Idiomas */}
-          <div className="flex flex-col gap-1 absolute top-[68px] left-12">
-            {["português", "english"].map((lang, i) => (
-              <p
-                key={lang}
-                ref={(el) => {
-                  leftRef.current[i] = el;
-                }}
-                className={`text-[20px] h-10 ${
-                  i === 1 ? "text-[#464646]" : "text-black"
-                }`}
-              >
-                {lang}
-              </p>
-            ))}
-          </div>
-
-          {/* Links principais */}
-          <div className="flex flex-col items-end gap-2 absolute right-40 bottom-24">
-            {["Home", "Cases", "Quem somos", "Contato"].map((txt, i) => (
-              <p
-                key={txt}
-                ref={(el) => {
-                  itemsRef.current[i] = el;
-                }}
-                className="text-[80px] leading-[101px] text-black border-b border-black text-right cursor-pointer transition-colors duration-300 hover:text-[#c6c4c4] hover:border-[#c6c4c4]"
-              >
-                {txt}
-              </p>
-            ))}
-          </div>
+        {/* Idiomas */}
+        <div className="flex flex-col gap-1 absolute top-[68px] left-12">
+          {["português", "english"].map((lang, i) => (
+            <p
+              key={lang}
+              ref={(el) => {
+                leftRef.current[i] = el;
+              }}
+              className={`text-[20px] h-10 ${
+                i === 1 ? "text-[#464646]" : "text-black"
+              }`}
+            >
+              {lang}
+            </p>
+          ))}
         </div>
-      )}
+
+        {/* Links principais */}
+        <div className="flex flex-col items-end gap-2 absolute right-40 bottom-24">
+          {["Home", "Cases", "Quem somos", "Contato"].map((txt, i) => (
+            <p
+              key={txt}
+              ref={(el) => {
+                itemsRef.current[i] = el;
+              }}
+              className="text-[80px] leading-[101px] text-black border-b border-black text-right cursor-pointer transition-colors duration-300 hover:text-[#c6c4c4] hover:border-[#c6c4c4]"
+            >
+              {txt}
+            </p>
+          ))}
+        </div>
+      </div>
     </>
   );
 }

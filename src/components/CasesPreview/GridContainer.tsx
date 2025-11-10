@@ -99,7 +99,7 @@ export default function GridContainer({
   coverOpacity
 }: GridContainerProps) {
   return (
-    <div className="relative w-full min-h-dvh h-screen overflow-hidden">
+    <div className="relative w-full min-h-dvh h-screen overflow-hidden bg-black">
       {cover && (
         <>
           {coverType === "video" ? (

@@ -5,99 +5,177 @@ import { ReactNode, useEffect, useRef, useState } from 'react'
 
 interface OpacityTransitionCasesProps {
   children: ReactNode[]
+  onReachEnd?: () => void
+  onLeaveEnd?: () => void
 }
 
-export default function OpacityTransitionCases({ children }: OpacityTransitionCasesProps) {
+export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEnd }: OpacityTransitionCasesProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const isTransitioning = useRef(false)
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null)
+  const touchStartY = useRef(0)
+  const touchEndY = useRef(0)
+  const isAtEnd = useRef(false)
 
   useEffect(() => {
     if (!containerRef.current) return
 
-    const handleWheel = async (e: WheelEvent) => {
+    const handleWheel = (e: WheelEvent) => {
       e.preventDefault()
 
-      if (isTransitioning.current) return
+      // Limpa timeout anterior
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current)
+      }
 
-      const direction = e.deltaY > 0 ? 1 : -1
-      const nextIndex = currentIndex + direction
+      // Debounce reduzido para resposta mais rápida
+      scrollTimeout.current = setTimeout(() => {
+        if (isTransitioning.current) return
 
-      if (nextIndex >= 0 && nextIndex < children.length) {
-        isTransitioning.current = true
+        const direction = e.deltaY > 0 ? 1 : -1
+        transitionToIndex(direction)
+      }, 30) // Debounce reduzido de 50ms para 30ms
+    }
 
-        // Pega os elementos atual e próximo
-        const elements = containerRef.current?.children
-        const currentElement = elements[currentIndex]
-        const nextElement = elements[nextIndex]
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY.current = e.touches[0].clientY
+    }
 
-        // Seleciona os textos dos elementos
-        const nextTexts = nextElement.querySelectorAll('h1, h2, h3, p, .text-content')
-        const currentTexts = currentElement.querySelectorAll('h1, h2, h3, p, .text-content')
+    const handleTouchMove = (e: TouchEvent) => {
+      e.preventDefault()
+    }
 
-        // Configura o próximo elemento e seus textos
-        gsap.set(nextElement, {
-          opacity: 0,
-          display: 'block',
-          zIndex: 2
-        })
+    const handleTouchEnd = (e: TouchEvent) => {
+      touchEndY.current = e.changedTouches[0].clientY
 
-        gsap.set(nextTexts, {
+      const deltaY = touchStartY.current - touchEndY.current
+      const minSwipeDistance = 50 // Distância mínima para considerar um swipe
+
+      if (Math.abs(deltaY) > minSwipeDistance) {
+        if (isTransitioning.current) return
+
+        // Swipe para cima = próximo case, swipe para baixo = case anterior
+        const direction = deltaY > 0 ? 1 : -1
+        transitionToIndex(direction)
+      }
+    }
+
+    const transitionToIndex = (direction: number) => {
+      let nextIndex = currentIndex + direction
+
+      // Para no primeiro case
+      if (nextIndex < 0) {
+        nextIndex = 0
+        isTransitioning.current = false
+        return
+      }
+
+      // Tentando avançar do último case para o footer
+      if (nextIndex >= children.length) {
+        if (currentIndex === children.length - 1) {
+          // Sempre que tenta avançar do último case, vai para o footer
+          isAtEnd.current = true
+          onReachEnd?.()
+        }
+        isTransitioning.current = false
+        return
+      }
+
+      // Se estava no footer e voltou para os cases
+      if (isAtEnd.current) {
+        isAtEnd.current = false
+        onLeaveEnd?.()
+      }
+
+      isTransitioning.current = true
+
+      // Pega os elementos atual e próximo
+      const elements = containerRef.current?.children
+      if (!elements) return
+
+      const currentElement = elements[currentIndex] as HTMLElement
+      const nextElement = elements[nextIndex] as HTMLElement
+
+      // Seleciona os textos dos elementos
+      const nextTexts = nextElement.querySelectorAll('h1, h2, h3, p, .text-content')
+      const currentTexts = currentElement.querySelectorAll('h1, h2, h3, p, .text-content')
+
+      gsap.set(nextElement, {
+        opacity: 0,
+        visibility: 'visible',
+        zIndex: 2
+      })
+
+      gsap.set(nextTexts, {
+        scale: 0.85,
+        opacity: 0,
+        y: 20
+      })
+
+      // Anima a saída e entrada simultaneamente com duração reduzida
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          // Limpa o elemento anterior
+          gsap.set(currentElement, {
+            visibility: 'hidden',
+            zIndex: 1
+          })
+
+          setCurrentIndex(nextIndex)
+
+          // Delay reduzido para permitir nova transição mais rápido
+          setTimeout(() => {
+            isTransitioning.current = false
+          }, 0)
+        }
+      })
+
+      timeline
+        .to(currentTexts, {
           scale: 0.85,
           opacity: 0,
-          y: 20
-        })
-
-        // Anima a saída e entrada simultaneamente
-        await Promise.all([
-          // Saída do elemento atual
-          gsap.to(currentTexts, {
-            scale: 0.85,
-            opacity: 0,
-            y: -20,
-            duration: 0.8,
-            ease: 'power2.inOut',
-            stagger: 0.05
-          }),
-          gsap.to(currentElement, {
-            opacity: 0,
-            duration: 0.8,
-            ease: 'power2.inOut'
-          }),
-          // Entrada do próximo elemento
-          gsap.to(nextElement, {
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power2.inOut'
-          }),
-          gsap.to(nextTexts, {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.05,
-            ease: 'power2.out'
-          })
-        ])
-
-        // Limpa o elemento anterior
-        gsap.set(currentElement, {
-          display: 'none',
-          zIndex: 1
-        })
-
-        setCurrentIndex(nextIndex)
-        isTransitioning.current = false
-      }
+          y: -20,
+          duration: 1,
+          ease: 'power2.inOut',
+          stagger: 0.5
+        }, 0)
+        .to(currentElement, {
+          opacity: 0,
+          duration: 1,
+          ease: 'power2.inOut'
+        }, 0)
+        .to(nextElement, {
+          opacity: 1,
+          duration: 1,
+          ease: 'power2.inOut'
+        }, 0)
+        .to(nextTexts, {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          stagger: 0.5,
+          ease: 'power2.out'
+        }, 0)
     }
 
     const container = containerRef.current
     container.addEventListener('wheel', handleWheel, { passive: false })
+    container.addEventListener('touchstart', handleTouchStart, { passive: false })
+    container.addEventListener('touchmove', handleTouchMove, { passive: false })
+    container.addEventListener('touchend', handleTouchEnd, { passive: false })
 
     return () => {
       container.removeEventListener('wheel', handleWheel)
+      container.removeEventListener('touchstart', handleTouchStart)
+      container.removeEventListener('touchmove', handleTouchMove)
+      container.removeEventListener('touchend', handleTouchEnd)
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current)
+      }
     }
-  }, [children.length, currentIndex])
+  }, [children.length, currentIndex, onReachEnd, onLeaveEnd])
 
   return (
     <div
@@ -122,7 +200,7 @@ export default function OpacityTransitionCases({ children }: OpacityTransitionCa
             width: '100%',
             height: '100%',
             opacity: index === 0 ? 1 : 0,
-            display: index === 0 ? 'block' : 'none'
+            visibility: index === 0 ? 'visible' : 'hidden'
           }}
         >
           {child}

@@ -86,12 +86,7 @@ export default function Footer() {
               instagram
             </a>
           </div>
-          <a
-            className="hover:underline hover:text-basic-off-white transition-all duration-200"
-            href="#"
-          >
-            curitiba, brasil
-          </a>
+          <span>curitiba, brasil</span>
         </div>
       </GridItem>
       <GridItem

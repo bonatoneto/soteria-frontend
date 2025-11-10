@@ -7,7 +7,7 @@ import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
 import { FooterProvider, useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
-import { CASES } from "@/mock";
+import { CASES_PREVIEW } from "@/mock";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function CasesPage() {
@@ -109,7 +109,7 @@ function CasesContent({
           onReachEnd={handleReachEnd}
           onLeaveEnd={handleLeaveEnd}
         >
-          {CASES.map((caseItem) => (
+          {CASES_PREVIEW.map((caseItem) => (
             <CasePreview
               key={caseItem.uid}
               title={caseItem.title}

@@ -39,13 +39,13 @@ export const MOCK_DRIVE = [
   {
     uid: "craft-solutions",
     title: "Craft Solutions",
-    text: "Se cada contexto é único, cada solução deve ser cuidadosamente elaborada sob medida, como em uma alfaiataria. Grandes resultados são fruto da soma dos pequenos detalhes."
+    text: "Se cada contexto é único, cada solução deve ser cuidadosamente elaborada sob medida, como em uma alfaiataria. Grandes resultados são fruto da soma dos pequenos detalhes.",
   },
   {
     uid: "results-oriented",
     title: "Results Oriented",
-    text: "Nosso modelo de negócio foi projetado com um único objetivo: otimizar ao máximo os resultados. Para isso, equilibramos eficiência e inovação, considerando tanto o presente quanto o futuro dos negócios."
-  }
+    text: "Nosso modelo de negócio foi projetado com um único objetivo: otimizar ao máximo os resultados. Para isso, equilibramos eficiência e inovação, considerando tanto o presente quanto o futuro dos negócios.",
+  },
 ];
 
 export const MOCK_TESTIMONIALS = [
@@ -53,29 +53,29 @@ export const MOCK_TESTIMONIALS = [
     id: 1,
     text: "Revitalizar o relacionamento com o cliente exige mais do que um discurso: é preciso traduzir o estratégico em práticas operacionais do dia a dia. O modelo da Soteria aborda exatamente esse desafio e entrega valor real através da orquestração entre estratégia, cultura e tecnologia, evitando o 'vazamento de valor' presente em outras abordagens.",
     author: "Douglas Granitz",
-    role: "Presidente na Hilton International Industries – USA"
+    role: "Presidente na Hilton International Industries – USA",
   },
   {
     id: 2,
     text: "A parceria com a Soteria transformou completamente nossa operação. A implementação foi rápida e os resultados superaram nossas expectativas. A equipe demonstrou profundo conhecimento técnico e uma capacidade impressionante de traduzir necessidades de negócio em soluções práticas.",
     author: "Maria Silva",
-    role: "Diretora de Operações na Tech Innovations"
+    role: "Diretora de Operações na Tech Innovations",
   },
   {
     id: 3,
     text: "O que mais nos impressionou foi a abordagem centrada no ser humano. A Soteria não apenas entregou tecnologia, mas transformou a cultura da nossa organização. Os resultados em produtividade e satisfação da equipe foram além do esperado.",
     author: "Carlos Mendes",
-    role: "CEO na Future Retail Group"
+    role: "CEO na Future Retail Group",
   },
   {
     id: 4,
     text: "Trabalhar com a Soteria foi uma experiência única. A combinação de visão estratégica com execução impecável nos permitiu alcançar resultados que pareciam impossíveis. Recomendo fortemente para qualquer empresa que busca transformação real.",
     author: "Ana Paula Costa",
-    role: "VP de Marketing na Global Solutions"
-  }
+    role: "VP de Marketing na Global Solutions",
+  },
 ];
 
-export const CASES = [
+export const CASES_PREVIEW = [
   {
     uid: "gazin",
     title: "Gazin",
@@ -84,7 +84,7 @@ export const CASES = [
     cover: "/assets/images/bg-gazin.png",
   },
   {
-    uid: "gazin",
+    uid: "angelus",
     title: "Angelus",
     description:
       "A Angelus precisava aumentar a eficiência de suas campanhas de marketing. Em parceria com a Salesforce, implementamos uma solução personalizada que integrou dados de clientes e automação de marketing. O resultado foi um aumento de 30% na taxa de conversão em apenas 3 meses.",
@@ -103,5 +103,34 @@ export const CASES = [
     description:
       "O Magazine Luiza enfrentava desafios na integração de seus canais de vendas online e offline. Implementamos uma solução omnichannel que sincronizou inventário, dados de clientes e campanhas de marketing. Como resultado, a empresa viu um aumento de 20% nas vendas totais e uma melhoria significativa na fidelidade do cliente.",
     cover: "/assets/images/bg-drivers.png",
+  },
+];
+
+export const CASES = [
+  {
+    uid: "gazin",
+    category: "Varejo e atacado",
+    about: {
+      title: "Grupo Dimas",
+      description:
+        "Com quase 60 anos desde a sua fundação o Grupo Gazin é uma das maiores redes brasileiras de varejo e atacado, presente em 16 estados com mais de 369 lojas.",
+      whatWeDid: [
+        "Diagnóstico de lacunas de conversão.",
+        "Automação via WhatsApp + Marketing Cloud.",
+        "Jornadas personalizadas de recuperação.",
+        "Segmentação inteligente de audiências.",
+        "Suporte técnico contínuo.",
+      ]
+    },
+    problem: {
+      title: "O problema: receita escondida em carrinhos esquecidos",
+      text: "A Gazin sabia que estava perdendo dinheiro. Com 88% dos carrinhos sendo abandonados, cada cliente que saía sem comprar representava receita não realizada.<br /><br />Mas o problema ia além dos números: a ausência de automação significava que não existia um sistema para reconquistar esses clientes de forma escalável.<br /><br />A empresa também lidava com baixas taxas de abertura em comunicações tradicionais e segmentação rudimentar, limitando o alcance das campanhas.<br /><br />Para uma rede com 369 lojas em 16 estados, essa ineficiência se multiplicava exponencialmente.",
+      coverImage: "/assets/images/case-gazin-problem.png"
+    },
+    solution: {
+      title: "A solução: automação inteligente que funciona",
+      text: "Nossa abordagem foi direta: transformar abandonoem oportunidade através de automação sofisticada.<br /><br />Começamos mapeando cada ponto de atrito na jornada de compra, identificando exatamente onde e por que os clientes abandonavam seus carrinhos. Em seguida, construímos jornadas automatizadas via WhatsApp, que reconectavam esses clientes no momento certo, com a mensagem certa.<br /><br />A integração com o Salesforce Marketing Cloud permitiu personalização em escala. Cada mensagem era contextual, baseada no comportamento específico do cliente, produtos visualizados e histórico de compras<br /><br />O WhatsApp se tornou o canal principal — não por acaso, mas porque oferece taxas de abertura superiores e permite conversas mais naturais.",
+      coverImage: "/assets/images/case-gazin-solution.png"
+    },
   },
 ];

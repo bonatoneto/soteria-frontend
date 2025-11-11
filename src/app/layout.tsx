@@ -1,16 +1,16 @@
+<<<<<<< Updated upstream
 import BackToTop from "@/components/BackToTop";
 import DividersLayout from "@/components/DividersLayout";
+=======
+// app/layout.tsx
+>>>>>>> Stashed changes
 import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -23,20 +23,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="pt-BR">
       <body
         className={`font-primary ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+<<<<<<< Updated upstream
         <FooterProvider>
           <DividersProvider>
             <BackToTop />
             <DividersLayout>{children}</DividersLayout>
           </DividersProvider>
         </FooterProvider>
+=======
+        {/* Se quiser o provider só nos cases, pode remover este Provider daqui */}
+        <DividersProvider>{children}</DividersProvider>
+>>>>>>> Stashed changes
       </body>
     </html>
   );

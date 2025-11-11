@@ -5,6 +5,12 @@ import "./styles.css";
 
 interface DividersLayoutProps {
   children: React.ReactNode;
+<<<<<<< Updated upstream
+=======
+  topLabel?: React.ReactNode;
+  middleLabel?: React.ReactNode;
+  bottomLabel?: React.ReactNode;
+>>>>>>> Stashed changes
 }
 
 const variantStyles = {

@@ -6,8 +6,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CloseButton from "../../../public/assets/icons/Close-button.png";
 import MenuButton from "../../../public/assets/icons/Menu-button.png";
+import { useRouter } from "next/navigation";
 
 export default function AnimatedMenu() {
+  const router = useRouter();
   const [isActive, setIsActive] = useState(false);
   const { setIsMenuOpen } = useMenu();
   const { showBackToTop } = useFooter();
@@ -120,7 +122,9 @@ export default function AnimatedMenu() {
         <div
           onClick={() => setIsActive(true)}
           className={`fixed top-14 right-12 cursor-pointer z-1000 transition-all duration-300 ${
-            showBackToTop ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+            showBackToTop
+              ? "opacity-0 pointer-events-none"
+              : "opacity-100 pointer-events-auto"
           }`}
         >
           <Image src={MenuButton} width={48} height={48} alt="menu" />
@@ -163,15 +167,21 @@ export default function AnimatedMenu() {
 
         {/* Links principais */}
         <div className="flex flex-col items-end gap-2 absolute right-40 bottom-24">
-          {["Home", "Cases", "Quem somos", "Contato"].map((txt, i) => (
+          {[
+            { text: "Home", link: "/" },
+            { text: "Cases", link: "/cases" },
+            { text: "Quem somos", link: "/about" },
+            { text: "Contato", link: "/contact" },
+          ].map((item, i) => (
             <p
-              key={txt}
+              key={item.link}
               ref={(el) => {
                 itemsRef.current[i] = el;
               }}
+              onClick={() => router.push(item.link)}
               className="text-[80px] leading-[101px] text-black border-b border-black text-right cursor-pointer transition-colors duration-300 hover:text-[#c6c4c4] hover:border-[#c6c4c4]"
             >
-              {txt}
+              {item.text}
             </p>
           ))}
         </div>

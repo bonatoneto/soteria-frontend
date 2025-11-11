@@ -1,0 +1,22 @@
+.divider-line {
+  position: fixed;
+  height: 1px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.divider-label {
+  position: fixed;
+  font-size: 0.875rem;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.divider-visible {
+  opacity: 1;
+}
+

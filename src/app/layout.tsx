@@ -1,9 +1,5 @@
-<<<<<<< Updated upstream
 import BackToTop from "@/components/BackToTop";
 import DividersLayout from "@/components/DividersLayout";
-=======
-// app/layout.tsx
->>>>>>> Stashed changes
 import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
 import type { Metadata } from "next";
@@ -31,17 +27,10 @@ export default function RootLayout({
       <body
         className={`font-primary ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-<<<<<<< Updated upstream
         <FooterProvider>
-          <DividersProvider>
-            <BackToTop />
-            <DividersLayout>{children}</DividersLayout>
-          </DividersProvider>
+          <BackToTop />
+          {children}
         </FooterProvider>
-=======
-        {/* Se quiser o provider só nos cases, pode remover este Provider daqui */}
-        <DividersProvider>{children}</DividersProvider>
->>>>>>> Stashed changes
       </body>
     </html>
   );

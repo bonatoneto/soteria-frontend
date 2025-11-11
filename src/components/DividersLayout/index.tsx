@@ -5,12 +5,9 @@ import "./styles.css";
 
 interface DividersLayoutProps {
   children: React.ReactNode;
-<<<<<<< Updated upstream
-=======
   topLabel?: React.ReactNode;
   middleLabel?: React.ReactNode;
   bottomLabel?: React.ReactNode;
->>>>>>> Stashed changes
 }
 
 const variantStyles = {
@@ -24,12 +21,21 @@ const variantStyles = {
   },
 };
 
-const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
+const DividersLayout: React.FC<DividersLayoutProps> = ({
+  children,
+  topLabel: topLabelProp,
+  middleLabel: middleLabelProp,
+  bottomLabel: bottomLabelProp,
+}) => {
   const [mounted, setMounted] = useState(false);
   const { variant, topLabel, middleLabel, bottomLabel } = useDividers();
   const { dividerColor, labelColor } = variantStyles[variant];
   const [currentDividerColor, setCurrentDividerColor] = useState(dividerColor);
   const [currentLabelColor, setCurrentLabelColor] = useState(labelColor);
+
+  const topLabelNode = topLabelProp ?? topLabel;
+  const middleLabelNode = middleLabelProp ?? middleLabel;
+  const bottomLabelNode = bottomLabelProp ?? bottomLabel;
 
   useEffect(() => {
     // Trigger animation on mount with requestAnimationFrame
@@ -132,7 +138,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
           transition: "opacity 0.5s ease-in-out, color 0.5s ease-in-out",
         }}
       >
-        {topLabel}
+        {topLabelNode}
       </span>
       <span
         className={`divider-label ${mounted ? "divider-visible" : ""}`}
@@ -145,7 +151,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
           transition: "opacity 2.5s ease-in-out, color 2.5s ease-in-out",
         }}
       >
-        {middleLabel}
+        {middleLabelNode}
       </span>
       <span
         className={`divider-label ${mounted ? "divider-visible" : ""}`}
@@ -157,7 +163,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
           transition: "opacity 5s ease-in-out, color 5s ease-in-out",
         }}
       >
-        {bottomLabel}
+        {bottomLabelNode}
       </span>
 
       {children}

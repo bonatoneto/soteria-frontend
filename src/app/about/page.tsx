@@ -3,6 +3,7 @@
 
 import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
 import AnimatedMenu from "@/components/Menu";
+import { MenuProvider } from "@/contexts/MenuContext";
 import FullpageScroller from "@/components/FullpageScroller";
 import CasesShell from "@/components/CasesShell";
 import { useState } from "react";
@@ -149,7 +150,7 @@ export default function AboutPage() {
   const [active, setActive] = useState(0);
 
   return (
-    <>
+    <MenuProvider>
       <AnimatedMenu />
       <CasesShell activeIndex={active}>
         <FullpageScroller onIndexChange={setActive}>
@@ -261,6 +262,6 @@ export default function AboutPage() {
           <Footer />
         </FullpageScroller>
       </CasesShell>
-    </>
+    </MenuProvider>
   );
 }

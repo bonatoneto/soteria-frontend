@@ -22,6 +22,13 @@
   --neutral-700: #464646;
   --neutral-800: #2B2B2B;
   --neutral-900: #000000;
+  --text-lg-title: 14.8vh;
+  --text-md-title: 11.1vh;
+  --text-lg-text: 7.4vh;
+  --text-sm-text: 1.6vh;
+  --leading-lg-title: 95%;
+  --leading-lg-text: 109%;
+  --leading-sm-text: 120%;
 }
 
 @theme inline {
@@ -44,6 +51,13 @@
   --color-neutral-700: var(--neutral-700);
   --color-neutral-800: var(--neutral-800);
   --color-neutral-900: var(--neutral-900);
+  --text-lg-title: var(--text-lg-title);
+  --text-md-title: var(--text-md-title);
+  --text-lg-text: var(--text-lg-text);
+  --text-sm-text: var(--text-sm-text);
+  --leading-lg-title: var(--leading-lg-title);
+  --leading-lg-text: var(--leading-lg-text);
+  --leading-sm-text: var(--leading-sm-text);
 }
 
 body {

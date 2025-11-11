@@ -1,4 +1,5 @@
 "use client";
+import { useFooter } from "@/contexts/FooterContext";
 import { useMenu } from "@/contexts/MenuContext";
 import { gsap } from "gsap";
 import Image from "next/image";
@@ -9,6 +10,7 @@ import MenuButton from "../../../public/assets/icons/Menu-button.png";
 export default function AnimatedMenu() {
   const [isActive, setIsActive] = useState(false);
   const { setIsMenuOpen } = useMenu();
+  const { showBackToTop } = useFooter();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const itemsRef = useRef<(HTMLParagraphElement | null)[]>([]);
   const leftRef = useRef<(HTMLParagraphElement | null)[]>([]);
@@ -117,7 +119,9 @@ export default function AnimatedMenu() {
       {!isActive && (
         <div
           onClick={() => setIsActive(true)}
-          className="fixed top-14 right-12 cursor-pointer z-1000"
+          className={`fixed top-14 right-12 cursor-pointer z-1000 transition-all duration-300 ${
+            showBackToTop ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+          }`}
         >
           <Image src={MenuButton} width={48} height={48} alt="menu" />
         </div>

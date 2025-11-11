@@ -120,17 +120,40 @@ export const CASES = [
         "Jornadas personalizadas de recuperação.",
         "Segmentação inteligente de audiências.",
         "Suporte técnico contínuo.",
-      ]
+      ],
     },
     problem: {
       title: "O problema: receita escondida em carrinhos esquecidos",
       text: "A Gazin sabia que estava perdendo dinheiro. Com 88% dos carrinhos sendo abandonados, cada cliente que saía sem comprar representava receita não realizada.<br /><br />Mas o problema ia além dos números: a ausência de automação significava que não existia um sistema para reconquistar esses clientes de forma escalável.<br /><br />A empresa também lidava com baixas taxas de abertura em comunicações tradicionais e segmentação rudimentar, limitando o alcance das campanhas.<br /><br />Para uma rede com 369 lojas em 16 estados, essa ineficiência se multiplicava exponencialmente.",
-      coverImage: "/assets/images/case-gazin-problem.png"
+      coverImage: "/assets/images/case-gazin-problem.png",
     },
     solution: {
       title: "A solução: automação inteligente que funciona",
       text: "Nossa abordagem foi direta: transformar abandonoem oportunidade através de automação sofisticada.<br /><br />Começamos mapeando cada ponto de atrito na jornada de compra, identificando exatamente onde e por que os clientes abandonavam seus carrinhos. Em seguida, construímos jornadas automatizadas via WhatsApp, que reconectavam esses clientes no momento certo, com a mensagem certa.<br /><br />A integração com o Salesforce Marketing Cloud permitiu personalização em escala. Cada mensagem era contextual, baseada no comportamento específico do cliente, produtos visualizados e histórico de compras<br /><br />O WhatsApp se tornou o canal principal — não por acaso, mas porque oferece taxas de abertura superiores e permite conversas mais naturais.",
-      coverImage: "/assets/images/case-gazin-solution.png"
+      coverImage: "/assets/images/case-gazin-solution.png",
+    },
+    result: {
+      title: "O resultado: crescimento que fala por si só",
+      text: "O crescimento de 23,7% nas vendas da Black Friday não foi sorte — foi resultado de automação bem executada.<br /><br />Enquanto o e-commerce brasileiro cresceu 10,7% na Black Friday 2024 (Neotrust/Confi), a Gazin superou significativamente essa média, com +23,7% através de automação aplicada estrategicamente.<br /><br />Mais importante: a solução foi implementada em tempo recorde — 20 dias da concepção à execução, sem comprometer qualidade ou robustez.<br /><br />Isso demonstra que velocidade e excelência não são mutuamente exclusivas quando há expertise adequada.",
+      coverImage: "/assets/images/case-gazin-result.png",
+    },
+    highlights: {
+      title: "Highlights",
+      numbers: [
+        { label: "crescimento nas vendas da Black Friday", value: "23%" },
+        {
+          label:
+            "taxa média de abandono convertida em oportunidade (fonte: E-Commerce Radar)",
+          value: "82%",
+        },
+        { label: "dias de estratégia de implementação", value: "20" },
+      ],
+      coverImage: "/assets/images/case-gazin-highlights.png",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      text: "Diagnóstico preciso:Mapeamento completo de 88% de taxa de abandono identificada.<br /><br />Automação que converte:WhatsApp + Marketing Cloud gerando +23,7% em crescimento de vendas.<br /><br />Velocidade de mercado:20 dias da estratégia à implementação completa.<br /><br />Segmentação inteligente:Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada:Solução robusta implementada em 369 lojas, 16 estados.",
+      coverImage: "/assets/images/case-gazin-keymoments.png",
     },
   },
 ];

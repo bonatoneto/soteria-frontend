@@ -1,5 +1,7 @@
+import BackToTop from "@/components/BackToTop";
 import DividersLayout from "@/components/DividersLayout";
 import { DividersProvider } from "@/contexts/DividersContext";
+import { FooterProvider } from "@/contexts/FooterContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -29,15 +31,12 @@ export default function RootLayout({
       <body
         className={`font-primary ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <DividersProvider>
-          <DividersLayout
-            topLabel="orchestrating"
-            middleLabel="the transition"
-            bottomLabel="to the future"
-          >
-            {children}
-          </DividersLayout>
-        </DividersProvider>
+        <FooterProvider>
+          <DividersProvider>
+            <BackToTop />
+            <DividersLayout>{children}</DividersLayout>
+          </DividersProvider>
+        </FooterProvider>
       </body>
     </html>
   );

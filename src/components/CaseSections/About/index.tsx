@@ -19,8 +19,17 @@ export default function AboutSection({
       <GridItem rowStart={1} colSpan={7} colStart={1}>
         <h1 className="text-[14.8vh] leading-[95%]">{title}</h1>
       </GridItem>
-      <GridItem rowStart={2} colSpan={9} colStart={1} colEnd={10} className="flex h-full items-center mb-4">
-        <p className="text-[7.4vh] leading-[109%]">{description}</p>
+      <GridItem
+        rowStart={2}
+        colSpan={9}
+        colStart={1}
+        colEnd={10}
+        className="flex h-full items-center mb-4"
+      >
+        <p
+          className="text-lg-text leading-lg-text"
+          dangerouslySetInnerHTML={{ __html: description || "" }}
+        ></p>
       </GridItem>
       <GridItem
         rowStart={2}

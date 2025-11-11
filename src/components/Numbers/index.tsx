@@ -1,55 +1,91 @@
+import Image from "next/image";
 import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
+import AnimatedNumber from "./AnimatedNumber";
 
-export default function Numbers() {
+type NumberItem = {
+  number: string;
+  description: string;
+  colSpan: number;
+  rowStart: number;
+  colStart: number;
+  marginLeft?: string;
+};
+
+type NumbersProps = {
+  titleContent: {
+    title: string;
+    colSpan: number;
+    rowStart: number;
+    colStart: number;
+  };
+  numbers?: NumberItem[];
+  coverImage?: {
+    src: string;
+    alt: string;
+    colSpan: number;
+    rowStart: number;
+    colStart: number;
+  };
+  variant: "primary" | "secondary";
+};
+
+export default function Numbers({
+  titleContent,
+  numbers = [],
+  coverImage,
+  variant = "primary",
+}: NumbersProps) {
+  const numberSizeClass = variant === "primary" ? "text-lg-title leading-lg-title" : "text-md-title leading-lg-title";
+
   return (
-    <GridContainer cols={6} rows={2} textMiddle={false}>
-      <GridItem colSpan={4} rowStart={1}>
-        <h3 className="text-[10rem] leading-40">By the numbers</h3>
-      </GridItem>
+    <GridContainer cols={12} rows={2} textMiddle={false}>
       <GridItem
-        rowStart={2}
-        colSpan={1}
-        colStart={2}
-        className="flex items-center h-full"
+        colSpan={titleContent.colSpan}
+        rowStart={titleContent.rowStart}
+        colStart={titleContent.colStart}
       >
-        <div className="flex flex-col items-center gap-6">
-          <span className="text-[10rem] leading-40">+13</span>
-          <p className="text-lg leading-6 h-24 mx-16">bilhões de reais é o faturamento somado de nossos clientes</p>
-        </div>
+        <h3 className="text-[10rem] leading-40">{titleContent.title}</h3>
       </GridItem>
-      <GridItem
-        rowStart={2}
-        colSpan={1}
-        colStart={3}
-        className="flex items-center h-full"
-      >
-        <div className="flex flex-col items-center gap-6">
-          <span className="text-[10rem] leading-40">26</span>
-          <p className="leading-6 h-24 mx-12 pl-3">é o número de estados em que nossos clientes estão presentes</p>
-        </div>
-      </GridItem>
-      <GridItem
-        rowStart={2}
-        colSpan={1}
-        colStart={4}
-        className="flex items-center h-full"
-      >
-        <div className="flex flex-col gap-6">
-          <span className="text-[10rem] leading-40">+15</span>
-          <p className="leading-6 h-24 mx-9 pr-4">bilhões de reais é o faturamento somado de nossos clientes</p>
-        </div>
-      </GridItem>
-      <GridItem
-        rowStart={2}
-        colSpan={1}
-        colStart={5}
-        className="flex items-center h-full"
-      >
-        <div className="flex flex-col items-center gap-6">
-          <span className="text-[10rem] leading-40">10</span>
-          <p className="leading-6 h-24 mx-10 pl-14">é o nosso NPS (satisfação de nossos clientes)</p>
-        </div>
-      </GridItem>
+
+      {numbers.map((item, index) => (
+        <GridItem
+          key={index}
+          rowStart={item.rowStart}
+          colSpan={item.colSpan}
+          colStart={item.colStart}
+          className="flex items-center h-full"
+        >
+          <div className="flex flex-col items-center gap-6">
+            <AnimatedNumber
+              value={item.number}
+              className={numberSizeClass}
+              delay={index * 1000}
+            />
+            <p
+              className={`text-sm-text leading-sm-text h-24 ${item.marginLeft}`}
+            >
+              {item.description}
+            </p>
+          </div>
+        </GridItem>
+      ))}
+
+      {coverImage && (
+        <GridItem
+          rowStart={coverImage.rowStart}
+          colStart={coverImage.colStart}
+          colEnd={coverImage.colStart + coverImage.colSpan}
+          className="flex h-full object-center object-cover"
+        >
+          <Image
+            width={648}
+            height={985}
+            src={coverImage.src}
+            alt={coverImage.alt}
+            className="object-cover h-full w-full"
+          />
+        </GridItem>
+      )}
     </GridContainer>
   );
 }

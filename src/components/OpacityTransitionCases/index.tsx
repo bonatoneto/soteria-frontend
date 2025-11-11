@@ -90,6 +90,9 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
 
       isTransitioning.current = true
 
+      // Atualiza o índice imediatamente
+      setCurrentIndex(nextIndex)
+
       // Pega os elementos atual e próximo
       const elements = containerRef.current?.children
       if (!elements) return
@@ -121,8 +124,6 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
             visibility: 'hidden',
             zIndex: 1
           })
-
-          setCurrentIndex(nextIndex)
 
           // Delay reduzido para permitir nova transição mais rápido
           setTimeout(() => {
@@ -200,7 +201,8 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
             width: '100%',
             height: '100%',
             opacity: index === 0 ? 1 : 0,
-            visibility: index === 0 ? 'visible' : 'hidden'
+            visibility: index === 0 ? 'visible' : 'hidden',
+            pointerEvents: index === currentIndex ? 'auto' : 'none'
           }}
         >
           {child}

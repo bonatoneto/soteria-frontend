@@ -5,9 +5,6 @@ import "./styles.css";
 
 interface DividersLayoutProps {
   children: React.ReactNode;
-  topLabel?: string;
-  middleLabel?: string;
-  bottomLabel?: string;
 }
 
 const variantStyles = {
@@ -21,14 +18,9 @@ const variantStyles = {
   },
 };
 
-const DividersLayout: React.FC<DividersLayoutProps> = ({
-  children,
-  topLabel = "orchestrating",
-  middleLabel = "the transition",
-  bottomLabel = "to the future",
-}) => {
+const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
   const [mounted, setMounted] = useState(false);
-  const { variant } = useDividers();
+  const { variant, topLabel, middleLabel, bottomLabel } = useDividers();
   const { dividerColor, labelColor } = variantStyles[variant];
   const [currentDividerColor, setCurrentDividerColor] = useState(dividerColor);
   const [currentLabelColor, setCurrentLabelColor] = useState(labelColor);

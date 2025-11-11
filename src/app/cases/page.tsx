@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import AnimatedMenu from "@/components/Menu";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
-import { FooterProvider, useFooter } from "@/contexts/FooterContext";
+import { useDividers } from "@/contexts/DividersContext";
+import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { CASES_PREVIEW } from "@/mock";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -13,6 +14,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export default function CasesPage() {
   const [showFooter, setShowFooter] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const { setLabels } = useDividers();
+
+  useEffect(() => {
+    setLabels("case", "[Area do Cliente]", "01/10");
+  }, [setLabels]);
 
   const handleReachEnd = useCallback(() => {
     setShowFooter(true);
@@ -32,15 +38,15 @@ export default function CasesPage() {
 
   return (
     <MenuProvider>
-      <FooterProvider>
-        <AnimatedMenu />
+      <AnimatedMenu />
+      <main>
         <CasesContent
           showFooter={showFooter}
           containerRef={containerRef}
           handleReachEnd={handleReachEnd}
           handleLeaveEnd={handleLeaveEnd}
         />
-      </FooterProvider>
+      </main>
     </MenuProvider>
   );
 }
@@ -49,7 +55,7 @@ function CasesContent({
   showFooter,
   containerRef,
   handleReachEnd,
-  handleLeaveEnd
+  handleLeaveEnd,
 }: {
   showFooter: boolean;
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -83,9 +89,9 @@ function CasesContent({
       }, 150);
     };
 
-    container.addEventListener('scroll', handleScroll);
+    container.addEventListener("scroll", handleScroll);
     return () => {
-      container.removeEventListener('scroll', handleScroll);
+      container.removeEventListener("scroll", handleScroll);
       clearTimeout(scrollTimeout);
     };
   }, [showFooter, containerRef, handleLeaveEnd]);

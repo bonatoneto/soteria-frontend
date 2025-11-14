@@ -4,13 +4,17 @@ import { useFooter } from "@/contexts/FooterContext";
 import Image from "next/image";
 
 export default function BackToTop() {
-  const { showBackToTop } = useFooter();
+  const { showBackToTop, scrollToTopHandler } = useFooter();
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    if (scrollToTopHandler) {
+      scrollToTopHandler();
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
   };
 
   return (

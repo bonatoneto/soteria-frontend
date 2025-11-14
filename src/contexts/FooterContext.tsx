@@ -7,6 +7,8 @@ interface FooterContextType {
   setIsFooterVisible: (visible: boolean) => void;
   showBackToTop: boolean;
   setShowBackToTop: (show: boolean) => void;
+  scrollToTopHandler: (() => void) | null;
+  setScrollToTopHandler: (handler: (() => void) | null) => void;
 }
 
 const FooterContext = createContext<FooterContextType | undefined>(undefined);
@@ -14,6 +16,11 @@ const FooterContext = createContext<FooterContextType | undefined>(undefined);
 export function FooterProvider({ children }: { children: ReactNode }) {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [scrollToTopHandler, setScrollToTopHandler] = useState<(() => void) | null>(() => null);
+
+  const updateScrollToTopHandler = (handler: (() => void) | null) => {
+    setScrollToTopHandler(() => handler);
+  };
 
   return (
     <FooterContext.Provider
@@ -22,6 +29,8 @@ export function FooterProvider({ children }: { children: ReactNode }) {
         setIsFooterVisible,
         showBackToTop,
         setShowBackToTop,
+        scrollToTopHandler,
+        setScrollToTopHandler: updateScrollToTopHandler,
       }}
     >
       {children}

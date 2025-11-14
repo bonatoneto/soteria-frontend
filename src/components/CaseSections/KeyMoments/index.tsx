@@ -15,7 +15,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         className="flex h-full items-center"
       >
         <p
-          className="text-sm-text leading-sm-text"
+          className="text-sm-text leading-sm-text text-basic-gray-02"
           dangerouslySetInnerHTML={{ __html: text || "" }}
         ></p>
       </GridItem>

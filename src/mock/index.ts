@@ -152,8 +152,122 @@ export const CASES = [
     },
     keyMoments: {
       title: "Key-Moments",
-      text: "Diagnóstico preciso:Mapeamento completo de 88% de taxa de abandono identificada.<br /><br />Automação que converte:WhatsApp + Marketing Cloud gerando +23,7% em crescimento de vendas.<br /><br />Velocidade de mercado:20 dias da estratégia à implementação completa.<br /><br />Segmentação inteligente:Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada:Solução robusta implementada em 369 lojas, 16 estados.",
+      text: "Diagnóstico preciso:<br />Mapeamento completo de 88% de taxa de abandono identificada.<br /><br />Automação que converte:<br />WhatsApp + Marketing Cloud gerando +23,7% em crescimento de vendas.<br /><br />Velocidade de mercado:<br />20 dias da estratégia à implementação completa.<br /><br />Segmentação inteligente:<br />Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada:<br />Solução robusta implementada em 369 lojas, 16 estados.",
       coverImage: "/assets/images/case-gazin-keymoments.png",
+    },
+  },
+  {
+    uid: "angelus",
+    category: "Assistência familiar",
+    about: {
+      title: "Grupo Angelus",
+      description: "O Grupo Angelus, referência em assistência familiar no Sul do Brasil.",
+      whatWeDid: [],
+    },
+    problem: {
+      title: "O problema",
+      text: "Dados fragmentados entre vendas e atendimento.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    solution: {
+      title: "A solução",
+      text: "Transformação digital completa.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    result: {
+      title: "O resultado",
+      text: "Aumento de 77% na produtividade dos consultores.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    highlights: {
+      title: "Highlights",
+      numbers: [
+        { label: "aumento na produtividade", value: "77%" },
+        { label: "redução no tempo de atendimento", value: "45%" },
+        { label: "melhoria na satisfação", value: "92%" },
+      ],
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      text: "Integração de dados e automação completa.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+  },
+  {
+    uid: "itau",
+    category: "Serviços financeiros",
+    about: {
+      title: "Itaú",
+      description: "O Itaú buscava melhorar a experiência do cliente em suas plataformas digitais.",
+      whatWeDid: [],
+    },
+    problem: {
+      title: "O problema",
+      text: "Experiência do cliente fragmentada nas plataformas digitais.",
+      coverImage: "/assets/images/bg-services.png",
+    },
+    solution: {
+      title: "A solução",
+      text: "Chatbots inteligentes e personalização de conteúdo.",
+      coverImage: "/assets/images/bg-services.png",
+    },
+    result: {
+      title: "O resultado",
+      text: "Aumento de 25% na satisfação do cliente.",
+      coverImage: "/assets/images/bg-services.png",
+    },
+    highlights: {
+      title: "Highlights",
+      numbers: [
+        { label: "aumento na satisfação", value: "25%" },
+        { label: "redução nos custos", value: "15%" },
+        { label: "aumento no engajamento", value: "40%" },
+      ],
+      coverImage: "/assets/images/bg-services.png",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      text: "Transformação digital com foco no cliente.",
+      coverImage: "/assets/images/bg-services.png",
+    },
+  },
+  {
+    uid: "magalu",
+    category: "Varejo",
+    about: {
+      title: "Magazine Luiza",
+      description: "O Magazine Luiza enfrentava desafios na integração de seus canais de vendas.",
+      whatWeDid: [],
+    },
+    problem: {
+      title: "O problema",
+      text: "Integração entre canais online e offline.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    solution: {
+      title: "A solução",
+      text: "Solução omnichannel completa.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    result: {
+      title: "O resultado",
+      text: "Aumento de 20% nas vendas totais.",
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    highlights: {
+      title: "Highlights",
+      numbers: [
+        { label: "aumento nas vendas", value: "20%" },
+        { label: "melhoria na fidelidade", value: "35%" },
+        { label: "sincronização de canais", value: "100%" },
+      ],
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      text: "Omnichannel e integração completa.",
+      coverImage: "/assets/images/bg-drivers.png",
     },
   },
 ];

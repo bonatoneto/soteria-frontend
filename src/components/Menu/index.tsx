@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import CloseButton from "../../../public/assets/icons/Close-button.png";
 import MenuButton from "../../../public/assets/icons/Menu-button.png";
 import { useRouter } from "next/navigation";
+import AnimatedSvgLogo from "../AnimatedSvgLogo";
 
 export default function AnimatedMenu() {
   const router = useRouter();
@@ -133,7 +134,7 @@ export default function AnimatedMenu() {
 
       <div
         ref={panelRef}
-        className="fixed inset-0 bg-[#737373] flex flex-col justify-between px-12 py-24 z-999 overflow-hidden"
+        className="fixed inset-0 bg-[#737373] flex flex-col justify-between px-12  z-999 overflow-hidden"
         style={{
           pointerEvents: isActive ? "auto" : "none",
         }}
@@ -166,24 +167,37 @@ export default function AnimatedMenu() {
         </div>
 
         {/* Links principais */}
-        <div className="flex flex-col items-end gap-2 absolute right-40 bottom-24">
-          {[
-            { text: "Home", link: "/" },
-            { text: "Cases", link: "/cases" },
-            { text: "Quem somos", link: "/about" },
-            { text: "Contato", link: "/contact" },
-          ].map((item, i) => (
-            <p
-              key={item.link}
-              ref={(el) => {
-                itemsRef.current[i] = el;
-              }}
-              onClick={() => router.push(item.link)}
-              className="text-[80px] leading-[101px] text-black border-b border-black text-right cursor-pointer transition-colors duration-300 hover:text-[#c6c4c4] hover:border-[#c6c4c4]"
-            >
-              {item.text}
-            </p>
-          ))}
+        <div className="grid grid-cols-12 row-span-2 h-full">
+          <div className="flex flex-col gap-6 col-start-6 lg:col-start-7 xl:col-start-8 2xl:col-start-9 col-span-4 h-full mt-[104px]">
+            {[
+              { text: "Home", link: "/" },
+              { text: "Cases", link: "/cases" },
+              { text: "Quem somos", link: "/about" },
+              { text: "Contato", link: "/contact" },
+            ].map((item, i) => (
+              <p
+                key={item.link}
+                ref={(el) => {
+                  itemsRef.current[i] = el;
+                }}
+                onClick={() => router.push(item.link)}
+                className="text-[4rem] leading-[100%] w-fit text-black border-b border-black cursor-pointer transition-colors duration-300 hover:text-[#c6c4c4] hover:border-[#c6c4c4] whitespace-nowrap"
+              >
+                {item.text}
+              </p>
+            ))}
+          </div>
+          <div className="col-start-1 col-end-13 row-start-2 self-end">
+            <AnimatedSvgLogo
+              className="w-full relative"
+              delay={2000}
+              staggerDelay={250}
+              color="black"
+              isActive={isActive}
+              animateOnView={false}
+              closeDuration={250}
+            />
+          </div>
         </div>
       </div>
     </>

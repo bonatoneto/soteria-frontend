@@ -27,14 +27,24 @@ const labelItem = {
 };
 
 type CasesShellProps = {
-  activeIndex: number;
+  activeIndex?: number;
+  topLabel?: string;
+  middleLabel?: string;
+  bottomLabel?: string;
   children: React.ReactNode;
 };
 
-export default function CasesShell({ activeIndex, children }: CasesShellProps) {
-  const topLabel = activeIndex === 0 ? "orchestrating" : "crafted";
-  const middleLabel = activeIndex === 0 ? "the transition" : "experiences";
-  const bottomLabel = activeIndex === 0 ? "to the future" : "that matter";
+export default function CasesShell({
+  activeIndex = 0,
+  topLabel: topLabelProp,
+  middleLabel: middleLabelProp,
+  bottomLabel: bottomLabelProp,
+  children
+}: CasesShellProps) {
+  // Usa as props customizadas ou fallback para os valores baseados no activeIndex
+  const topLabel = topLabelProp ?? (activeIndex === 0 ? "orchestrating" : "crafted");
+  const middleLabel = middleLabelProp ?? (activeIndex === 0 ? "the transition" : "experiences");
+  const bottomLabel = bottomLabelProp ?? (activeIndex === 0 ? "to the future" : "that matter");
 
   return (
     <DividersProvider>
@@ -76,7 +86,7 @@ export default function CasesShell({ activeIndex, children }: CasesShellProps) {
                 </motion.span>
               }
             >
-              {/* 3) Se seu DividersLayout ainda precisa de children para “existir”,
+              {/* 3) Se seu DividersLayout ainda precisa de children para "existir",
                   manter um filler invisível garante altura. */}
               <div className="h-screen w-screen" />
             </DividersLayout>

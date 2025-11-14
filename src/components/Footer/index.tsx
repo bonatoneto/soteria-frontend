@@ -4,9 +4,7 @@ import { useFooter } from "@/contexts/FooterContext";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
-import AnimatedText from "./AnimatedText";
-import SoteriaLogo from "../../../public/assets/logos/SoteriaLogo";
-// import SoteriaLogo from "../../../public/assets/logos/SoteriaLogo"; // se quiser, pode usar no lugar do AnimatedText
+import AnimatedSvgLogo from "../AnimatedSvgLogo";
 
 interface FooterProps {
   showBackToTop?: boolean;
@@ -139,16 +137,13 @@ export default function Footer({ showBackToTop = false }: FooterProps) {
           colSpan={12}
           colStart={1}
           colEnd={12}
-          className="relative right-5.5 pointer-events-none"
+          className="relative pointer-events-none flex items-end justify-center self-end"
         >
-          {/* <AnimatedText
-            text="soteria"
-            className="text-[67vh] tracking-[2vh] mb-11"
-            delay={1500}
-            staggerDelay={250}
-          /> */}
-          {/* Se preferir a marca svg, troque pelo componente abaixo: */}
-          <SoteriaLogo className="w-[204.900vh]" />
+          <AnimatedSvgLogo
+            className="w-full relative mb-12"
+            delay={2000}
+            staggerDelay={500}
+          />
         </GridItem>
       </GridContainer>
     </div>

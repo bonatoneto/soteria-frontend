@@ -1,5 +1,4 @@
 import BackToTop from "@/components/BackToTop";
-import DividersLayout from "@/components/DividersLayout";
 import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
 import type { Metadata } from "next";
@@ -27,10 +26,12 @@ export default function RootLayout({
       <body
         className={`font-primary ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <FooterProvider>
-          <BackToTop />
-          {children}
-        </FooterProvider>
+        <DividersProvider>
+          <FooterProvider>
+            <BackToTop />
+            {children}
+          </FooterProvider>
+        </DividersProvider>
       </body>
     </html>
   );

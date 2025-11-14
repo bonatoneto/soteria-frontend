@@ -7,9 +7,10 @@ interface OpacityTransitionCasesProps {
   children: ReactNode[]
   onReachEnd?: () => void
   onLeaveEnd?: () => void
+  onIndexChange?: (index: number) => void
 }
 
-export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEnd }: OpacityTransitionCasesProps) {
+export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEnd, onIndexChange }: OpacityTransitionCasesProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const isTransitioning = useRef(false)
@@ -92,6 +93,7 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
 
       // Atualiza o índice imediatamente
       setCurrentIndex(nextIndex)
+      onIndexChange?.(nextIndex)
 
       // Pega os elementos atual e próximo
       const elements = containerRef.current?.children
@@ -176,7 +178,7 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
         clearTimeout(scrollTimeout.current)
       }
     }
-  }, [children.length, currentIndex, onReachEnd, onLeaveEnd])
+  }, [children.length, currentIndex, onReachEnd, onLeaveEnd, onIndexChange])
 
   return (
     <div

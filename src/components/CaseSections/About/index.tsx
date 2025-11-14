@@ -21,9 +21,8 @@ export default function AboutSection({
       </GridItem>
       <GridItem
         rowStart={2}
-        colSpan={9}
         colStart={1}
-        colEnd={10}
+        colEnd={8}
         className="flex h-full items-center mb-4"
       >
         <p
@@ -40,7 +39,7 @@ export default function AboutSection({
       >
         <span className="text-lg leading-5 mt-6">O que fizemos</span>
       </GridItem>
-      <GridItem rowStart={2} colSpan={2} className="flex h-full">
+      <GridItem rowStart={2} colSpan={2} colStart={11} className="flex h-full">
         <ul className="text-lg leading-5 mt-6">
           {whatWeDid.map((item, index) => (
             <Fragment key={`${item}-${index}`}>

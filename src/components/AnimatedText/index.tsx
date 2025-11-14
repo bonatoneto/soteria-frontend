@@ -43,7 +43,7 @@ export default function AnimatedText({
       {letters.map((letter, index) => (
         <span
           key={index}
-          className="transition-opacity duration-10000 ease-out"
+          className="transition-opacity duration-10000 ease-out leading-[100%]"
           style={{
             opacity: isVisible ? 1 : 0,
             transitionDelay: isVisible ? `${index * staggerDelay}ms` : "0ms",

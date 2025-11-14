@@ -5,8 +5,7 @@ import Footer from "@/components/Footer";
 import AnimatedMenu from "@/components/Menu";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
-import DividersLayout from "@/components/DividersLayout";
-import { useDividers } from "@/contexts/DividersContext";
+import CasesShell from "@/components/CasesShell";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { CASES_PREVIEW, CASES } from "@/mock";
@@ -16,22 +15,29 @@ export default function CasesPage() {
   const [showFooter, setShowFooter] = useState(false);
   const [currentCaseIndex, setCurrentCaseIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const { setLabels } = useDividers();
 
-  // Atualiza os labels do DividersLayout baseado no case atual
-  useEffect(() => {
+  // Calcula os labels baseado no estado atual
+  const getLabels = () => {
     if (showFooter) {
-      // Quando o footer está visível, usa labels padrão
-      setLabels("orchestrating", "the transition", "to the future");
+      return {
+        topLabel: "orchestrating",
+        middleLabel: "the transition",
+        bottomLabel: "to the future",
+      };
     } else {
-      // Quando navegando pelos cases, usa categoria e índice
       const currentCase = CASES[currentCaseIndex];
       const category = currentCase?.category || "Area do Cliente";
-      const indexLabel = `${String(currentCaseIndex + 1).padStart(2, '0')}/${String(CASES_PREVIEW.length).padStart(2, '0')}`;
+      const indexLabel = `${String(currentCaseIndex + 1).padStart(2, "0")}/${String(CASES_PREVIEW.length).padStart(2, "0")}`;
 
-      setLabels("case", category, indexLabel);
+      return {
+        topLabel: "case",
+        middleLabel: category,
+        bottomLabel: indexLabel,
+      };
     }
-  }, [setLabels, currentCaseIndex, showFooter]);
+  };
+
+  const labels = getLabels();
 
   const handleReachEnd = useCallback(() => {
     setShowFooter(true);
@@ -52,7 +58,12 @@ export default function CasesPage() {
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <DividersLayout>
+      <CasesShell
+        activeIndex={currentCaseIndex}
+        topLabel={labels.topLabel}
+        middleLabel={labels.middleLabel}
+        bottomLabel={labels.bottomLabel}
+      >
         <main>
           <CasesContent
             showFooter={showFooter}
@@ -62,7 +73,7 @@ export default function CasesPage() {
             onIndexChange={setCurrentCaseIndex}
           />
         </main>
-      </DividersLayout>
+      </CasesShell>
     </MenuProvider>
   );
 }

@@ -6,9 +6,10 @@ import { motion, cubicBezier, type Easing } from "framer-motion";
 type Props = {
   children: React.ReactNode[] | React.ReactNode;
   duration?: number;
-  ease?: any; // já corrigido anteriormente (Easing | Easing[] | [num,num,num,num])
+  ease?: Easing | Easing[] | [number, number, number, number];
   className?: string;
-  onIndexChange?: (index: number) => void; // <— NOVO
+  onIndexChange?: (index: number) => void;
+  onScrollToIndexReady?: (scrollToIndex: (index: number) => void) => void;
 };
 
 export default function FullpageScroller({
@@ -16,6 +17,7 @@ export default function FullpageScroller({
   duration = 0.8,
   ease = [0.22, 1, 0.36, 1], // bezier desejado
   onIndexChange,
+  onScrollToIndexReady,
   className = "",
 }: Props) {
   const slides = Array.isArray(children) ? children : [children];
@@ -31,7 +33,10 @@ export default function FullpageScroller({
       ? cubicBezier(ease[0], ease[1], ease[2], ease[3])
       : ease;
 
-  const clamp = (v: number) => Math.max(0, Math.min(v, slides.length - 1));
+  const clamp = useCallback(
+    (v: number) => Math.max(0, Math.min(v, slides.length - 1)),
+    [slides.length]
+  );
 
   const goTo = useCallback(
     (next: number) => {
@@ -43,11 +48,11 @@ export default function FullpageScroller({
       onIndexChange?.(target); // <— avisa quem está ouvindo
       setTimeout(() => (animatingRef.current = false), duration * 1000 + 60);
     },
-    [index, duration, slides.length, onIndexChange]
+    [index, duration, slides.length, onIndexChange, clamp]
   );
 
-  const next = () => goTo(index + 1);
-  const prev = () => goTo(index - 1);
+  const next = useCallback(() => goTo(index + 1), [goTo, index]);
+  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
 
   const onWheel = (e: React.WheelEvent) => {
     if (animatingRef.current) return;
@@ -93,6 +98,13 @@ export default function FullpageScroller({
       document.documentElement.style.overflow = original;
     };
   }, []);
+
+  // Expõe a função goTo via callback
+  useEffect(() => {
+    if (onScrollToIndexReady) {
+      onScrollToIndexReady(goTo);
+    }
+  }, [goTo, onScrollToIndexReady]);
 
   return (
     <div

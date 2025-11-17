@@ -16,6 +16,7 @@ import TriangleStep from "@/components/About/Components/TriangleStep/TriangleSte
 import ServicesPreview from "@/components/About/Sections/Services/ServicesPreview";
 import TechPreview from "@/components/About/Sections/Tech/TechPreview";
 import Footer from "@/components/Footer";
+
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
   { ssr: false }
@@ -146,6 +147,7 @@ const techInformations = {
   uid: "tech",
   title: "Tecnologias",
 };
+
 export default function AboutPage() {
   const [active, setActive] = useState(0);
 

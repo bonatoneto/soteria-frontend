@@ -75,6 +75,21 @@ export const MOCK_TESTIMONIALS = [
   },
 ];
 
+export const MOCK_BUSINESSANALYTICS = [
+  {
+    id: 1,
+    text: "Criação de soluções personalizadas por meio do design e desenvolvimento de aplicativos Salesforce. Participe de todo o ciclo de vida de desenvolvimento de software, incluindo coleta de requisitos, design, codificação, testes e implantação. Criar e manter integrações com outros aplicativos e sistemas usando serviços web e APIs. Colaborar com as partes interessadas e outros desenvolvedores para identificar e implementar melhorias no sistema. Garantir a conformidade com os padrões de segurança e desenvolvimento do Salesforce.",
+    author: "",
+    role: "",
+  },
+  {
+    id: 2,
+    text: "Desenvolver e manter aplicativos personalizados na plataforma Salesforce usando Apex, Visualforce e outras tecnologias. Crie documentação técnica para a empresa, como guias do usuário, notas de versão e documentos de design. Trabalhe em colaboração com equipes técnicas para coletar e documentar requisitos para soluções Salesforce. Participe de revisões de código para garantir que as melhores práticas para as soluções Salesforce existentes e novas sejam implementadas. Manter-se atualizado com os novos recursos e funcionalidades do Salesforce e recomende práticas para aprimorar as implementações existentes.",
+    author: "",
+    role: "",
+  },
+];
+
 export const CASES_PREVIEW = [
   {
     uid: "gazin",
@@ -161,7 +176,8 @@ export const CASES = [
     category: "Assistência familiar",
     about: {
       title: "Grupo Angelus",
-      description: "O Grupo Angelus, referência em assistência familiar no Sul do Brasil.",
+      description:
+        "O Grupo Angelus, referência em assistência familiar no Sul do Brasil.",
       whatWeDid: [],
     },
     problem: {
@@ -199,7 +215,8 @@ export const CASES = [
     category: "Serviços financeiros",
     about: {
       title: "Itaú",
-      description: "O Itaú buscava melhorar a experiência do cliente em suas plataformas digitais.",
+      description:
+        "O Itaú buscava melhorar a experiência do cliente em suas plataformas digitais.",
       whatWeDid: [],
     },
     problem: {
@@ -237,7 +254,8 @@ export const CASES = [
     category: "Varejo",
     about: {
       title: "Magazine Luiza",
-      description: "O Magazine Luiza enfrentava desafios na integração de seus canais de vendas.",
+      description:
+        "O Magazine Luiza enfrentava desafios na integração de seus canais de vendas.",
       whatWeDid: [],
     },
     problem: {

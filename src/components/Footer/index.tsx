@@ -3,14 +3,18 @@
 import { useFooter } from "@/contexts/FooterContext";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
 import AnimatedSvgLogo from "../AnimatedSvgLogo";
+import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
 
 interface FooterProps {
   showBackToTop?: boolean;
+  fullWidth?: boolean;
 }
 
-export default function Footer({ showBackToTop = false }: FooterProps) {
+export default function Footer({
+  showBackToTop = false,
+  fullWidth = false,
+}: FooterProps) {
   const { setShowBackToTop } = useFooter();
   const footerRef = useRef<HTMLDivElement>(null);
 
@@ -35,16 +39,21 @@ export default function Footer({ showBackToTop = false }: FooterProps) {
 
   return (
     <div ref={footerRef}>
-      <GridContainer rows={2} cols={12}>
+      <GridContainer rows={2} cols={12} fullWidth={fullWidth}>
         {/* Coluna esquerda */}
-        <GridItem rowStart={1} colSpan={5} colStart={1}>
-          <div>
-            <h3 className="mt-[5.185vh] text-[7.407vh] leading-[109%] text-[#737373]">
+        <GridItem
+          rowStart={1}
+          colEnd={12}
+          colStart={1}
+          className="md:col-end-7!"
+        >
+          <div className="flex flex-col gap-2 items-start justify-center h-full">
+            <h3 className="text-[3.333vh] leading-[100%] xl:text-[80px] xl:leading-lg-text ">
               Let’s orchestrate the change together
             </h3>
             <div>
               <a
-                className="flex items-center gap-4 py-2 text-[1.852vh] text-[#737373]"
+                className="flex items-center gap-4 py-2 text-[1.852vh]"
                 href="#"
               >
                 lets&apos;s get started
@@ -59,70 +68,170 @@ export default function Footer({ showBackToTop = false }: FooterProps) {
           </div>
         </GridItem>
 
-        {/* Menu + Social alinhados na MESMA LINHA/ALTURA */}
+        {/* desktop */}
         <GridItem
           rowStart={1}
-          colSpan={12}
-          colStart={9}
-          className="flex h-full items-end mb-6"
+          colSpan={1}
+          colStart={8}
+          className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
         >
-          <div className="flex flex-row gap-[11.39vh] w-full text-[1.667vh] text-[#737373]">
-            {/* Menu */}
-            <div className="flex flex-col gap-6">
-              <span className="uppercase">Menu</span>
-              <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-6 text-[1.667vh]">
+            <span className="uppercase">Menu</span>
+            <ul className="flex flex-col gap-2">
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   cases
                 </a>
+              </li>
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   quem somos
                 </a>
+              </li>
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   trabalhe conosco
                 </a>
+              </li>
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   contato
                 </a>
-              </div>
-              <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4"
-                href="#"
-              >
-                política de privacidade
-              </a>
-            </div>
-
-            {/* Social */}
-            <div className="flex flex-col gap-6">
-              <span className="uppercase">Social</span>
-              <div className="flex flex-col gap-2">
+              </li>
+            </ul>
+            <a
+              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+              href="#"
+            >
+              política de privacidade
+            </a>
+          </div>
+        </GridItem>
+        {/* desktop */}
+        <GridItem
+          rowStart={1}
+          colSpan={1}
+          colStart={11}
+          className="hidden md:flex h-full items-end mb-6"
+        >
+          <div className="flex flex-col gap-6 text-[1.667vh]">
+            <span className="uppercase">Social</span>
+            <ul className="flex flex-col gap-2">
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   linkedin
                 </a>
+              </li>
+              <li>
                 <a
                   className="hover:underline hover:text-basic-off-white transition-all duration-200"
                   href="#"
                 >
                   instagram
                 </a>
+              </li>
+            </ul>
+            <a
+              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+              href="#"
+            >
+              curitiba, brasil
+            </a>
+          </div>
+        </GridItem>
+
+        {/* mobile */}
+        <GridItem
+          rowStart={2}
+          colSpan={1}
+          colStart={1}
+          className="md:hidden flex items-start h-full mt-24 xl:col-start-9! max-h-[400px]"
+        >
+          <div className="flex gap-4 max-h-[400px]">
+            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+              <div className="flex flex-col gap-8">
+                <span className="uppercase">Menu</span>
+                <ul className="flex flex-col gap-2">
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      cases
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      quem somos
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      trabalhe conosco
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      contato
+                    </a>
+                  </li>
+                </ul>
               </div>
               <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4"
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                href="#"
+              >
+                política de privacidade
+              </a>
+            </div>
+            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+              <div className="flex flex-col gap-8">
+                <span className="uppercase">Social</span>
+                <ul className="flex flex-col gap-2">
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      linkedin
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      instagram
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <a
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
                 href="#"
               >
                 curitiba, brasil
@@ -130,6 +239,41 @@ export default function Footer({ showBackToTop = false }: FooterProps) {
             </div>
           </div>
         </GridItem>
+
+        {/* <GridItem
+          rowStart={2}
+          colSpan={1}
+          colStart={8}
+          className="md:hidden flex h-full mt-24"
+        >
+          <div className="flex flex-col gap-6 text-[1.667vh]">
+            <span className="uppercase">Social</span>
+            <ul className="flex flex-col gap-2">
+              <li>
+                <a
+                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                  href="#"
+                >
+                  linkedin
+                </a>
+              </li>
+              <li>
+                <a
+                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                  href="#"
+                >
+                  instagram
+                </a>
+              </li>
+            </ul>
+            <a
+              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+              href="#"
+            >
+              curitiba, brasil
+            </a>
+          </div>
+        </GridItem> */}
 
         {/* Logo/texto inferior */}
         <GridItem

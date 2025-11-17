@@ -103,8 +103,8 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
       const nextElement = elements[nextIndex] as HTMLElement
 
       // Seleciona os textos dos elementos
-      const nextTexts = nextElement.querySelectorAll('h1, h2, h3, p, .text-content')
-      const currentTexts = currentElement.querySelectorAll('h1, h2, h3, p, .text-content')
+      const nextTexts = nextElement.querySelectorAll('h1, h2, h3, p, a, .text-content')
+      const currentTexts = currentElement.querySelectorAll('h1, h2, h3, p, a, .text-content')
 
       gsap.set(nextElement, {
         opacity: 0,

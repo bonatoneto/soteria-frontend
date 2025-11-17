@@ -95,7 +95,7 @@ export default function CasesShell({
       </div>
 
       {/* Conteúdo dos cases (fica abaixo das linhas por causa do z-index) */}
-      <div className="relative z-[10]">{children}</div>
+      <div className="relative z-[10] w-screen h-screen m-0 p-0">{children}</div>
     </DividersProvider>
   );
 }

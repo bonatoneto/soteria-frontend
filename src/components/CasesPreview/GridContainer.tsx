@@ -26,6 +26,7 @@ type GridContainerProps = {
   className?: string;
   textMiddle?: boolean;
   coverOpacity?: number;
+  fullWidth?: boolean;
 };
 
 const variantStyles = {
@@ -96,10 +97,11 @@ export default function GridContainer({
   rows = 2,
   className = "",
   textMiddle = true,
-  coverOpacity
+  coverOpacity,
+  fullWidth = false
 }: GridContainerProps) {
   return (
-    <div className="relative w-full min-h-dvh h-screen overflow-hidden bg-black">
+    <div className={`relative ${fullWidth ? 'w-screen' : 'w-full'} min-h-dvh h-screen overflow-hidden bg-black`}>
       {cover && (
         <>
           {coverType === "video" ? (
@@ -122,7 +124,7 @@ export default function GridContainer({
           )}
         </>
       )}
-      <div className={`absolute inset-0 z-10 px-12 ${className}`}>
+      <div className={`absolute inset-0 z-10 px-4 md:px-12 ${className}`}>
         <div
           className={`grid w-full h-full ${textMiddle ? "items-center" : "items-end"}`}
           style={{

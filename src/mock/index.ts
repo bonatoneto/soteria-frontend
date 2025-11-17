@@ -81,7 +81,7 @@ export const CASES_PREVIEW = [
     title: "Gazin",
     description:
       "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que funcionasse na velocidade do varejo moderno. Em 20 dias, implementamos uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que resultou em +23,7% de crescimento nas vendas da Black Friday 2024. ",
-    cover: "/assets/images/bg-gazin.png",
+    cover: "/assets/images/bg-gazin-preview.png",
   },
   {
     uid: "angelus",

@@ -78,6 +78,17 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
     };
   }, [dividerColor, labelColor]);
 
+  // Responsivo: 16px para mobile, 48px para tablets/desktops
+  const [sidePadding, setSidePadding] = useState(48);
+  useEffect(() => {
+    function handleResize() {
+      setSidePadding(window.innerWidth < 768 ? 16 : 48);
+    }
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <>
       {/* Dividers fixos com animação de fade e transição de cor */}
@@ -86,8 +97,8 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
         style={{
           backgroundColor: currentDividerColor,
           top: "48px",
-          left: "48px",
-          right: "48px",
+          left: `${sidePadding}px`,
+          right: `${sidePadding}px`,
           transitionDelay: "0.5s",
           transition:
             "opacity 0.5s ease-in-out, background-color 0.5s ease-in-out",
@@ -98,8 +109,8 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
         style={{
           backgroundColor: currentDividerColor,
           top: "50%",
-          left: "48px",
-          right: "48px",
+          left: `${sidePadding}px`,
+          right: `${sidePadding}px`,
           transform: "translateY(-50%)",
           transitionDelay: "2.5s",
           transition:
@@ -111,8 +122,8 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({ children }) => {
         style={{
           backgroundColor: currentDividerColor,
           bottom: "48px",
-          left: "48px",
-          right: "48px",
+          left: `${sidePadding}px`,
+          right: `${sidePadding}px`,
           transitionDelay: "5s",
           transition: "opacity 5s ease-in-out, background-color 5s ease-in-out",
         }}

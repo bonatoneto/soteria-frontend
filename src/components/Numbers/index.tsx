@@ -33,18 +33,17 @@ export default function Numbers({
   titleContent,
   numbers = [],
   coverImage,
-  variant = "primary",
 }: NumbersProps) {
-  const numberSizeClass = variant === "primary" ? "text-lg-title leading-lg-title" : "text-md-title leading-lg-title";
-
   return (
-    <GridContainer cols={12} rows={2} textMiddle={false}>
+    <GridContainer cols={10} rows={2} textMiddle={false}>
       <GridItem
         colSpan={titleContent.colSpan}
         rowStart={titleContent.rowStart}
         colStart={titleContent.colStart}
       >
-        <h3 className="text-[10rem] leading-40">{titleContent.title}</h3>
+        <h3 className="text-[20.833vh] leading-none whitespace-nowrap overflow-hidden">
+          {titleContent.title}
+        </h3>
       </GridItem>
 
       {numbers.map((item, index) => (
@@ -58,7 +57,7 @@ export default function Numbers({
           <div className="flex flex-col items-center gap-6">
             <AnimatedNumber
               value={item.number}
-              className={numberSizeClass}
+              className={"text-[20.833vh]"}
               delay={index * 1000}
             />
             <p

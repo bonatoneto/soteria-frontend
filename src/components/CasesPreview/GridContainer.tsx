@@ -1,7 +1,7 @@
 "use client";
 
 import { useDividers } from "@/contexts/DividersContext";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ReactNode, useRef } from "react";
 import { twMerge } from "tailwind-merge";
@@ -15,6 +15,7 @@ type GridItemProps = {
   rowEnd?: number;
   rowSpan?: number;
   className?: string;
+  onWheel?: React.WheelEventHandler<HTMLDivElement>;
 };
 
 type GridContainerProps = {
@@ -26,6 +27,10 @@ type GridContainerProps = {
   className?: string;
   textMiddle?: boolean;
   coverOpacity?: number;
+  /** 🔹 se true, anima o cover entrando da direita com fade */
+  animateCover?: boolean;
+  /** 🔹 chave para o AnimatePresence detectar troca de cover */
+  coverKey?: string | number;
 };
 
 const variantStyles = {
@@ -47,6 +52,7 @@ export function GridItem({
   rowEnd,
   rowSpan,
   className = "",
+  onWheel,
 }: GridItemProps) {
   const { variant } = useDividers();
   const ref = useRef(null);
@@ -54,13 +60,17 @@ export function GridItem({
 
   const gridStyle: React.CSSProperties = {
     ...(colStart && colSpan && { gridColumn: `${colStart} / span ${colSpan}` }),
-    ...(colStart && colEnd && !colSpan && { gridColumn: `${colStart} / ${colEnd}` }),
+    ...(colStart &&
+      colEnd &&
+      !colSpan && { gridColumn: `${colStart} / ${colEnd}` }),
     ...(colStart && !colEnd && !colSpan && { gridColumnStart: colStart }),
     ...(colEnd && !colStart && !colSpan && { gridColumnEnd: colEnd }),
     ...(colSpan && !colStart && !colEnd && { gridColumn: `span ${colSpan}` }),
 
     ...(rowStart && rowSpan && { gridRow: `${rowStart} / span ${rowSpan}` }),
-    ...(rowStart && rowEnd && !rowSpan && { gridRow: `${rowStart} / ${rowEnd}` }),
+    ...(rowStart &&
+      rowEnd &&
+      !rowSpan && { gridRow: `${rowStart} / ${rowEnd}` }),
     ...(rowStart && !rowEnd && !rowSpan && { gridRowStart: rowStart }),
     ...(rowEnd && !rowStart && !rowSpan && { gridRowEnd: rowEnd }),
     ...(rowSpan && !rowStart && !rowEnd && { gridRow: `span ${rowSpan}` }),
@@ -82,6 +92,7 @@ export function GridItem({
       initial={{ color: "#C6C4C4" }}
       animate={isInView ? { color: targetColor } : { color: "#C6C4C4" }}
       transition={{ duration: 1.0, ease: "easeInOut" }}
+      onWheel={onWheel}
     >
       {children}
     </motion.div>
@@ -96,35 +107,71 @@ export default function GridContainer({
   rows = 2,
   className = "",
   textMiddle = true,
-  coverOpacity
+  coverOpacity,
+  animateCover = false,
+  coverKey,
 }: GridContainerProps) {
   return (
     <div className="relative w-full min-h-dvh h-screen overflow-hidden bg-black">
-      {cover && (
-        <>
-          {coverType === "video" ? (
-            <video
-              className="absolute inset-0 object-cover w-full h-full"
-              src={cover}
-              style={{ opacity: coverOpacity ?? 1 }}
-              autoPlay
-              loop
-              muted
-            />
-          ) : (
-            <Image
-              className="object-cover w-full h-full"
-              style={{ opacity: coverOpacity ?? 1 }}
-              src={cover}
-              alt="Background Cases"
-              fill
-            />
-          )}
-        </>
-      )}
+      {cover &&
+        (animateCover ? (
+          // 🔹 Versão animada: vem da direita com fade e sai pra esquerda
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={coverKey ?? cover}
+              initial={{ x: 80, opacity: 0 }}
+              animate={{ x: 0, opacity: coverOpacity ?? 1 }}
+              exit={{ x: -80, opacity: 0 }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+              className="absolute inset-0"
+            >
+              {coverType === "video" ? (
+                <video
+                  className="object-cover w-full h-full"
+                  src={cover}
+                  autoPlay
+                  loop
+                  muted
+                />
+              ) : (
+                <Image
+                  className="object-cover w-full h-full"
+                  src={cover}
+                  alt="Background Cases"
+                  fill
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          // 🔹 Versão estática: comportamento antigo
+          <>
+            {coverType === "video" ? (
+              <video
+                className="absolute inset-0 object-cover w-full h-full"
+                src={cover}
+                style={{ opacity: coverOpacity ?? 1 }}
+                autoPlay
+                loop
+                muted
+              />
+            ) : (
+              <Image
+                className="object-cover w-full h-full"
+                style={{ opacity: coverOpacity ?? 1 }}
+                src={cover}
+                alt="Background Cases"
+                fill
+              />
+            )}
+          </>
+        ))}
+
       <div className={`absolute inset-0 z-10 px-12 ${className}`}>
         <div
-          className={`grid w-full h-full ${textMiddle ? "items-center" : "items-end"}`}
+          className={`grid w-full h-full ${
+            textMiddle ? "items-center" : "items-end"
+          }`}
           style={{
             gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
             gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,

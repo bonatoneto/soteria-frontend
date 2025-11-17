@@ -25,12 +25,19 @@ export default function Testimonials() {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem rowStart={1} colSpan={3}>
-        <h3 className="text-[10rem] leading-40">Depoimentos</h3>
+        <h3 className="text-[20.833vh] leading-40">Depoimentos</h3>
       </GridItem>
-      <GridItem rowStart={1} rowEnd={3} colStart={7} colEnd={12} colSpan={6}>
+      <GridItem
+        rowStart={1}
+        rowEnd={3}
+        colStart={7}
+        colEnd={12}
+        colSpan={6}
+        className="w-[111.185vh]"
+      >
         <video
           src="/assets/video-testimonials.mp4"
-          className="relative object-cover h-full opacity-100 -right-37.5"
+          className="relative object-cover h-full opacity-100 -right-54"
           autoPlay
           loop
           muted
@@ -58,7 +65,12 @@ export default function Testimonials() {
           </motion.div>
         </AnimatePresence>
       </GridItem>
-      <GridItem rowStart={2} colSpan={1} colStart={7} className="flex h-full items-end mb-14">
+      <GridItem
+        rowStart={2}
+        colSpan={1}
+        colStart={7}
+        className="flex h-full items-end mb-14"
+      >
         <div className="flex items-center gap-8">
           <button onClick={handlePrevious} aria-label="Depoimento anterior">
             <Image

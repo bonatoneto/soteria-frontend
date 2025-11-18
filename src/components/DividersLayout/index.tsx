@@ -30,9 +30,17 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
   const [mounted, setMounted] = useState(false);
   const [spacing, setSpacing] = useState(48);
   const { variant, topLabel, middleLabel, bottomLabel } = useDividers();
+
+  // ✅ Estados locais para cores customizadas de seções específicas
+  const [customDividerColor, setCustomDividerColor] = useState<string | null>(null);
+  const [customLabelColor, setCustomLabelColor] = useState<string | null>(null);
+
+  // ✅ Cores derivadas do variant atual do contexto
   const { dividerColor, labelColor } = variantStyles[variant];
-  const [currentDividerColor, setCurrentDividerColor] = useState(dividerColor);
-  const [currentLabelColor, setCurrentLabelColor] = useState(labelColor);
+
+  // ✅ Usa cores customizadas se existirem, senão usa as do variant
+  const currentDividerColor = customDividerColor ?? dividerColor;
+  const currentLabelColor = customLabelColor ?? labelColor;
 
   const topLabelNode = topLabelProp ?? topLabel;
   const middleLabelNode = middleLabelProp ?? middleLabel;
@@ -77,16 +85,17 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
             const newDividerColor = section.getAttribute("data-divider-color");
             const newLabelColor = section.getAttribute("data-label-color");
 
+            // ✅ Se a seção tem cores customizadas, usa elas; senão limpa (para usar as do variant)
             if (newDividerColor) {
-              setCurrentDividerColor(newDividerColor);
+              setCustomDividerColor(newDividerColor);
             } else {
-              setCurrentDividerColor(dividerColor);
+              setCustomDividerColor(null);
             }
 
             if (newLabelColor) {
-              setCurrentLabelColor(newLabelColor);
+              setCustomLabelColor(newLabelColor);
             } else {
-              setCurrentLabelColor(labelColor);
+              setCustomLabelColor(null);
             }
           }
         });
@@ -104,7 +113,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, [dividerColor, labelColor]);
+  }, []); // ✅ Array vazio - observer não precisa ser recriado
 
   return (
     <>

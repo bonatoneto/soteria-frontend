@@ -16,6 +16,7 @@ import { useFooter } from "@/contexts/FooterContext";
 import { CASES } from "@/mock";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import WhatWeDidSection from "@/components/CaseSections/WhatWeDid";
 
 export default function CasePage() {
   const params = useParams();
@@ -80,8 +81,12 @@ export default function CasePage() {
               title={aboutSection.title}
               description={aboutSection.description}
               whatWeDid={aboutSection.whatWeDid}
+              cover={aboutSection.cover}
             />
           </Section>
+          {/* <Section variant="secondary" className="md:hidden!">
+            <WhatWeDidSection whatWeDid={aboutSection.whatWeDid} />
+          </Section> */}
           <Section variant="primary">
             <ProblemSection
               title={problemSection.title}
@@ -116,23 +121,26 @@ export default function CasePage() {
                 {
                   number: highlightsSection.numbers[0].value,
                   description: highlightsSection.numbers[0].label,
-                  colSpan: 1,
+                  colSpan: 2,
                   rowStart: 2,
                   colStart: 7,
+                  colEnd: 9,
                 },
                 {
                   number: highlightsSection.numbers[1].value,
                   description: highlightsSection.numbers[1].label,
-                  colSpan: 1,
+                  colSpan: 2,
                   rowStart: 2,
                   colStart: 9,
+                  colEnd: 11,
                 },
                 {
                   number: highlightsSection.numbers[2].value,
                   description: highlightsSection.numbers[2].label,
-                  colSpan: 1,
+                  colSpan: 2,
                   rowStart: 2,
                   colStart: 11,
+                  colEnd: 13
                 },
               ]}
               coverImage={{

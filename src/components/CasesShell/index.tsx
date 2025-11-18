@@ -39,12 +39,15 @@ export default function CasesShell({
   topLabel: topLabelProp,
   middleLabel: middleLabelProp,
   bottomLabel: bottomLabelProp,
-  children
+  children,
 }: CasesShellProps) {
   // Usa as props customizadas ou fallback para os valores baseados no activeIndex
-  const topLabel = topLabelProp ?? (activeIndex === 0 ? "orchestrating" : "crafted");
-  const middleLabel = middleLabelProp ?? (activeIndex === 0 ? "the transition" : "experiences");
-  const bottomLabel = bottomLabelProp ?? (activeIndex === 0 ? "to the future" : "that matter");
+  const topLabel =
+    topLabelProp ?? (activeIndex === 0 ? "orchestrating" : "crafted");
+  const middleLabel =
+    middleLabelProp ?? (activeIndex === 0 ? "the transition" : "experiences");
+  const bottomLabel =
+    bottomLabelProp ?? (activeIndex === 0 ? "to the future" : "that matter");
 
   return (
     <DividersProvider>

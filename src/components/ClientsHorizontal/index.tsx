@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
 import GridContainer, {
   GridItem,
-} from "@/components/CasesPreview/GridContainer";
+} from "@/components/GridContainer";
 import type { ClientApresentationProps } from "@/components/HomeSections/ClientApresentation";
 import Numbers from "@/components/Numbers";
 

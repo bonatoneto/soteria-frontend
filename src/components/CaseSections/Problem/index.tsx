@@ -1,6 +1,6 @@
 import GridContainer, {
   GridItem,
-} from "@/components/CasesPreview/GridContainer";
+} from "@/components/GridContainer";
 import Image from "next/image";
 import { SectionProps } from "../types";
 
@@ -11,7 +11,7 @@ export default function ProblemSection({
 }: SectionProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
-      <GridItem rowStart={1} colSpan={4} colStart={1}>
+      <GridItem rowStart={1} colSpan={5} colStart={1}>
         <h2 className="text-lg-text leading-lg-text">{title}</h2>
       </GridItem>
       <GridItem
@@ -21,7 +21,7 @@ export default function ProblemSection({
         className="flex h-full items-center"
       >
         <p
-          className="text-sm-text leading-sm-text"
+          className="text-sm-text leading-sm-text mb-12"
           dangerouslySetInnerHTML={{ __html: text || ""}}
         ></p>
       </GridItem>

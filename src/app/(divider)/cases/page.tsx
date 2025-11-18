@@ -64,7 +64,7 @@ export default function CasesPage() {
         middleLabel={labels.middleLabel}
         bottomLabel={labels.bottomLabel}
       >
-        <main>
+        <main className="fixed inset-0 w-screen h-screen m-0 p-0">
           <CasesContent
             showFooter={showFooter}
             containerRef={containerRef}
@@ -128,12 +128,16 @@ function CasesContent({
   return (
     <div
       ref={containerRef}
+      className="p-0! m-0!"
       style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
         height: "100vh",
-        width: "100%",
         overflowY: showFooter ? "auto" : "hidden",
         overflowX: "hidden",
         scrollSnapType: showFooter ? "y mandatory" : "none",
+        boxSizing: "border-box",
       }}
     >
       <div
@@ -141,6 +145,8 @@ function CasesContent({
           height: "100vh",
           width: "100%",
           scrollSnapAlign: "start",
+          padding: 0,
+          margin: 0,
         }}
       >
         <OpacityTransitionCases
@@ -167,10 +173,12 @@ function CasesContent({
             width: "100%",
             position: "relative",
             scrollSnapAlign: "start",
+            padding: 0,
+            margin: 0,
           }}
         >
           <Section as="footer" variant="secondary" className="snap">
-            <Footer />
+            <Footer fullWidth={true} />
           </Section>
         </div>
       )}

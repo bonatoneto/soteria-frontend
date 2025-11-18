@@ -126,7 +126,7 @@ export default function GridContainer({
           )}
         </>
       )}
-      <div className={`absolute inset-0 z-10 px-12 ${className}`}>
+      <div className={`absolute inset-0 z-10 p-4 md:px-12 ${className}`}>
         <div
           className={`grid w-full h-full ${
             textMiddle ? "items-end" : "items-end"

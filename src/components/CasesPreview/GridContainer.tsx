@@ -27,6 +27,7 @@ type GridContainerProps = {
   className?: string;
   textMiddle?: boolean;
   coverOpacity?: number;
+  fullWidth?: boolean;
   /** 🔹 se true, anima o cover entrando da direita com fade */
   animateCover?: boolean;
   /** 🔹 chave para o AnimatePresence detectar troca de cover */
@@ -109,11 +110,12 @@ export default function GridContainer({
   className = "",
   textMiddle = true,
   coverOpacity,
+  fullWidth = false,
   animateCover = false,
   coverKey,
 }: GridContainerProps) {
   return (
-    <div className="relative w-full min-h-dvh h-screen overflow-hidden bg-black">
+    <div className={`relative ${fullWidth ? 'w-screen' : 'w-full'} min-h-dvh h-screen overflow-hidden bg-black`}>
       {cover &&
         (animateCover ? (
           // 🔹 Versão animada: vem da direita com fade e sai pra esquerda
@@ -168,7 +170,7 @@ export default function GridContainer({
           </>
         ))}
 
-      <div className={`absolute inset-0 z-10 px-12 ${className}`}>
+      <div className={`absolute inset-0 z-10 px-4 md:px-12 ${className}`}>
         <div
           className={`grid w-full h-full ${
             textMiddle ? "items-center" : "items-end"

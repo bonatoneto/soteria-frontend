@@ -4,7 +4,7 @@ import { useFooter } from "@/contexts/FooterContext";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import AnimatedSvgLogo from "../AnimatedSvgLogo";
-import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 
 interface FooterProps {
   showBackToTop?: boolean;
@@ -75,83 +75,81 @@ export default function Footer({
           colStart={8}
           className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
         >
-          <div className="flex flex-col gap-6 text-[1.667vh]">
-            <span className="uppercase">Menu</span>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  cases
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  quem somos
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  trabalhe conosco
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  contato
-                </a>
-              </li>
-            </ul>
-            <a
-              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
-              href="#"
-            >
-              política de privacidade
-            </a>
-          </div>
-        </GridItem>
-        {/* desktop */}
-        <GridItem
-          rowStart={1}
-          colSpan={1}
-          colStart={11}
-          className="hidden md:flex h-full items-end mb-6"
-        >
-          <div className="flex flex-col gap-6 text-[1.667vh]">
-            <span className="uppercase">Social</span>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  linkedin
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  instagram
-                </a>
-              </li>
-            </ul>
-            <a
-              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
-              href="#"
-            >
-              curitiba, brasil
-            </a>
+          <div className="flex gap-5 lg:gap-36 max-h-[400px]">
+            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+              <div className="flex flex-col gap-8">
+                <span className="uppercase">Menu</span>
+                <ul className="flex flex-col gap-2">
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      cases
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      quem somos
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      trabalhe conosco
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      contato
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <a
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                href="#"
+              >
+                política de privacidade
+              </a>
+            </div>
+            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+              <div className="flex flex-col gap-8">
+                <span className="uppercase">Social</span>
+                <ul className="flex flex-col gap-2">
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      linkedin
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="#"
+                    >
+                      instagram
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <a
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                href="#"
+              >
+                curitiba, brasil
+              </a>
+            </div>
           </div>
         </GridItem>
 
@@ -239,41 +237,6 @@ export default function Footer({
             </div>
           </div>
         </GridItem>
-
-        {/* <GridItem
-          rowStart={2}
-          colSpan={1}
-          colStart={8}
-          className="md:hidden flex h-full mt-24"
-        >
-          <div className="flex flex-col gap-6 text-[1.667vh]">
-            <span className="uppercase">Social</span>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  linkedin
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                  href="#"
-                >
-                  instagram
-                </a>
-              </li>
-            </ul>
-            <a
-              className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
-              href="#"
-            >
-              curitiba, brasil
-            </a>
-          </div>
-        </GridItem> */}
 
         {/* Logo/texto inferior */}
         <GridItem

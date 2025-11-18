@@ -1,4 +1,4 @@
-import GridContainer, { GridItem } from "@/components/CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import MarqueeImages from "@/components/Marquee";
 
 const clientLogos = [

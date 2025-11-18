@@ -1,4 +1,4 @@
-import GridContainer, { GridItem } from "../../CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 
 export default function Hero() {
   return (

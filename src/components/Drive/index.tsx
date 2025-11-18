@@ -1,5 +1,5 @@
 // components/Drive.tsx
-import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 
 type DriveProps = {
   title: string;

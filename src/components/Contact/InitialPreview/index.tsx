@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MouseEvent, useRef, useState } from "react";
-import GridContainer from "../Tech/GridContainer";
+import GridContainer from "@/components/GridContainer";
 import View from "../Tech/View";
 import { motion } from "framer-motion";
 import { cubicBezier } from "framer-motion";

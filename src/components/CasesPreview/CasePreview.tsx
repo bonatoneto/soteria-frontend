@@ -1,5 +1,5 @@
 import Link from "next/link";
-import GridContainer, { GridItem } from "./GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import View from "./View";
 import Image from "next/image";
 

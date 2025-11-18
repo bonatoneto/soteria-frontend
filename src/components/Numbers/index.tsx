@@ -1,5 +1,5 @@
 import Image from "next/image";
-import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import AnimatedNumber from "./AnimatedNumber";
 
 type NumberItem = {
@@ -8,6 +8,7 @@ type NumberItem = {
   colSpan: number;
   rowStart: number;
   colStart: number;
+  colEnd?: number;
   marginLeft?: string;
 };
 
@@ -35,39 +36,76 @@ export default function Numbers({
   coverImage,
 }: NumbersProps) {
   return (
-    <GridContainer cols={10} rows={2} textMiddle={false}>
+    <GridContainer cols={12} rows={2} textMiddle={false}>
       <GridItem
         colSpan={titleContent.colSpan}
         rowStart={titleContent.rowStart}
         colStart={titleContent.colStart}
       >
-        <h3 className="text-[20.833vh] leading-none whitespace-nowrap overflow-hidden">
+        <h3 className="text-lg-title leading-lg-title whitespace-nowrap overflow-hidden">
           {titleContent.title}
         </h3>
       </GridItem>
 
-      {numbers.map((item, index) => (
+      {numbers[0] && (
         <GridItem
-          key={index}
-          rowStart={item.rowStart}
-          colSpan={item.colSpan}
-          colStart={item.colStart}
-          className="flex items-center h-full"
+          rowStart={numbers[0].rowStart}
+          colStart={numbers[0].colStart}
+          colEnd={numbers[0].colEnd}
+          className="flex items-center h-full justify-center w-full"
         >
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-6 text-center">
             <AnimatedNumber
-              value={item.number}
-              className={"text-[20.833vh]"}
-              delay={index * 1000}
+              value={numbers[0].number}
+              className="text-[120px] leading-[100%]"
+              delay={0}
             />
-            <p
-              className={`text-sm-text leading-sm-text h-24 ${item.marginLeft}`}
-            >
-              {item.description}
+            <p className="leading-sm-text h-24 mx-12">
+              {numbers[0].description}
             </p>
           </div>
         </GridItem>
-      ))}
+      )}
+
+      {numbers[1] && (
+        <GridItem
+          rowStart={numbers[1].rowStart}
+          colStart={numbers[1].colStart}
+          colEnd={numbers[1].colEnd}
+          className="flex items-center h-full justify-center w-full"
+        >
+          <div className="flex flex-col items-center gap-6 text-center">
+            <AnimatedNumber
+              value={numbers[1].number}
+              className="text-[120px] leading-[100%]"
+              delay={1000}
+            />
+            <p className="leading-sm-text h-24 mx-5">
+              {numbers[1].description}
+            </p>
+          </div>
+        </GridItem>
+      )}
+
+      {numbers[2] && (
+        <GridItem
+          rowStart={numbers[2].rowStart}
+          colStart={numbers[2].colStart}
+          colEnd={numbers[2].colEnd}
+          className="flex items-center h-full justify-center w-full"
+        >
+          <div className="flex flex-col items-center gap-6 text-center">
+            <AnimatedNumber
+              value={numbers[2].number}
+              className="text-[120px] leading-[100%]"
+              delay={2000}
+            />
+            <p className="leading-sm-text h-24 mx-5">
+              {numbers[2].description}
+            </p>
+          </div>
+        </GridItem>
+      )}
 
       {coverImage && (
         <GridItem

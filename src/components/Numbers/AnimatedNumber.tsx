@@ -51,11 +51,11 @@ export default function AnimatedNumber({
   }, []);
 
   // Normaliza a altura de todos os números
-  const normalizeHeights = useCallback((itemHeight: number) => {
+  const normalizeHeights = useCallback(() => {
     if (!numbersRef.current) return;
 
     Array.from(numbersRef.current.children).forEach((child) => {
-      (child as HTMLElement).style.height = `${itemHeight}px`;
+      (child as HTMLElement).style.height = `1em`;
     });
   }, []);
 
@@ -72,7 +72,7 @@ export default function AnimatedNumber({
       const itemHeight = firstChild.offsetHeight;
       const totalDistance = itemHeight * numericValue;
 
-      normalizeHeights(itemHeight);
+      normalizeHeights();
 
       gsap.fromTo(
         numbersRef.current,

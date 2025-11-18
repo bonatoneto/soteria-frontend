@@ -6,7 +6,6 @@ import ProblemSection from "@/components/CaseSections/Problem";
 import ResultSection from "@/components/CaseSections/Result";
 import SolutionSection from "@/components/CaseSections/Solution";
 import Footer from "@/components/Footer";
-import Numbers from "@/components/Numbers";
 import Section from "@/components/Section";
 import CasesShell from "@/components/CasesShell";
 import FullpageScroller from "@/components/FullpageScroller";
@@ -17,6 +16,7 @@ import { CASES } from "@/mock";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import WhatWeDidSection from "@/components/CaseSections/WhatWeDid";
+import NumbersCase from "@/components/NumbersCase";
 
 export default function CasePage() {
   const params = useParams();
@@ -109,7 +109,7 @@ export default function CasePage() {
             />
           </Section>
           <Section variant="secondary">
-            <Numbers
+            <NumbersCase
               variant="secondary"
               titleContent={{
                 title: highlightsSection.title,

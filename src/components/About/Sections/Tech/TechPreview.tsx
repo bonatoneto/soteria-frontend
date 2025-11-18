@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import GridContainer from "@/components/GridContainer";
+import GridContainer from "./GridContainer";
 
 export default function TechPreview({
   uid,

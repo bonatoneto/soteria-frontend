@@ -76,22 +76,15 @@ export function GridItem({
     color: targetColor,
   };
 
-  const mergedClasses = twMerge(
-    "text-lg leading-5",
-    className
-  );
+  const mergedClasses = twMerge("text-lg leading-5", className);
 
-  const targetColor = variantColors[variant];
-  const hasGridProps =
-    colStart || colEnd || colSpan || rowStart || rowEnd || rowSpan;
   return (
     <motion.div
       ref={ref}
       className={mergedClasses}
-      style={hasGridProps ? gridStyle : undefined}
-      initial={{ color: "#C6C4C4" }}
-      animate={isInView ? { color: targetColor } : { color: "#C6C4C4" }}
-      transition={{ duration: 1.0, ease: "easeInOut" }}
+      style={gridStyle}
+      animate={{ color: targetColor }}
+      transition={{ duration: 0.5, ease: "easeInOut" }}
       onWheel={onWheel}
     >
       {children}
@@ -118,11 +111,6 @@ export default function GridContainer({
         fullWidth ? "w-screen" : "w-full"
       } min-h-dvh h-screen overflow-hidden bg-black`}
     >
-    <div
-      className={`relative ${
-        fullWidth ? "w-screen" : "w-full"
-      } min-h-dvh h-screen overflow-hidden bg-black`}
-    >
       {cover &&
         (animateCover ? (
           // 🔹 Versão animada: vem da direita com fade e sai pra esquerda
@@ -144,15 +132,12 @@ export default function GridContainer({
                   muted
                 />
               ) : (
-                <>
-                  <Image
-                    className="object-cover w-full h-full"
-                    src={cover}
-                    alt="Background Cases"
-                    fill
-                  />
-                  <div className="absolute inset-0 bg-black/50 z-10"></div>
-                </>
+                <Image
+                  className="object-cover w-full h-full"
+                  src={cover}
+                  alt="Background Cases"
+                  fill
+                />
               )}
             </motion.div>
           </AnimatePresence>

@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import type { ClientApresentationProps } from "@/components/HomeSections/ClientApresentation";
 import Numbers from "@/components/Numbers";
 
@@ -157,7 +155,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
           {isNumbersSlide ? (
             <Numbers
               variant="primary"
-              titleGray={true}
               titleContent={{
                 title: "By the numbers",
                 colSpan: 8,

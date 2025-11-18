@@ -1,6 +1,4 @@
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Image from "next/image";
 import { SectionProps } from "../types";
 
@@ -11,14 +9,22 @@ export default function ResultSection({
 }: SectionProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
-      <GridItem rowStart={1} colSpan={4} colStart={1} colEnd={4}>
-        <h2 className="text-lg-text leading-lg-text">{title}</h2>
+      <GridItem
+        rowStart={1}
+        colSpan={12}
+        colStart={1}
+        colEnd={12}
+        className="lg:col-span-4! lg:col-start-1! lg:col-end-4!"
+      >
+        <h2 className="text-4xl md:text-lg-text leading-lg-text relative">
+          {title}
+        </h2>
       </GridItem>
       <GridItem
         rowStart={2}
-        colSpan={5}
-        colStart={7}
-        className="flex h-full items-center 2xl:col-span-3! 2xl:col-start-7!"
+        colSpan={12}
+        colStart={1}
+        className="flex h-full items-center xl:col-span-3! xl:col-start-7!"
       >
         <p
           className="text-sm-text leading-sm-text mb-12"
@@ -28,9 +34,9 @@ export default function ResultSection({
       <GridItem
         rowStart={1}
         rowEnd={1}
-        colStart={7}
+        colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover"
+        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-7! lg:col-end-13!"
       >
         <Image
           width={648}

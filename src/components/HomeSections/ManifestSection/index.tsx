@@ -24,7 +24,10 @@ export default function ManifestSection() {
         className="mb-8"
       >
         {paragraphs.map((text, index) => (
-          <p key={index} className="text-[1.667vh] mb-2 whitespace-pre-line">
+          <p
+            key={index}
+            className="text-[clamp(0.75rem,0.80vw,1.125rem)] mb-2 whitespace-pre-line"
+          >
             {text}
           </p>
         ))}

@@ -83,12 +83,13 @@ export function GridItem({
   );
 
   const targetColor = variantColors[variant];
-
+  const hasGridProps =
+    colStart || colEnd || colSpan || rowStart || rowEnd || rowSpan;
   return (
     <motion.div
       ref={ref}
       className={mergedClasses}
-      style={gridStyle}
+      style={hasGridProps ? gridStyle : undefined}
       initial={{ color: "#C6C4C4" }}
       animate={isInView ? { color: targetColor } : { color: "#C6C4C4" }}
       transition={{ duration: 1.0, ease: "easeInOut" }}

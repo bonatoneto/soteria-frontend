@@ -18,7 +18,7 @@ export default function MarqueeImages({
       <div className="absolute left-0 top-0 bottom-0 w-400 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-400 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
 
-      <div className="flex flex-col gap-[0.626vh] w-full mb-5">
+      <div className="flex flex-col gap-[1rem] w-full mb-5">
         <Marquee speed={speed} gradient={false}>
           {images.map((image, index) => (
             <div key={`marquee-1-${index}`} className="mx-8 relative h-24 w-48">

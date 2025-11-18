@@ -27,7 +27,7 @@ export default function AboutSection({
         coverOpacity={0.5}
       >
         <GridItem rowStart={1} colSpan={7} colStart={1}>
-          <h2 className="text-lg-text leading-lg-text whitespace-nowrap md:text-lg-title md:leading-lg-title">
+          <h2 className="text-[3.75rem] w-full leading-lg-text whitespace-nowrap md:text-lg-title md:leading-lg-title">
             {title}
           </h2>
         </GridItem>
@@ -38,7 +38,7 @@ export default function AboutSection({
           className="flex h-full items-center mb-4 md:col-end-9!"
         >
           <p
-            className="text-xs md:text-lg-text leading-[100%]"
+            className="text-xs leading-[125%] md:text-lg-text md:leading-[100%]"
             dangerouslySetInnerHTML={{ __html: description || "" }}
           ></p>
         </GridItem>
@@ -67,7 +67,7 @@ export default function AboutSection({
           </ul>
         </GridItem>
       </GridContainer>
-      <GridContainer rows={2} cols={12} textMiddle={false}>
+      {/* <GridContainer rows={2} cols={12} textMiddle={false}>
         <GridItem
           rowStart={2}
           colSpan={2}
@@ -83,7 +83,7 @@ export default function AboutSection({
             ))}
           </ul>
         </GridItem>
-      </GridContainer>
+      </GridContainer> */}
     </>
   );
 }

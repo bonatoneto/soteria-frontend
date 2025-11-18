@@ -12,7 +12,7 @@ export default function HighlightsSection({
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem rowStart={1} colSpan={3} colStart={1} colEnd={3}>
-        <h2 className="text-lg-title leading-lg-title">{title}</h2>
+        <h2 className="text-6xl md:text-lg-title leading-lg-title">{title}</h2>
       </GridItem>
       <GridItem
         rowStart={2}

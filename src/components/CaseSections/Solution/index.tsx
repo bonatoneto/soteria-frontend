@@ -1,6 +1,4 @@
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Image from "next/image";
 import { SectionProps } from "../types";
 
@@ -11,26 +9,32 @@ export default function SolutionSection({
 }: SectionProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
-      <GridItem rowStart={1} colSpan={4} colStart={1} colEnd={5}>
-        <h2 className="text-lg-text leading-lg-text">{title}</h2>
+      <GridItem
+        rowStart={1}
+        colSpan={12}
+        colStart={1}
+        colEnd={12}
+        className="lg:col-span-4! lg:col-end-5!"
+      >
+        <h2 className="text-lg-text leading-lg-text relative">{title}</h2>
       </GridItem>
       <GridItem
         rowStart={2}
-        colSpan={5}
+        colSpan={12}
         colStart={1}
-        className="flex h-full items-center 2xl:col-start-3! 2xl:col-span-3! mb-6"
+        className="flex h-full items-center 2xl:col-start-3! 2xl:col-span-3! mb-6 lg:col-start-1! lg:col-span-4!"
       >
         <p
           className="text-sm-text leading-sm-text"
-          dangerouslySetInnerHTML={{ __html: text || ""}}
+          dangerouslySetInnerHTML={{ __html: text || "" }}
         ></p>
       </GridItem>
       <GridItem
         rowStart={1}
-        rowEnd={3}
-        colStart={7}
+        rowEnd={2}
+        colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover"
+        className="flex h-full object-center object-cover lg:col-start-6! lg:col-span-12! lg:row-end-3! 2xl:col-start-7!"
       >
         <Image
           width={648}

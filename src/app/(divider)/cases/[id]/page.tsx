@@ -81,7 +81,7 @@ export default function CasePage() {
               title={aboutSection.title}
               description={aboutSection.description}
               whatWeDid={aboutSection.whatWeDid}
-              cover={aboutSection.cover}
+              // cover={aboutSection.cover}
             />
           </Section>
           {/* <Section variant="secondary" className="md:hidden!">

@@ -40,11 +40,33 @@ export default function NumbersCase({
       <GridItem
         colSpan={titleContent.colSpan}
         rowStart={titleContent.rowStart}
-        colStart={titleContent.colStart}
+        colStart={1}
+        className={`lg:col-span-${titleContent.colSpan}! lg:col-start-${titleContent.colStart}! flex items-center`}
       >
-        <h3 className="text-lg-title leading-lg-title whitespace-nowrap overflow-hidden">
+        <h3 className="relative text-6xl md:text-lg-title leading-lg-title whitespace-nowrap">
           {titleContent.title}
         </h3>
+      </GridItem>
+
+      <GridItem
+        rowStart={2}
+        colStart={1}
+        colEnd={13}
+        className="flex flex-wrap h-full gap-4 2xl:hidden justify-center items-center content-center"
+      >
+        {numbers.map((item, index) => (
+          <div
+            className="flex flex-col items-center gap-6 text-center flex-1 min-w-[200px] max-w-[400px] self-start"
+            key={`${index}-${item.description}`}
+          >
+            <AnimatedNumber
+              value={item.number}
+              className="text-6xl leading-[120%] md:text-[120px] md:leading-[100%]"
+              delay={index * 1000}
+            />
+            <p className="leading-sm-text px-6">{item.description}</p>
+          </div>
+        ))}
       </GridItem>
 
       {numbers[0] && (
@@ -52,7 +74,7 @@ export default function NumbersCase({
           rowStart={numbers[0].rowStart}
           colStart={numbers[0].colStart}
           colEnd={numbers[0].colEnd}
-          className="flex items-center h-full justify-center w-full"
+          className={`hidden 2xl:flex items-center h-full justify-center w-full`}
         >
           <div className="flex flex-col items-center gap-6 text-center">
             <AnimatedNumber
@@ -72,7 +94,7 @@ export default function NumbersCase({
           rowStart={numbers[1].rowStart}
           colStart={numbers[1].colStart}
           colEnd={numbers[1].colEnd}
-          className="flex items-center h-full justify-center w-full"
+          className="hidden 2xl:flex items-center h-full justify-center w-full"
         >
           <div className="flex flex-col items-center gap-6 text-center">
             <AnimatedNumber
@@ -92,7 +114,7 @@ export default function NumbersCase({
           rowStart={numbers[2].rowStart}
           colStart={numbers[2].colStart}
           colEnd={numbers[2].colEnd}
-          className="flex items-center h-full justify-center w-full"
+          className="hidden 2xl:flex items-center h-full justify-center w-full"
         >
           <div className="flex flex-col items-center gap-6 text-center">
             <AnimatedNumber
@@ -109,10 +131,12 @@ export default function NumbersCase({
 
       {coverImage && (
         <GridItem
-          rowStart={coverImage.rowStart}
-          colStart={coverImage.colStart}
-          colEnd={coverImage.colStart + coverImage.colSpan}
-          className="flex h-full object-center object-cover"
+          rowStart={1}
+          colStart={1}
+          colEnd={13}
+          className={`flex h-full object-center object-cover lg:col-start-${
+            coverImage.colStart
+          }! lg:col-end-${coverImage.colStart + coverImage.colSpan}!`}
         >
           <Image
             width={648}

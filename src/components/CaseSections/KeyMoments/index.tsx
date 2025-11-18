@@ -5,14 +5,21 @@ import { SectionProps } from "../types";
 export default function KeyMoments({ title, text, coverImage }: SectionProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
-      <GridItem rowStart={1} colSpan={6} colStart={1} colEnd={6}>
-        <h2 className="text-lg-title whitespace-nowrap leading-lg-title">{title}</h2>
+      <GridItem
+        rowStart={1}
+        colSpan={6}
+        colStart={1}
+        colEnd={6}
+      >
+        <h2 className="relative text-6xl md:text-lg-title whitespace-nowrap leading-lg-title">
+          {title}
+        </h2>
       </GridItem>
       <GridItem
         rowStart={2}
-        colSpan={3}
-        colStart={3}
-        className="flex h-full items-center mb-6"
+        colSpan={12}
+        colStart={1}
+        className="flex h-full items-center mb-6 lg:col-span-5! lg:col-start-3! 2xl:col-start-3! 2xl:col-end-6!"
       >
         <p
           className="text-sm-text leading-sm-text text-basic-gray-02"
@@ -21,10 +28,10 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
       </GridItem>
       <GridItem
         rowStart={1}
-        rowEnd={3}
-        colStart={9}
+        rowEnd={2}
+        colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover"
+        className="flex h-full object-center object-cover lg:col-start-9! lg:col-end-13! lg:row-start-1! lg:row-end-2!"
       >
         <Image
           width={1920}

@@ -60,7 +60,7 @@ export default function ServicesPreview({
   };
 
   return (
-    <Link href={`/cases/${uid}`}>
+    <Link href={``}>
       <motion.div
         ref={containerRef}
         onMouseMove={handleMouseMove}
@@ -78,14 +78,14 @@ export default function ServicesPreview({
             initial={false}
             whileInView="show"
             viewport={{ once: true, amount: 0.6 }}
-            className="flex items-end text-[14.81vh] col-span-2 col-start-1 leading-[95%] text-[#737373]"
+            className="flex items-end text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] col-span-2 col-start-1 text-[#737373]"
           >
             {title}
           </motion.h2>
 
           {/* Textos abaixo do título: linha 2, 3 colunas, à esquerda */}
           <ColumnsCarousel
-            className="col-span-4 col-start-1 row-start-2 row-end-3 self-center h-fit -translate-y-[4vh] pr-[4vh]"
+            className="col-span-5 lg:col-span-3 col-start-1 row-start-2 row-end-3 self-center h-fit -translate-y-[4vh] pr-[4vh]"
             pages={[
               // página 1
               texts_one,
@@ -108,18 +108,10 @@ export default function ServicesPreview({
                 style={{
                   filter: "blur(60px)",
                 }}
-              >
-                <div
-                  className="w-[85%] aspect-square rounded-full"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%)",
-                  }}
-                />
-              </div>
+              ></div>
 
               {/* Imagem principal */}
-              <div className="relative z-10 w-full h-full">
+              <div className="hidden xl:block relative z-10 w-full h-full">
                 <Image
                   src={sideImage}
                   alt="ilustração serviços"

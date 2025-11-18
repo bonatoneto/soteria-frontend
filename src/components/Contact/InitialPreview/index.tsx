@@ -61,44 +61,63 @@ export default function ContactUs({
   };
 
   return (
-    <Link href={`/cases/${uid}`}>
-      <motion.div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        className="relative overflow-hidden"
-        // dispara assim que o slide entrar bem visível na tela
-        variants={containerStagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ amount: 0.6, once: false }}
-      >
-        <GridContainer cover={cover}>
-          <motion.h2
-            variants={itemFadeUp}
-            initial={false}
-            className="w-full flex items-end text-[#737373] text-[14.81vh] leading-none"
-            style={{ letterSpacing: "-0.02em" }}
-          >
-            {title}
-          </motion.h2>
+    <motion.div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative overflow-hidden"
+      // dispara assim que o slide entrar bem visível na tela
+      variants={containerStagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ amount: 0.6, once: false }}
+    >
+      <GridContainer cover={cover}>
+        <motion.h2
+          variants={itemFadeUp}
+          initial={false}
+          className="w-full flex items-end text-[#737373] text-[clamp(2rem,14.81vh,14.81vh)] leading-none px-4 lg:px-0"
+          style={{ letterSpacing: "-0.02em" }}
+        >
+          {title}
+        </motion.h2>
 
+        {/* Desktop: Layout original */}
+        <div className="gap-4 flex-col lg:flex col-span-1 col-start-1 lg:col-start-2 row-start-2 row-end-2 place-self-start">
           <motion.div
             variants={itemFadeUp}
-            className="pt-8 text-[2.222vh] col-span-1 col-start-2 row-start-2 row-end-2 place-self-start flex"
+            className="pt-8 text-[2.222vh] flex"
           >
             <div className="flex gap-2 items-center justify-start">
               <label className="text-nowrap">Meu nome é</label>
-              <input type="text" name="" id="" placeholder="seu nome" />
+              <input
+                type="text"
+                name=""
+                id=""
+                placeholder="seu nome"
+                className="w-32 overflow-auto"
+              />
             </div>
 
             <div className="flex gap-2 items-center justify-start">
               <label className="text-nowrap">E eu sou</label>
-              <input type="text" name="" id="" placeholder="sua posição" />
+              <input
+                type="text"
+                name=""
+                id=""
+                placeholder="sua posição"
+                className="w-32 overflow-auto"
+              />
             </div>
 
             <div className="flex gap-2 items-center justify-start">
               <label className="text-nowrap">na</label>
-              <input type="text" name="" id="" placeholder="nome da empresa" />
+              <input
+                type="text"
+                name=""
+                id=""
+                placeholder="nome da empresa"
+                className="w-32 overflow-auto"
+              />
             </div>
 
             <div className="flex gap-2 items-center justify-start">
@@ -107,9 +126,12 @@ export default function ContactUs({
                 name="collaborators"
                 id="collaborators"
                 value={collaborators}
+                className="w-32 overflow-auto"
                 onChange={(e) => setCollaborators(e.target.value)}
               >
-                <option value="selecione a quantidade">Selecione a quantidade</option>
+                <option value="selecione a quantidade">
+                  Selecione a quantidade
+                </option>
                 <option value="1-10">1-10</option>
                 <option value="11-50">11-50</option>
                 <option value="51-100">51-100</option>
@@ -118,10 +140,7 @@ export default function ContactUs({
             </div>
           </motion.div>
 
-          <motion.div
-            variants={itemFadeUp}
-            className="mt-20 text-[2.222vh] col-span-1 col-start-2 row-start-2 row-end-2 place-self-start flex"
-          >
+          <motion.div variants={itemFadeUp} className="text-[2.222vh] flex">
             <div className="flex gap-2 items-center justify-start">
               <label className="text-nowrap">
                 colaboradores e gostaríamos de falar sobre
@@ -130,18 +149,22 @@ export default function ContactUs({
                 type="text"
                 name=""
                 id=""
+                className="w-32 overflow-auto"
                 placeholder="breve descrição do seu projeto ou desafio"
               />
             </div>
           </motion.div>
 
-          <motion.div
-            variants={itemFadeUp}
-            className="mt-32 text-[2.222vh] col-span-1 col-start-2 row-start-2 row-end-2 place-self-start flex"
-          >
+          <motion.div variants={itemFadeUp} className="text-[2.222vh] flex">
             <div className="flex gap-2 items-center justify-start">
               <label className="text-nowrap">Meu e-mail corporativo é</label>
-              <input type="text" name="" id="" placeholder="seu@email.com" />
+              <input
+                type="text"
+                name=""
+                id=""
+                placeholder="seu@email.com"
+                className="w-32 overflow-auto"
+              />
             </div>
 
             <div className="flex gap-2 items-center justify-start">
@@ -150,15 +173,13 @@ export default function ContactUs({
                 type="text"
                 name=""
                 id=""
+                className="w-32 overflow-auto"
                 placeholder="+55 (11) 99999 - 9999"
               />
             </div>
           </motion.div>
 
-          <motion.div
-            variants={itemFadeUp}
-            className="flex col-span-1 col-start-2 row-start-2 place-self-start mt-44"
-          >
+          <motion.div variants={itemFadeUp} className="flex">
             <button className="w-[7.037vh] h-[4.444vh] bg-[#C6C4C4] text-black text-[1.481vh]">
               Enviar
             </button>
@@ -167,24 +188,24 @@ export default function ContactUs({
             </div>
           </motion.div>
 
-          <motion.p className="text-[1.667vh] text-[#737373] flex col-span-1 col-start-2 row-start-2 place-self-start mt-56 text-nowrap">
+          <motion.p className="text-[1.667vh] text-[#737373] flex mt-56 text-nowrap">
             Ao clicar no botão "Enviar", concordo com a Política de Privacidade.
           </motion.p>
-        </GridContainer>
+        </div>
+      </GridContainer>
 
-        {/* Botão/Callout também entra no stagger */}
-        <motion.div
-          variants={itemFadeUp}
-          className="pointer-events-none absolute z-50"
-          style={{
-            left: mousePosition.x,
-            top: mousePosition.y,
-            transform: "translate(-50%, -50%)",
-          }}
-        >
-          <View />
-        </motion.div>
+      {/* Botão/Callout também entra no stagger */}
+      <motion.div
+        variants={itemFadeUp}
+        className="pointer-events-none absolute z-50"
+        style={{
+          left: mousePosition.x,
+          top: mousePosition.y,
+          transform: "translate(-50%, -50%)",
+        }}
+      >
+        <View />
       </motion.div>
-    </Link>
+    </motion.div>
   );
 }

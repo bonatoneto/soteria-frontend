@@ -41,6 +41,9 @@ export default function Services() {
 
   const animatingRef = useRef(false);
 
+  // 🔥 NOVO: ref para controlar cooldown entre mudanças de fase do círculo
+  const phaseTransitioningRef = useRef(false);
+
   // Motion values para animação da seta
   const pathLengthMotionValue = useMotionValue(0);
 
@@ -76,6 +79,17 @@ export default function Services() {
     }
   }, [index, circlePhase]);
 
+  // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
+  useEffect(() => {
+    // Bloqueia quando o componente monta
+    window.dispatchEvent(new Event("fullpage:block-scroll"));
+
+    return () => {
+      // Desbloqueia quando o componente desmonta
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    };
+  }, []);
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (animatingRef.current) return;
 
@@ -105,7 +119,10 @@ export default function Services() {
         return;
       }
 
-      // borda → deixa o FullpageScroller agir
+      // 🔥 NOVO: borda → desbloqueia e deixa o FullpageScroller agir
+      if (dir < 0) {
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+      }
       return;
     }
 
@@ -122,32 +139,61 @@ export default function Services() {
 
       // scroll pra baixo → avançar fases do círculo
       if (dir > 0) {
+        // 🔥 NOVO: verifica se está em cooldown de transição
+        if (phaseTransitioningRef.current) return;
+
         if (circlePhase === 0) {
           e.preventDefault();
           e.stopPropagation();
+          phaseTransitioningRef.current = true;
           setCirclePhase(1);
+          // Cooldown de 1.5s para permitir próxima transição
+          setTimeout(() => {
+            phaseTransitioningRef.current = false;
+          }, 1500);
           return;
         }
 
         if (circlePhase === 1) {
           e.preventDefault();
           e.stopPropagation();
+          phaseTransitioningRef.current = true;
           setCirclePhase(2);
+          setTimeout(() => {
+            phaseTransitioningRef.current = false;
+          }, 1500);
           return;
         }
 
         if (circlePhase === 2) {
           e.preventDefault();
           e.stopPropagation();
+          phaseTransitioningRef.current = true;
           setCirclePhase(3);
+          setTimeout(() => {
+            phaseTransitioningRef.current = false;
+          }, 1500);
           return;
         }
 
-        // fase 3 → já completou a volta, agora deixa o evento subir
+        // 🔥 NOVO: fase 3 → já completou a volta, desbloqueia e deixa o evento subir
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
         return;
       }
     }
   };
+
+  // 🔥 NOVO: rebloqueia quando não está nos extremos ou quando está navegando internamente
+  useEffect(() => {
+    // Se está no slide de círculo e não completou todas as fases, mantém bloqueado
+    if (index === 1 && circlePhase < 3) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    }
+    // Se está no slide de intro e não está no primeiro índice geral, mantém bloqueado
+    if (index === 0 && index > 0) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    }
+  }, [index, circlePhase]);
 
   const isIntroSlide = index === 0;
 
@@ -162,59 +208,48 @@ export default function Services() {
       : 1; // fase 3 = círculo completo
 
   // =========================
-  //  SETA NA PONTA DO ARCO (ANIMADA) - USANDO ÍCONE
+  //  SETA DENTRO DO SVG - NOVO APPROACH
   // =========================
   const cx = 50;
   const cy = 50;
   const radius = 49.5;
-  const baseAngleDeg = 155; // mesmo rotate do arco
+  const baseAngleDeg = 155;
 
-  // Transform para posição X da seta (em porcentagem)
-  const arrowX = useTransform(pathLengthMotionValue, (latest) => {
-    if (latest === 0) return "50%"; // centro quando não tem linha
+  // Transform para calcular posição da seta DENTRO do SVG
+  const arrowPath = useTransform(pathLengthMotionValue, (latest) => {
+    if (latest === 0) return "";
 
-    // Offset para a seta ficar ligeiramente à frente da linha
-    const arrowOffset = -0.0;
+    // Offset para mover a seta ligeiramente à frente da linha
+    const arrowOffset = 0.006; // agora vai funcionar!
     const arrowPathLength = Math.min(latest + arrowOffset, 1.0);
 
     const sweepDeg = 360 * arrowPathLength;
     const thetaDeg = baseAngleDeg + sweepDeg;
     const thetaRad = (thetaDeg * Math.PI) / 180;
 
-    // Converter de coordenadas SVG (0-100) para porcentagem
-    const x = cx + radius * Math.cos(thetaRad);
-    return `${x}%`;
-  });
+    // Posição da ponta da seta
+    const tipX = cx + radius * Math.cos(thetaRad);
+    const tipY = cy + radius * Math.sin(thetaRad);
 
-  // Transform para posição Y da seta (em porcentagem)
-  const arrowY = useTransform(pathLengthMotionValue, (latest) => {
-    if (latest === 0) return "50%"; // centro quando não tem linha
+    // Calcular direção da seta (tangente)
+    const tangentAngle = thetaRad + Math.PI / 2;
+    const arrowSize = 2;
 
-    // Offset para a seta ficar ligeiramente à frente da linha
-    const arrowOffset = 0.0;
-    const arrowPathLength = Math.min(latest + arrowOffset, 1.0);
+    // Pontos da base da seta
+    const baseX = tipX - arrowSize * Math.cos(tangentAngle);
+    const baseY = tipY - arrowSize * Math.sin(tangentAngle);
 
-    const sweepDeg = 360 * arrowPathLength;
-    const thetaDeg = baseAngleDeg + sweepDeg;
-    const thetaRad = (thetaDeg * Math.PI) / 180;
+    const leftX =
+      baseX + arrowSize * 0.5 * Math.cos(tangentAngle + Math.PI / 2);
+    const leftY =
+      baseY + arrowSize * 0.5 * Math.sin(tangentAngle + Math.PI / 2);
 
-    // Converter de coordenadas SVG (0-100) para porcentagem
-    const y = cy + radius * Math.sin(thetaRad);
-    return `${y}%`;
-  });
+    const rightX =
+      baseX - arrowSize * 0.5 * Math.cos(tangentAngle + Math.PI / 2);
+    const rightY =
+      baseY - arrowSize * 0.5 * Math.sin(tangentAngle + Math.PI / 2);
 
-  // Transform para rotação da seta (direção tangente)
-  const arrowRotation = useTransform(pathLengthMotionValue, (latest) => {
-    if (latest === 0) return 0;
-
-    const arrowOffset = 0.04;
-    const arrowPathLength = Math.min(latest + arrowOffset, 1.0);
-
-    const sweepDeg = 360 * arrowPathLength;
-    const thetaDeg = baseAngleDeg + sweepDeg;
-
-    // A seta deve apontar na direção tangente (90° à frente da direção radial)
-    return thetaDeg + 90;
+    return `M ${tipX} ${tipY} L ${leftX} ${leftY} L ${rightX} ${rightY} Z`;
   });
 
   // Visibilidade da seta
@@ -245,16 +280,17 @@ export default function Services() {
               coverOpacity={1}
             >
               <GridItem rowStart={1} colSpan={12} colStart={1}>
-                <h3 className="text-[14.815vh] leading-[14.815vh]">Serviços</h3>
+                <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
+                  Serviços
+                </h3>
               </GridItem>
               <GridItem
-                rowStart={2}
-                colSpan={3}
-                colEnd={10}
-                colStart={9}
-                className="h-full flex items-center mb-6"
+                className="h-full flex items-center mb-6
+                  col-start-1 row-start-2 col-span-8 
+                  lg:col-start-7 lg:col-span-8
+                  xl:col-start-9 xl:col-span-3"
               >
-                <p className="text-lg">
+                <p className="text-[clamp(0.75rem,1vw,1.125rem)]">
                   Com métodos utilizados pelas organizações mais robustas dos
                   nossos dias, como Nestlé, John Deere, Piracanjuba, entre
                   outras.
@@ -281,7 +317,7 @@ export default function Services() {
                   <div className="relative">
                     <svg
                       viewBox="0 0 100 100"
-                      className="h-[69.723vh] w-[69.538vh]"
+                      className="h-[clamp(24.688rem,26rem,46.938rem)] w-[clamp(24.688rem,26rem,46.938rem)]"
                     >
                       {/* círculo base cinza */}
                       <circle
@@ -322,6 +358,13 @@ export default function Services() {
                           }
                         }}
                       />
+
+                      {/* 🔹 SETA DENTRO DO SVG - NOVO APPROACH */}
+                      <motion.path
+                        d={arrowPath}
+                        fill="#ffffff"
+                        style={{ opacity: arrowOpacity }}
+                      />
                     </svg>
 
                     {/* 📝 TEXTO "CLIENTE" NO CENTRO */}
@@ -336,44 +379,11 @@ export default function Services() {
                       </motion.p>
                     </div>
 
-                    {/* 🔹 ÍCONE SETA ANIMADA NA PONTA DA LINHA */}
-                    <motion.div
-                      style={{
-                        position: "absolute",
-                        left: arrowX,
-                        top: arrowY,
-                        x: "-50%", // centraliza no ponto
-                        y: "-50%", // centraliza no ponto
-                        rotate: arrowRotation,
-                        opacity: arrowOpacity,
-                      }}
-                      className="w-4 h-4 text-white"
-                    >
-                      <svg
-                        fill="#fff"
-                        height="18px"
-                        width="18px"
-                        version="1.1"
-                        id="Capa_1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 492.432 492.432"
-                      >
-                        <g id="XMLID_134_">
-                          <path
-                            id="XMLID_135_"
-                            d="M142.238,492.432c-9.79,0-19.588-3.736-27.05-11.209c-14.945-14.934-14.945-39.162,0-54.098l180.9-180.909
-		l-180.9-180.91c-14.945-14.935-14.945-39.163,0-54.098c14.926-14.944,39.172-14.944,54.098,0l207.96,207.958
-		c14.943,14.935,14.943,39.164,0,54.1l-207.96,207.957C161.824,488.697,152.026,492.432,142.238,492.432z"
-                          />
-                        </g>
-                      </svg>
-                    </motion.div>
-
                     {/* 📍 1. DIAGNÓSTICO - CIMA */}
                     <AnimatePresence>
                       {circlePhase >= 1 && (
                         <motion.div
-                          className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full pb-4"
+                          className="absolute -top-5 left-1/2 transform -translate-x-1/2 -translate-y-full"
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 20 }}

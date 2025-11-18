@@ -10,7 +10,9 @@ export default function Drive({ title, text }: DriveProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem rowStart={1} colSpan={12} colStart={1}>
-        <h3 className="text-[14.815vh] leading-[14.815vh]">{title}</h3>
+        <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)] text-[#737373]">
+          {title}
+        </h3>
       </GridItem>
 
       <GridItem
@@ -20,7 +22,9 @@ export default function Drive({ title, text }: DriveProps) {
         colStart={1}
         className="h-full flex items-center mb-6"
       >
-        <p className="text-[7.407vh] leading-[109%]">{text}</p>
+        <p className="text-[clamp(1.75rem,3.5vw,5rem)] leading-[clamp(1.75rem,3.5vw,5rem)] text-[#737373]">
+          {text}
+        </p>
       </GridItem>
     </GridContainer>
   );

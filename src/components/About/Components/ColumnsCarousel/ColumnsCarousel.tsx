@@ -1,8 +1,9 @@
-// components/Services/ColumnsCarousel.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 
 const easeExpo = [0.22, 1, 0.36, 1] as const;
 
@@ -21,6 +22,19 @@ export default function ColumnsCarousel({
   const [dir, setDir] = useState<1 | -1>(1);
   const ref = useRef<HTMLDivElement>(null);
   const isTransitioning = useRef(false);
+
+  // Função para navegar
+  const navigate = (direction: 1 | -1) => {
+    if (isTransitioning.current) return;
+
+    const next = index + direction;
+    if (next < 0 || next >= pages.length) return;
+
+    isTransitioning.current = true;
+    setDir(direction);
+    setIndex(next);
+    setTimeout(() => (isTransitioning.current = false), 700);
+  };
 
   // wheel local: troca página e bloqueia bolha enquanto anima
   useEffect(() => {
@@ -74,7 +88,9 @@ export default function ColumnsCarousel({
   return (
     <div
       ref={ref}
-      className={[className, "relative overflow-hidden"].filter(Boolean).join(" ")}
+      className={[className, "relative overflow-hidden"]
+        .filter(Boolean)
+        .join(" ")}
     >
       <AnimatePresence custom={dir} mode="popLayout">
         <motion.div
@@ -84,12 +100,12 @@ export default function ColumnsCarousel({
           initial="initial"
           animate="animate"
           exit="exit"
-          className="grid grid-cols-1 md:grid-cols-3 gap-x-[6vh] gap-y-8"
+          className="grid grid-cols-1 mt-20 md:mt-0 md:grid-cols-3 gap-x-[6vh] gap-y-8"
         >
           {pages[index].map((text, i) => (
             <p
               key={i}
-              className="text-[#C6C4C4] whitespace-pre-line text-[1.667vh]"
+              className="text-[#C6C4C4] whitespace-pre-line text-[clamp(0.75rem,0.80vw,1.125rem)]"
               style={{ lineHeight: 1.6 }}
             >
               {text}
@@ -97,6 +113,38 @@ export default function ColumnsCarousel({
           ))}
         </motion.div>
       </AnimatePresence>
+
+      {/* Controles de navegação */}
+      <div className="flex items-center justify-end gap-3 mt-6 pr-8">
+        <button
+          onClick={() => navigate(-1)}
+          disabled={index === 0}
+          className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Depoimento anterior"
+        >
+          <Image
+            className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
+            src="/assets/icons/arrow-left.svg"
+            alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
+            height={20}
+            width={20}
+          />
+        </button>
+        <button
+          onClick={() => navigate(1)}
+          disabled={index === pages.length - 1}
+          className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Próximo depoimento"
+        >
+          <Image
+            className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
+            src="/assets/icons/arrow-right.svg"
+            alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
+            height={20}
+            width={20}
+          />
+        </button>
+      </div>
     </div>
   );
 }

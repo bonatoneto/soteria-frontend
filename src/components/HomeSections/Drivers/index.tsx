@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
 import GridContainer, {
   GridItem,
@@ -68,6 +68,17 @@ export default function Drivers({ drives }: DriversProps) {
     [clamp, index]
   );
 
+  // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
+  useEffect(() => {
+    // Bloqueia quando o componente monta
+    window.dispatchEvent(new Event("fullpage:block-scroll"));
+
+    return () => {
+      // Desbloqueia quando o componente desmonta
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    };
+  }, []);
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (animatingRef.current) return;
 
@@ -78,6 +89,7 @@ export default function Drivers({ drives }: DriversProps) {
     const canGoNext = index < lastIndex;
     const canGoPrev = index > 0;
 
+    // rolando pra baixo/direita
     if (dir > 0) {
       if (canGoNext) {
         e.preventDefault();
@@ -85,9 +97,12 @@ export default function Drivers({ drives }: DriversProps) {
         goTo(index + 1);
         return;
       }
+      // 🔥 NOVO: no último slide, desbloqueia o FullpageScroller e deixa ele assumir
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
       return;
     }
 
+    // rolando pra cima/esquerda
     if (dir < 0) {
       if (canGoPrev) {
         e.preventDefault();
@@ -95,9 +110,18 @@ export default function Drivers({ drives }: DriversProps) {
         goTo(index - 1);
         return;
       }
+      // 🔥 NOVO: no primeiro slide, desbloqueia o FullpageScroller e deixa ele assumir
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
       return;
     }
   };
+
+  // 🔥 NOVO: quando o índice muda, rebloqueia o scroll se não estiver nos extremos
+  useEffect(() => {
+    if (index > 0 && index < lastIndex) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    }
+  }, [index, lastIndex]);
 
   const isIntroSlide = index === 0;
   const driveSlide = !isIntroSlide ? drives[index - 1] : null;
@@ -127,16 +151,19 @@ export default function Drivers({ drives }: DriversProps) {
               coverOpacity={1}
             >
               <GridItem rowStart={1} colStart={1} colSpan={2}>
-                <h3 className="text-[14.815vh] leading-[14.815vh]">Drivers</h3>
+                <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
+                  Drivers
+                </h3>
               </GridItem>
 
               <GridItem
-                rowStart={2}
-                colSpan={3}
-                colStart={9}
-                className="h-full flex items-center"
+                className="
+                  h-full flex items-center
+                  col-start-1 row-start-2 col-span-8 
+                  lg:col-start-7 lg:col-span-8
+                  xl:col-start-9 xl:col-span-3"
               >
-                <p>
+                <p className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12">
                   Os drivers traduzem nossos valores e ações, expressando como
                   fazemos o que fazemos.
                 </p>

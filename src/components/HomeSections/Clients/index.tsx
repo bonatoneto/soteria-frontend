@@ -18,7 +18,7 @@ export default function Clients() {
   return (
     <GridContainer rows={2} cols={6} textMiddle={false}>
       <GridItem rowStart={1} colStart={1} colEnd={3} className="self-end">
-        <h3 className="text-[clamp(3.75rem,7rem,10rem)] leading-[clamp(3.75rem,7rem,10rem)] text-[#737373]">
+        <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] text-[#737373]">
           Clientes
         </h3>
       </GridItem>

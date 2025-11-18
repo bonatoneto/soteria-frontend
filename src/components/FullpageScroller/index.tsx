@@ -15,7 +15,7 @@ type Props = {
 export default function FullpageScroller({
   children,
   duration = 0.8,
-  ease = [0.22, 1, 0.36, 1], // bezier desejado
+  ease = [0.22, 1, 0.36, 1],
   onIndexChange,
   onScrollToIndexReady,
   className = "",
@@ -25,7 +25,9 @@ export default function FullpageScroller({
   const animatingRef = useRef(false);
   const touchStartY = useRef<number | null>(null);
 
-  // normaliza: se veio um array [x1,y1,x2,y2], converte para função Easing
+  // 🔥 NOVO: ref para controlar se o scroll está bloqueado
+  const scrollBlockedRef = useRef(false);
+
   const resolvedEase: Easing | Easing[] =
     Array.isArray(ease) &&
     ease.length === 4 &&
@@ -45,7 +47,7 @@ export default function FullpageScroller({
       if (target === index) return;
       animatingRef.current = true;
       setIndex(target);
-      onIndexChange?.(target); // <— avisa quem está ouvindo
+      onIndexChange?.(target);
       setTimeout(() => (animatingRef.current = false), duration * 1000 + 60);
     },
     [index, duration, slides.length, onIndexChange, clamp]
@@ -55,6 +57,9 @@ export default function FullpageScroller({
   const prev = useCallback(() => goTo(index - 1), [goTo, index]);
 
   const onWheel = (e: React.WheelEvent) => {
+    // 🔥 NOVO: se o scroll está bloqueado, não faz nada
+    if (scrollBlockedRef.current) return;
+
     if (animatingRef.current) return;
     if (Math.abs(e.deltaY) < 20) return;
     e.preventDefault();
@@ -65,10 +70,17 @@ export default function FullpageScroller({
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartY.current = e.touches[0].clientY;
   };
+
   const onTouchMove = (e: React.TouchEvent) => {
+    // 🔥 NOVO: se o scroll está bloqueado, não previne o comportamento padrão
+    if (scrollBlockedRef.current) return;
     e.preventDefault();
   };
+
   const onTouchEnd = (e: React.TouchEvent) => {
+    // 🔥 NOVO: se o scroll está bloqueado, não faz nada
+    if (scrollBlockedRef.current) return;
+
     if (touchStartY.current == null) return;
     const delta = e.changedTouches[0].clientY - touchStartY.current;
     if (Math.abs(delta) > 40) delta < 0 ? next() : prev();
@@ -99,12 +111,33 @@ export default function FullpageScroller({
     };
   }, []);
 
-  // Expõe a função goTo via callback
   useEffect(() => {
     if (onScrollToIndexReady) {
       onScrollToIndexReady(goTo);
     }
   }, [goTo, onScrollToIndexReady]);
+
+  // 🔥 NOVO: expõe funções para bloquear/desbloquear o scroll via evento customizado
+  useEffect(() => {
+    const handleBlockScroll = () => {
+      scrollBlockedRef.current = true;
+    };
+
+    const handleUnblockScroll = () => {
+      scrollBlockedRef.current = false;
+    };
+
+    window.addEventListener("fullpage:block-scroll", handleBlockScroll);
+    window.addEventListener("fullpage:unblock-scroll", handleUnblockScroll);
+
+    return () => {
+      window.removeEventListener("fullpage:block-scroll", handleBlockScroll);
+      window.removeEventListener(
+        "fullpage:unblock-scroll",
+        handleUnblockScroll
+      );
+    };
+  }, []);
 
   return (
     <div
@@ -126,25 +159,6 @@ export default function FullpageScroller({
           </section>
         ))}
       </motion.div>
-
-      {/* <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            aria-label={`Ir para seção ${i + 1}`}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              goTo(i);
-            }}
-            className={`pointer-events-auto h-2 w-2 rounded-full transition-all ${
-              i === index
-                ? "scale-125 opacity-100 bg-white"
-                : "opacity-50 bg-white/60"
-            }`}
-          />
-        ))}
-      </div> */}
     </div>
   );
 }

@@ -128,7 +128,7 @@ export default function AboutPage() {
             cover={contactUs.cover}
             uid={contactUs.uid}
           />
-
+          {/* 
           <WorkWithUs
             key={workWithUs.uid}
             title={workWithUs.title}
@@ -137,7 +137,7 @@ export default function AboutPage() {
             uid={workWithUs.uid}
           />
 
-          <BusinnessAnalyst />
+          <BusinnessAnalyst /> */}
 
           <Footer />
         </FullpageScroller>

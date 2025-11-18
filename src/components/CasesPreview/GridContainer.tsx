@@ -115,7 +115,11 @@ export default function GridContainer({
   coverKey,
 }: GridContainerProps) {
   return (
-    <div className={`relative ${fullWidth ? 'w-screen' : 'w-full'} min-h-dvh h-screen overflow-hidden bg-black`}>
+    <div
+      className={`relative ${
+        fullWidth ? "w-screen" : "w-full"
+      } min-h-dvh h-screen overflow-hidden bg-black`}
+    >
       {cover &&
         (animateCover ? (
           // 🔹 Versão animada: vem da direita com fade e sai pra esquerda
@@ -137,12 +141,15 @@ export default function GridContainer({
                   muted
                 />
               ) : (
-                <Image
-                  className="object-cover w-full h-full"
-                  src={cover}
-                  alt="Background Cases"
-                  fill
-                />
+                <>
+                  <Image
+                    className="object-cover w-full h-full"
+                    src={cover}
+                    alt="Background Cases"
+                    fill
+                  />
+                  <div className="absolute inset-0 bg-black/50 z-10"></div>
+                </>
               )}
             </motion.div>
           </AnimatePresence>

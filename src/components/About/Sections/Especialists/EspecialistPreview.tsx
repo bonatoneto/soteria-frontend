@@ -70,31 +70,38 @@ export default function EspecialistPreview({
         whileInView="show"
         viewport={{ amount: 0.6, once: false }}
       >
+        {/* Imagem de fundo no mobile - posicionada absolutamente */}
+        <motion.div
+          variants={itemFadeUp}
+          className="absolute inset-0 lg:hidden z-0"
+        >
+          <Image
+            src={cover}
+            alt={title}
+            fill
+            className="object-contain"
+            priority
+          />
+          {/* Overlay escuro para dar destaque ao texto */}
+          <div className="absolute inset-0 bg-black/50"></div>
+        </motion.div>
+
         {/* NÃO mande mais 'cover' para virar BG */}
-        <GridContainer cols={6} rows={2}>
-          {/* Título à esquerda */}
+        <GridContainer cols={12} rows={2}>
+          {/* Título à esquerda - 4 colunas de 12 */}
           <motion.h2
             variants={itemFadeUp}
             initial={false}
-            className="flex items-end text-[14.81vh] col-span-2 col-start-1 leading-[95%] text-[#737373]"
+            className="flex items-end text-[14.81vh] col-span-4 col-start-1 leading-[95%] text-[#737373] relative z-10"
           >
             {title}
           </motion.h2>
 
-          {/* Texto no meio */}
-          <div className="col-span-2 col-start-2 row-start-2 row-end-2 place-self-center">
+          {/* Texto no meio - 5 colunas de 12 (equivalente a 2.5 de 6) */}
+          <div className="col-span-8 lg:col-span-5 col-start-1 lg:col-start-3 row-start-2 row-end-2 place-self-center relative z-10">
             <motion.div
               variants={itemFadeUp}
-              className="relative max-h-[38vh] overflow-y-auto pr-3 text-[#737373] break-words hyphens-auto custom-scroll"
-              style={{
-                WebkitOverflowScrolling: "touch",
-                maskImage:
-                  "linear-gradient(180deg, #000 85%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(180deg, #000 85%, transparent 100%)",
-                scrollbarWidth: "thin",
-                scrollbarColor: "#8c8c8c transparent",
-              }}
+              className="mb-[110px] relative max-h-[38vh] pr-3 text-[#737373] break-words hyphens-auto custom-scroll"
               onWheel={(e) => {
                 const el = e.currentTarget;
                 const atTop = el.scrollTop === 0;
@@ -106,28 +113,22 @@ export default function EspecialistPreview({
                   e.stopPropagation();
               }}
             >
-              <p
-                className="whitespace-pre-line pb-6 text-[1.667vh]"
-                style={{
-                  lineHeight: 1.6,
-                }}
-              >
+              <p className="whitespace-pre-line text-[clamp(0.75rem,0.75vw,1.125rem)]">
                 {text}
               </p>
             </motion.div>
           </div>
 
-          {/* >>> Imagem à direita (não é mais background) */}
+          {/* Imagem à direita - 4 colunas de 12 - APENAS NO DESKTOP */}
           <motion.div
             variants={itemFadeUp}
-            className="col-start-5 col-span-2 row-start-1 row-end-3 justify-self-end self-center"
+            className="hidden lg:block col-start-9 col-span-4 row-start-1 row-end-3 lg:justify-self-end lg:self-center relative h-screen w-full"
           >
             <Image
               src={cover}
               alt={title}
-              width={800}
-              height={1000}
-              className="max-h-screen w-auto object-contain"
+              fill
+              className="object-contain"
               priority
             />
           </motion.div>

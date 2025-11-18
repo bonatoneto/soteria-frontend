@@ -60,10 +60,10 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     };
 
     updateSpacing();
-    window.addEventListener('resize', updateSpacing);
+    window.addEventListener("resize", updateSpacing);
 
     return () => {
-      window.removeEventListener('resize', updateSpacing);
+      window.removeEventListener("resize", updateSpacing);
     };
   }, []);
 
@@ -135,7 +135,9 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         }}
       />
       <div
-        className={`divider-line ${mounted ? "divider-visible" : ""} mb-4 md:mb-0`}
+        className={`divider-line ${
+          mounted ? "divider-visible" : ""
+        } mb-4 md:mb-0`}
         style={{
           backgroundColor: currentDividerColor,
           bottom: `${spacing}px`,
@@ -173,7 +175,9 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         {middleLabelNode}
       </span>
       <span
-        className={`divider-label ${mounted ? "divider-visible" : ""} pb-4 md:pb-0`}
+        className={`divider-label ${
+          mounted ? "divider-visible" : ""
+        } pb-4 md:pb-0`}
         style={{
           color: currentLabelColor,
           bottom: `calc(${spacing}px - 20px)`,

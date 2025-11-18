@@ -27,12 +27,14 @@ type NumbersProps = {
     colStart: number;
   };
   variant: "primary" | "secondary";
+  titleGray?: boolean;
 };
 
 export default function Numbers({
   titleContent,
   numbers = [],
   coverImage,
+  titleGray,
 }: NumbersProps) {
   return (
     <GridContainer cols={10} rows={2} textMiddle={false}>
@@ -41,7 +43,11 @@ export default function Numbers({
         rowStart={titleContent.rowStart}
         colStart={titleContent.colStart}
       >
-        <h3 className="text-[20.833vh] leading-none whitespace-nowrap overflow-hidden">
+        <h3
+          className={`text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] lg:whitespace-nowrap overflow-hidden ${
+            titleGray ? "text-[#737373]" : ""
+          }`}
+        >
           {titleContent.title}
         </h3>
       </GridItem>
@@ -57,11 +63,15 @@ export default function Numbers({
           <div className="flex flex-col items-center gap-6">
             <AnimatedNumber
               value={item.number}
-              className={"text-[20.833vh]"}
+              className={`text-[clamp(3.75rem,7rem,10rem)] leading-[clamp(3.75rem,7rem,10rem)] ${
+                titleGray ? "text-[#737373]" : ""
+              }`}
               delay={index * 1000}
             />
             <p
-              className={`text-sm-text leading-sm-text h-24 ${item.marginLeft}`}
+              className={`text-sm-text leading-sm-text h-24 ${
+                item.marginLeft
+              }  ${titleGray ? "text-[#737373]" : ""}`}
             >
               {item.description}
             </p>

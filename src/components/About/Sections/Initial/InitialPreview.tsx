@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MouseEvent, useRef, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 import GridContainer from "./GridContainer";
 import View from "./View";
 import { motion } from "framer-motion";
@@ -14,7 +14,6 @@ export const containerStagger = {
     transition: {
       ease: easeExpo,
       duration: 1,
-      // controla o escalonamento dos filhos
       staggerChildren: 0.09,
       delayChildren: 0.12,
     },
@@ -50,6 +49,12 @@ export default function InitialPreview({
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
+  // 🔥 SOLUÇÃO: inicializar com null para evitar hydration mismatch
+  const [titleSpacing, setTitleSpacing] = useState<number | null>(null);
+
+  // 🔥 SOLUÇÃO: estado para controlar se o componente montou no cliente
+  const [mounted, setMounted] = useState(false);
+
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -58,13 +63,37 @@ export default function InitialPreview({
     setMousePosition({ x, y });
   };
 
+  // 🔥 SOLUÇÃO: marcar componente como montado
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // 🔥 SOLUÇÃO: atualizar espaçamento apenas após montagem
+  useEffect(() => {
+    if (!mounted) return;
+
+    const updateSpacing = () => {
+      if (window.innerWidth < 768) {
+        setTitleSpacing(16); // mobile: 16px
+      } else {
+        setTitleSpacing(80); // desktop: 80px
+      }
+    };
+
+    updateSpacing();
+    window.addEventListener("resize", updateSpacing);
+
+    return () => {
+      window.removeEventListener("resize", updateSpacing);
+    };
+  }, [mounted]);
+
   return (
     <Link href={`/cases/${uid}`}>
       <motion.div
         ref={containerRef}
         onMouseMove={handleMouseMove}
         className="relative overflow-hidden"
-        // dispara assim que o slide entrar bem visível na tela
         variants={containerStagger}
         initial="hidden"
         whileInView="show"
@@ -74,21 +103,25 @@ export default function InitialPreview({
           <motion.h2
             variants={itemFadeUp}
             initial={false}
-            className="w-full flex items-end text-[#C6C4C4] whitespace-nowrap text-[14.81vh] leading-none"
-            style={{ letterSpacing: "-0.02em" }}
+            className="w-full flex items-end text-[#C6C4C4] whitespace-nowrap text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]"
+            style={{
+              // 🔥 SOLUÇÃO: aplicar margin apenas após montagem, caso contrário usa classe Tailwind
+              marginRight:
+                titleSpacing !== null ? `${titleSpacing}px` : undefined,
+            }}
           >
             {title}
           </motion.h2>
 
           <motion.p
             variants={itemFadeUp}
-            className="text-[1.667vh] col-span-2 col-start-5 row-start-2 row-end-3 place-self-center"
+            // 🔥 SOLUÇÃO: remover quebras de linha e espaços extras da className
+            className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12 col-start-1 col-span-12 lg:col-span-2 lg:col-start-5 row-start-2 row-end-3 place-self-center"
           >
             {text}
           </motion.p>
         </GridContainer>
 
-        {/* Botão/Callout também entra no stagger */}
         <motion.div
           variants={itemFadeUp}
           className="pointer-events-none absolute z-50"

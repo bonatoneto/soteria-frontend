@@ -17,17 +17,14 @@ export default function ManifestSection() {
   return (
     <GridContainer>
       <GridItem
-        rowStart={2}
-        colStart={5}
-        colEnd={2}
-        colSpan={2}
-        className="mb-8"
+        className="
+        mb-1 col-start-1 row-start-2 col-span-8 
+        md:col-start-1 md:mb-5
+        lg:mb-4 lg:col-start-2 lg:col-span-8
+        xl:mb-8 xl:col-start-5 xl:col-span-2"
       >
         {paragraphs.map((text, index) => (
-          <p
-            key={index}
-            className="text-[clamp(0.75rem,0.80vw,1.125rem)] mb-2 whitespace-pre-line"
-          >
+          <p key={index} className="text-[clamp(0.75rem,0.80vw,1.125rem)] mb-2">
             {text}
           </p>
         ))}

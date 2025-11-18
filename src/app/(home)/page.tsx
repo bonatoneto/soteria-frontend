@@ -7,7 +7,6 @@ import AnimatedMenu from "@/components/Menu";
 import { MenuProvider } from "@/contexts/MenuContext";
 
 import CasesShell from "@/components/CasesShell";
-import FullpageScroller from "@/components/FullpageScroller";
 
 import Section from "@/components/Section";
 import Hero from "@/components/HomeSections/Hero";
@@ -24,9 +23,10 @@ import Footer from "@/components/Footer";
 
 import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 import Preloader from "@/components/HomePreloader";
+
+import FullpageScroller from "@/components/FullpageScroller";
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 
-// === mesmos easings usados no About ===
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
 const containerStagger = {
@@ -63,49 +63,50 @@ export default function Home() {
         <AnimatedMenu />
 
         <main className="font-primary">
-          {/* Casca que desenha as linhas/labels como no About */}
           <CasesShell activeIndex={active}>
-            {/* FullpageScroller controla o “slide” da Home */}
             <FullpageScroller onIndexChange={setActive}>
-              {/* ========== SLIDE 1 – HERO ========== */}
+              {/* SLIDE 1 – HERO */}
               <Section variant="primary">
                 <Hero />
               </Section>
 
-              {/* ========== SLIDE 2 – VÍDEO ========== */}
+              {/* SLIDE 2 – VÍDEO */}
               <VideoSection videoPath="/assets/video-testimonials.mp4" />
 
-              {/* ========== SLIDE 3 – MANIFESTO ========== */}
+              {/* SLIDE 3 – MANIFESTO */}
               <Section variant="primary">
                 <ManifestSection />
               </Section>
 
-              {/* ========== SLIDE 4 – Clientes ========== */}
+              {/* SLIDE 4 – Clientes */}
               <Section variant="primary">
                 <Clients />
               </Section>
 
-              {/* ========== SLIDE 4 – CLIENTES LOGOS / GRID ========== */}
+              {/* 
+                SLIDE 5 – CLIENTES HORIZONTAL 
+                Agora este componente recebe as props automaticamente do FullpageScroller
+              */}
               <Section variant="primary">
                 <ClientsHorizontal clients={MOCK_CLIENTS} />
               </Section>
 
-              {/* ========== SLIDE – DRIVERS ========== */}
+              {/* SLIDE 6 – DRIVERS */}
               <Section variant="primary">
                 <Drivers drives={MOCK_DRIVE} />
               </Section>
 
-              {/* ========== SLIDE – SERVIÇOS ========== */}
+              {/* SLIDE 7 – SERVIÇOS */}
               <Section variant="primary">
                 <Services />
               </Section>
 
-              {/* ========== SLIDE – TESTEMUNHOS ========== */}
+              {/* SLIDE 8 – TESTEMUNHOS */}
               <Section variant="primary">
                 <Testimonials />
               </Section>
 
-              {/* ========== SLIDE – FOOTER ========== */}
+              {/* SLIDE 9 – FOOTER */}
               <Section as="footer" variant="secondary">
                 <Footer showBackToTop={true} />
               </Section>

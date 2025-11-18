@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
 import GridContainer, {
   GridItem,
@@ -37,7 +37,6 @@ const textVariants = {
   }),
 };
 
-// 👉 animação do SLIDE inteiro (cliente ↔ numbers)
 const slideVariants = {
   enter: (direction: number) => ({
     x: direction > 0 ? "100%" : "-100%",
@@ -60,8 +59,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
   const [direction, setDirection] = useState<1 | -1>(1);
   const animatingRef = useRef(false);
 
-  // 0..clients.length-1 = clientes
-  // clients.length = Numbers
   const totalSlides = clients.length + 1;
   const lastIndex = totalSlides - 1;
 
@@ -87,17 +84,28 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
     [clamp, index]
   );
 
+  // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
+  useEffect(() => {
+    // Bloqueia quando o componente monta
+    window.dispatchEvent(new Event("fullpage:block-scroll"));
+
+    return () => {
+      // Desbloqueia quando o componente desmonta
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    };
+  }, []);
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (animatingRef.current) return;
 
     const delta = e.deltaY || e.deltaX || 0;
-    if (Math.abs(delta) < 50) return; // deadzone
+    if (Math.abs(delta) < 50) return;
 
     const dir = delta > 0 ? 1 : -1;
     const canGoNext = index < lastIndex;
     const canGoPrev = index > 0;
 
-    // rolando pra baixo
+    // rolando pra baixo/direita
     if (dir > 0) {
       if (canGoNext) {
         e.preventDefault();
@@ -105,11 +113,12 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
         goTo(index + 1);
         return;
       }
-      // no último (Numbers) → deixa o FullpageScroller assumir
+      // 🔥 NOVO: no último slide, desbloqueia o FullpageScroller e deixa ele assumir
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
       return;
     }
 
-    // rolando pra cima
+    // rolando pra cima/esquerda
     if (dir < 0) {
       if (canGoPrev) {
         e.preventDefault();
@@ -117,10 +126,18 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
         goTo(index - 1);
         return;
       }
-      // no primeiro → deixa o FullpageScroller assumir
+      // 🔥 NOVO: no primeiro slide, desbloqueia o FullpageScroller e deixa ele assumir
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
       return;
     }
   };
+
+  // 🔥 NOVO: quando o índice muda, rebloqueia o scroll se não estiver nos extremos
+  useEffect(() => {
+    if (index > 0 && index < lastIndex) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    }
+  }, [index, lastIndex]);
 
   const isNumbersSlide = index === clients.length;
   const current = !isNumbersSlide ? clients[index] ?? clients[0] : null;
@@ -138,9 +155,9 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
           exit="exit"
         >
           {isNumbersSlide ? (
-            // 🔵 SLIDE "BY THE NUMBERS" AGORA ENTRA/SÁI NA HORIZONTAL TAMBÉM
             <Numbers
               variant="primary"
+              titleGray={true}
               titleContent={{
                 title: "By the numbers",
                 colSpan: 8,
@@ -186,7 +203,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
               ]}
             />
           ) : (
-            // 🟥 SLIDES DOS CLIENTES – mesma estrutura do Drivers
             <GridContainer
               rows={2}
               cols={12}
@@ -207,7 +223,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[10rem] leading-40"
+                      className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]"
                     >
                       {current?.title}
                     </motion.h3>
@@ -216,10 +232,11 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
               </GridItem>
 
               <GridItem
-                rowStart={2}
-                colSpan={3}
-                colStart={9}
-                className="h-full flex items-center"
+                className="h-full flex items-center
+                col-start-1 row-start-2 col-span-12
+                md:col-start-1
+                lg:col-start-2 lg:col-span-8
+                xl:col-start-9 xl:col-span-3"
               >
                 <div className="relative">
                   <AnimatePresence mode="wait" custom={direction}>
@@ -230,7 +247,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[1.667vh] leading-relaxed"
+                      className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
                     >
                       {current?.description}
                     </motion.p>

@@ -126,6 +126,7 @@ export const CASES = [
     uid: "gazin",
     category: "Varejo e atacado",
     about: {
+      cover: "/assets/images/bg-gazin-preview.png",
       title: "Grupo Dimas",
       description:
         "Com quase 60 anos desde a sua fundação o Grupo Gazin é uma das maiores redes brasileiras de varejo e atacado, presente em 16 estados com mais de 369 lojas.",
@@ -155,7 +156,7 @@ export const CASES = [
     highlights: {
       title: "Highlights",
       numbers: [
-        { label: "crescimento nas vendas da Black Friday", value: "23%" },
+        { label: "crescimento nas vendas da Black Friday", value: "+23%" },
         {
           label:
             "taxa média de abandono convertida em oportunidade (fonte: E-Commerce Radar)",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useDividers } from "@/contexts/DividersContext";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ReactNode, useRef } from "react";
 import { twMerge } from "tailwind-merge";
@@ -34,11 +34,6 @@ type GridContainerProps = {
   coverKey?: string | number;
 };
 
-const variantStyles = {
-  primary: "text-basic-off-white",
-  secondary: "text-basic-gray-02",
-};
-
 const variantColors = {
   primary: "#C6C4C4",
   secondary: "#737373",
@@ -57,7 +52,9 @@ export function GridItem({
 }: GridItemProps) {
   const { variant } = useDividers();
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+
+  // ✅ Sempre usa a cor correspondente ao variant atual do contexto
+  const targetColor = variantColors[variant];
 
   const gridStyle: React.CSSProperties = {
     ...(colStart && colSpan && { gridColumn: `${colStart} / span ${colSpan}` }),
@@ -75,11 +72,12 @@ export function GridItem({
     ...(rowStart && !rowEnd && !rowSpan && { gridRowStart: rowStart }),
     ...(rowEnd && !rowStart && !rowSpan && { gridRowEnd: rowEnd }),
     ...(rowSpan && !rowStart && !rowEnd && { gridRow: `span ${rowSpan}` }),
+    // ✅ Define a cor diretamente no style para garantir renderização correta
+    color: targetColor,
   };
 
   const mergedClasses = twMerge(
     "text-lg leading-5",
-    variantStyles[variant],
     className
   );
 
@@ -115,6 +113,11 @@ export default function GridContainer({
   coverKey,
 }: GridContainerProps) {
   return (
+    <div
+      className={`relative ${
+        fullWidth ? "w-screen" : "w-full"
+      } min-h-dvh h-screen overflow-hidden bg-black`}
+    >
     <div
       className={`relative ${
         fullWidth ? "w-screen" : "w-full"

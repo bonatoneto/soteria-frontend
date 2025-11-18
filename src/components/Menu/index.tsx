@@ -261,62 +261,58 @@ export default function AnimatedMenu() {
         ref={mobilePanelRef}
         style={{
           pointerEvents: isActive ? "auto" : "none",
-          display: isActive ? "block" : "none",
         }}
       >
-        {isActive && (
-          <>
-            <div
-              onClick={() => setIsActive(false)}
-              className="w-full flex justify-end cursor-pointer z-1000"
-            >
-              <Image
-                src={CloseButton}
-                width={32}
-                height={32}
-                alt="close"
-                className="w-8 h-8"
-              />
-            </div>
-            <div className="flex w-full h-full items-center justify-center">
-              <nav>
-                <ul className="flex flex-col gap-6 items-center pb-12">
-                  {menuItems.map((item, i) => (
-                    <li
-                      key={item.link}
-                      ref={(el) => {
-                        mobileItemsRef.current[i] = el;
-                      }}
-                      onClick={() => router.push(item.link)}
-                      className={`text-[2.25rem] leading-[100%] w-fit border-b cursor-pointer whitespace-nowrap ${
-                        pathname === item.link
-                          ? "text-basic-off-white border-basic-off-white"
-                          : "text-black border-black hover:text-basic-off-white hover:border-basic-off-white"
-                      }`}
-                    >
-                      {item.text}
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-            <ul className="flex flex-col gap-1 relative bottom-24 w-full text-center">
-              {["português", "english"].map((lang, i) => (
+        <div
+          onClick={() => setIsActive(false)}
+          className="w-full flex justify-end cursor-pointer z-1000"
+          style={{ opacity: isActive ? 1 : 0 }}
+        >
+          <Image
+            src={CloseButton}
+            width={32}
+            height={32}
+            alt="close"
+            className="w-8 h-8"
+          />
+        </div>
+        <div className="flex w-full h-full items-center justify-center">
+          <nav>
+            <ul className="flex flex-col gap-6 items-center pb-12">
+              {menuItems.map((item, i) => (
                 <li
-                  key={lang}
+                  key={item.link}
                   ref={(el) => {
-                    mobileLeftRef.current[i] = el;
+                    mobileItemsRef.current[i] = el;
                   }}
-                  className={`text-[1.25rem] leading-[100%] p-2 ${
-                    i === 1 ? "text-[#464646]" : "text-black"
+                  onClick={() => router.push(item.link)}
+                  className={`text-[2.25rem] leading-[100%] w-fit border-b cursor-pointer whitespace-nowrap ${
+                    pathname === item.link
+                      ? "text-basic-off-white border-basic-off-white"
+                      : "text-black border-black hover:text-basic-off-white hover:border-basic-off-white"
                   }`}
                 >
-                  {lang}
+                  {item.text}
                 </li>
               ))}
             </ul>
-          </>
-        )}
+          </nav>
+        </div>
+        <ul className="flex flex-col gap-1 relative bottom-24 w-full text-center">
+          {["português", "english"].map((lang, i) => (
+            <li
+              key={lang}
+              ref={(el) => {
+                mobileLeftRef.current[i] = el;
+              }}
+              className={`text-[1.25rem] leading-[100%] p-2 ${
+                i === 1 ? "text-[#464646]" : "text-black"
+              }`}
+            >
+              {lang}
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );

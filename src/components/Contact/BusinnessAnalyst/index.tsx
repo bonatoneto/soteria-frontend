@@ -2,7 +2,7 @@
 
 import GridContainer, {
   GridItem,
-} from "@/components/CasesPreview/GridContainer";
+} from "@/components/GridContainer";
 import { MOCK_BUSINESSANALYTICS } from "@/mock";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";

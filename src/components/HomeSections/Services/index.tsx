@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import GridContainer, {
   GridItem,
-} from "@/components/CasesPreview/GridContainer";
+} from "@/components/GridContainer";
 import Image from "next/image";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);

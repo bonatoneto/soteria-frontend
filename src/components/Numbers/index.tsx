@@ -11,6 +11,7 @@ type NumberItem = {
   colSpan: number;
   rowStart: number;
   colStart: number;
+  colEnd?: number;
   marginLeft?: string;
 };
 

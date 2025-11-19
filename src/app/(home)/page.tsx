@@ -1,7 +1,7 @@
 "use client";
 
 import { cubicBezier } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import AnimatedMenu from "@/components/Menu";
 import { MenuProvider } from "@/contexts/MenuContext";
@@ -52,9 +52,22 @@ const itemFadeUp = {
 export default function Home() {
   const [active, setActive] = useState(0);
 
+  // Log para depuração do índice ativo
+  useEffect(() => {
+    console.log('Índice ativo do FullpageScroller:', active);
+  }, [active]);
+
   return (
     <>
       <Preloader />
+
+      {/* Botão para testar scroll para o topo */}
+      <button
+        style={{ position: 'fixed', top: 16, right: 16, zIndex: 9999 }}
+        onClick={() => setActive(0)}
+      >
+        Ir para o topo
+      </button>
 
       <MenuProvider>
         <AnimatedMenu />

@@ -52,10 +52,7 @@ export default function Footer({
               Let’s orchestrate the change together
             </h3>
             <div>
-              <a
-                className="flex items-center gap-4 py-2 text-[1.852vh]"
-                href="#"
-              >
+              <a className="flex items-center gap-4 py-2 text-xs" href="#">
                 lets&apos;s get started
                 <Image
                   src="/assets/icons/top-right-arrow.svg"
@@ -76,7 +73,7 @@ export default function Footer({
           className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
         >
           <div className="flex gap-5 lg:gap-36 max-h-[400px]">
-            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+            <div className="flex flex-col gap-6 text-lg justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-2">
@@ -121,7 +118,7 @@ export default function Footer({
                 política de privacidade
               </a>
             </div>
-            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
+            <div className="flex flex-col gap-6 text-lg justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Social</span>
                 <ul className="flex flex-col gap-2">
@@ -161,10 +158,10 @@ export default function Footer({
           className="md:hidden flex items-start h-full mt-24 xl:col-start-9! max-h-[400px]"
         >
           <div className="flex gap-4 max-h-[400px]">
-            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
-              <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6 text-xs justify-between">
+              <div className="flex flex-col gap-4">
                 <span className="uppercase">Menu</span>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-0">
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
@@ -200,16 +197,16 @@ export default function Footer({
                 </ul>
               </div>
               <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
                 href="#"
               >
                 política de privacidade
               </a>
             </div>
-            <div className="flex flex-col gap-6 text-[1.667vh] justify-between">
-              <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-0 text-xs justify-between">
+              <div className="flex flex-col gap-4">
                 <span className="uppercase">Social</span>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-0">
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
@@ -229,7 +226,7 @@ export default function Footer({
                 </ul>
               </div>
               <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
                 href="#"
               >
                 curitiba, brasil

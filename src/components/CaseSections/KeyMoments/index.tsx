@@ -7,9 +7,9 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem
         rowStart={1}
-        colSpan={6}
+        colSpan={8}
         colStart={1}
-        colEnd={6}
+        colEnd={8}
       >
         <h2 className="relative text-6xl md:text-lg-title leading-lg-title">
           {title}
@@ -31,7 +31,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         rowEnd={2}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:col-start-9! lg:col-end-13! lg:row-start-1! lg:row-end-2!"
+        className="flex h-full object-center object-cover lg:col-start-9! lg:col-end-13! lg:row-start-1! lg:row-end-3!"
       >
         <Image
           width={1920}

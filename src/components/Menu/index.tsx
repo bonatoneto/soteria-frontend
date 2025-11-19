@@ -25,14 +25,13 @@ export default function AnimatedMenu() {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
   const leftRef = useRef<(HTMLLIElement | null)[]>([]);
-  // Mobile refs
   const mobilePanelRef = useRef<HTMLDivElement | null>(null);
   const mobileItemsRef = useRef<(HTMLLIElement | null)[]>([]);
   const mobileLeftRef = useRef<(HTMLLIElement | null)[]>([]);
-  const hasOpenedOnce = useRef(false);
+  const animationRef = useRef<gsap.core.Timeline | null>(null);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Detecta e monitora mudanças de tamanho de tela
+  // Detecta mudanças de tamanho de tela
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
@@ -45,31 +44,42 @@ export default function AnimatedMenu() {
 
   // Inicializa o painel fora da tela
   useEffect(() => {
-    if (panelRef.current) {
-      gsap.set(panelRef.current, { xPercent: 100 });
+    const panel = isMobile ? mobilePanelRef.current : panelRef.current;
+    if (panel) {
+      gsap.set(panel, { xPercent: 100 });
     }
-    if (mobilePanelRef.current) {
-      gsap.set(mobilePanelRef.current, { xPercent: 100 });
-    }
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     setIsMenuOpen(isActive);
   }, [isActive, setIsMenuOpen]);
 
   useEffect(() => {
+    // Cancela qualquer animação em andamento
+    if (animationRef.current) {
+      animationRef.current.kill();
+    }
+
+    const panel = isMobile ? mobilePanelRef.current : panelRef.current;
+    if (!panel) return;
+
     if (isActive) {
-      hasOpenedOnce.current = true;
+      // Habilita a visibilidade
+      panel.style.visibility = "visible";
+      panel.style.pointerEvents = "auto";
+
+      const tl = gsap.timeline();
+      animationRef.current = tl;
+
       if (isMobile) {
         // Animação de abertura mobile
-        const tl = gsap.timeline();
         tl.fromTo(
           mobilePanelRef.current,
           { xPercent: 100 },
           { xPercent: 0, duration: 0.5, ease: "power4.out" }
         );
         tl.fromTo(
-          mobileItemsRef.current,
+          mobileItemsRef.current.filter(Boolean),
           { y: 40, opacity: 0 },
           {
             y: 0,
@@ -80,16 +90,27 @@ export default function AnimatedMenu() {
           },
           "-=0.3"
         );
+        tl.fromTo(
+          mobileLeftRef.current.filter(Boolean),
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: "power2.out",
+            stagger: 0.05,
+          },
+          "-=0.4"
+        );
       } else {
         // Animação de abertura desktop
-        const tl = gsap.timeline();
         tl.fromTo(
           panelRef.current,
           { xPercent: 100 },
-          { xPercent: 0, duration: 0.6, ease: "power4.out" }
+          { xPercent: 0, duration: 1.0, ease: "power4.out" }
         );
         tl.fromTo(
-          itemsRef.current,
+          itemsRef.current.filter(Boolean),
           { y: 60, opacity: 0, rotate: 5 },
           {
             y: 0,
@@ -102,7 +123,7 @@ export default function AnimatedMenu() {
           "-=0.3"
         );
         tl.fromTo(
-          leftRef.current,
+          leftRef.current.filter(Boolean),
           { y: 40, opacity: 0 },
           {
             y: 0,
@@ -114,13 +135,59 @@ export default function AnimatedMenu() {
           "-=0.5"
         );
       }
-    } else if (hasOpenedOnce.current) {
+    } else {
+      // Animação de fechamento
+      const tl = gsap.timeline({
+        onComplete: () => {
+          panel.style.visibility = "hidden";
+          panel.style.pointerEvents = "none";
+        },
+      });
+      animationRef.current = tl;
+
       if (isMobile) {
         // Animação de fechamento mobile
-        const tl = gsap.timeline();
         const mobileItems = mobileItemsRef.current.filter(Boolean);
+        const mobileLeft = mobileLeftRef.current.filter(Boolean);
+
+        if (mobileLeft.length > 0) {
+          tl.to(mobileLeft, {
+            y: 20,
+            opacity: 0,
+            duration: 0.4,
+            ease: "power2.in",
+            stagger: 0.05,
+          });
+        }
+
         if (mobileItems.length > 0) {
-          tl.to(mobileItems, {
+          tl.to(
+            mobileItems,
+            {
+              y: 40,
+              opacity: 0,
+              duration: 0.4,
+              ease: "power2.in",
+              stagger: 0.06,
+            },
+            "-=0.3"
+          );
+        }
+
+        if (mobilePanelRef.current) {
+          tl.to(
+            mobilePanelRef.current,
+            { xPercent: 100, duration: 0.5, ease: "power4.in" },
+            "-=0.2"
+          );
+        }
+      } else {
+        // Animação de fechamento desktop
+        const leftItems = leftRef.current.filter(Boolean);
+        const rightItems = itemsRef.current.filter(Boolean);
+
+        if (leftItems.length > 0) {
+          tl.to(leftItems, {
             y: 40,
             opacity: 0,
             duration: 0.5,
@@ -128,27 +195,7 @@ export default function AnimatedMenu() {
             stagger: 0.08,
           });
         }
-        if (mobilePanelRef.current) {
-          tl.to(
-            mobilePanelRef.current,
-            { xPercent: 100, duration: 0.5, ease: "power4.in" },
-            mobileItems.length > 0 ? "-=0.3" : 0
-          );
-        }
-      } else {
-        // Animação de fechamento desktop
-        const tl = gsap.timeline();
-        const leftItems = leftRef.current.filter(Boolean);
-        const rightItems = itemsRef.current.filter(Boolean);
-        if (leftItems.length > 0) {
-          tl.to(leftItems, {
-            y: 40,
-            opacity: 0,
-            duration: 0.6,
-            ease: "power2.in",
-            stagger: 0.1,
-          });
-        }
+
         if (rightItems.length > 0) {
           tl.to(
             rightItems,
@@ -156,18 +203,19 @@ export default function AnimatedMenu() {
               y: 60,
               opacity: 0,
               rotate: 5,
-              duration: 0.8,
+              duration: 0.6,
               ease: "power4.in",
-              stagger: 0.08,
+              stagger: 0.06,
             },
-            leftItems.length > 0 ? "-=0.4" : 0
+            "-=0.3"
           );
         }
+
         if (panelRef.current) {
           tl.to(
             panelRef.current,
             { xPercent: 100, duration: 0.6, ease: "power4.in" },
-            rightItems.length > 0 || leftItems.length > 0 ? "-=0.5" : 0
+            "-=0.3"
           );
         }
       }
@@ -189,25 +237,19 @@ export default function AnimatedMenu() {
 
       <div
         ref={panelRef}
-        className="hidden md:flex fixed bg-[#737373] flex-col justify-between px-12 z-999"
+        className="hidden md:flex fixed bg-[#737373] flex-col justify-between px-12 z-999 top-0 left-0 right-0 bottom-0"
         style={{
-          pointerEvents: isActive ? "auto" : "none",
-          visibility: isActive ? "visible" : "hidden",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
+          visibility: "hidden",
+          pointerEvents: "none",
         }}
       >
-        {/* Botão fechar */}
-        {isActive && (
-          <div
-            onClick={() => setIsActive(false)}
-            className="fixed top-14 right-12 cursor-pointer z-1000"
-          >
-            <Image src={CloseButton} width={32} height={32} alt="close" />
-          </div>
-        )}
+        {/* Botão fechar desktop */}
+        <div
+          onClick={() => setIsActive(false)}
+          className="fixed top-14 right-12 cursor-pointer z-1000"
+        >
+          <Image src={CloseButton} width={32} height={32} alt="close" />
+        </div>
 
         {/* Idiomas */}
         <ul className="flex flex-col gap-1 absolute top-[68px] left-12">
@@ -260,21 +302,17 @@ export default function AnimatedMenu() {
         </nav>
       </div>
       <div
-        className="w-full h-dvh bg-[#737373] z-999 fixed px-4 text-center py-8 md:hidden transition"
+        className="w-full h-dvh bg-[#737373] z-999 fixed px-4 text-center py-8 md:hidden top-0 left-0 right-0 bottom-0"
         ref={mobilePanelRef}
         style={{
-          pointerEvents: isActive ? "auto" : "none",
-          visibility: isActive ? "visible" : "hidden",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
+          visibility: "hidden",
+          pointerEvents: "none",
         }}
       >
+        {/* Botão fechar mobile */}
         <div
           onClick={() => setIsActive(false)}
           className="w-full flex justify-end cursor-pointer z-1000"
-          style={{ opacity: isActive ? 1 : 0 }}
         >
           <Image
             src={CloseButton}

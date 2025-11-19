@@ -1,31 +1,28 @@
 "use client";
 
+import { cubicBezier } from "framer-motion";
 import { useState } from "react";
-import { motion, cubicBezier } from "framer-motion";
 
 import AnimatedMenu from "@/components/Menu";
 import { MenuProvider } from "@/contexts/MenuContext";
 
 import CasesShell from "@/components/CasesShell";
 
-import Section from "@/components/Section";
-import Hero from "@/components/HomeSections/Hero";
-import VideoSection from "@/components/HomeSections/Video";
-import ManifestSection from "@/components/HomeSections/ManifestSection";
+import Footer from "@/components/Footer";
 import Clients from "@/components/HomeSections/Clients";
-import ClientApresentation from "@/components/HomeSections/ClientApresentation";
-import Numbers from "@/components/Numbers";
 import Drivers from "@/components/HomeSections/Drivers";
-import Drive from "@/components/Drive";
+import Hero from "@/components/HomeSections/Hero";
+import ManifestSection from "@/components/HomeSections/ManifestSection";
 import Services from "@/components/HomeSections/Services";
 import Testimonials from "@/components/HomeSections/Testimonials";
-import Footer from "@/components/Footer";
+import VideoSection from "@/components/HomeSections/Video";
+import Section from "@/components/Section";
 
-import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 import Preloader from "@/components/HomePreloader";
+import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 
-import FullpageScroller from "@/components/FullpageScroller";
 import ClientsHorizontal from "@/components/ClientsHorizontal";
+import FullpageScroller from "@/components/FullpageScroller";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -64,7 +61,10 @@ export default function Home() {
 
         <main className="font-primary">
           <CasesShell activeIndex={active}>
-            <FullpageScroller onIndexChange={setActive}>
+            <FullpageScroller
+              activeIndex={active}
+              onIndexChange={setActive}
+            >
               {/* SLIDE 1 – HERO */}
               <Section variant="primary">
                 <Hero />

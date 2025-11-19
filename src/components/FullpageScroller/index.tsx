@@ -1,7 +1,7 @@
 "use client";
 
+import { cubicBezier, motion, type Easing } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, cubicBezier, type Easing } from "framer-motion";
 
 type Props = {
   children: React.ReactNode[] | React.ReactNode;
@@ -10,6 +10,7 @@ type Props = {
   className?: string;
   onIndexChange?: (index: number) => void;
   onScrollToIndexReady?: (scrollToIndex: (index: number) => void) => void;
+  activeIndex?: number; // controlled index
 };
 
 export default function FullpageScroller({
@@ -19,11 +20,15 @@ export default function FullpageScroller({
   onIndexChange,
   onScrollToIndexReady,
   className = "",
+  activeIndex,
 }: Props) {
   const slides = Array.isArray(children) ? children : [children];
-  const [index, setIndex] = useState(0);
+  const [internalIndex, setInternalIndex] = useState(0);
   const animatingRef = useRef(false);
   const touchStartY = useRef<number | null>(null);
+
+  // Use controlled index if provided, else internal state
+  const index = typeof activeIndex === "number" ? activeIndex : internalIndex;
 
   // 🔥 NOVO: ref para controlar se o scroll está bloqueado
   const scrollBlockedRef = useRef(false);
@@ -46,11 +51,17 @@ export default function FullpageScroller({
       const target = clamp(next);
       if (target === index) return;
       animatingRef.current = true;
-      setIndex(target);
-      onIndexChange?.(target);
+      if (typeof activeIndex === "number") {
+        // Controlled: just call onIndexChange
+        onIndexChange?.(target);
+      } else {
+        // Uncontrolled: update internal state
+        setInternalIndex(target);
+        onIndexChange?.(target);
+      }
       setTimeout(() => (animatingRef.current = false), duration * 1000 + 60);
     },
-    [index, duration, slides.length, onIndexChange, clamp]
+    [index, duration, slides.length, onIndexChange, clamp, activeIndex]
   );
 
   const next = useCallback(() => goTo(index + 1), [goTo, index]);

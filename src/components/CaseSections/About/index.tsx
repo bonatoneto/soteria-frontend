@@ -17,7 +17,7 @@ export default function AboutSection({
   return (
     <GridContainer
       rows={2}
-      cols={12}
+      cols={24}
       textMiddle={false}
       cover={cover}
       coverType="image"
@@ -31,26 +31,35 @@ export default function AboutSection({
       <GridItem
         rowStart={2}
         colStart={1}
-        colEnd={11}
-        className="flex h-full items-center mb-4 md:col-end-9!"
+        colEnd={22}
+        className="flex h-full items-center mb-4 md:col-end-13! xl:col-end-18!"
       >
         <p
-          className="text-xs leading-[125%] md:text-lg-text md:leading-[100%]"
+          className="text-xs leading-[125%] md:text-lg-text md:leading-[100%] md:col-end-11!"
           dangerouslySetInnerHTML={{ __html: description || "" }}
         ></p>
       </GridItem>
       <GridItem
         rowStart={2}
-        colSpan={1}
-        colStart={9}
-        colEnd={10}
-        className="hidden md:flex h-full xl:col-start-10! xl:col-end-11!"
+        colStart={16}
+        colEnd={24}
+        className="hidden md:flex h-full xl:col-start-18!"
       >
-        <span className="text-lg leading-5 mt-6 whitespace-nowrap">
-          O que fizemos
-        </span>
+        <div className="flex gap-6">
+          <span className="text-lg leading-5 mt-6 whitespace-nowrap">
+            O que fizemos
+          </span>
+          <ul className="text-lg leading-5 mt-6">
+            {whatWeDid.map((item, index) => (
+              <Fragment key={`${item}-${index}`}>
+                <li>{item}</li>
+                <br />
+              </Fragment>
+            ))}
+          </ul>
+        </div>
       </GridItem>
-      <GridItem
+      {/* <GridItem
         rowStart={2}
         colSpan={2}
         colStart={11}
@@ -64,7 +73,7 @@ export default function AboutSection({
             </Fragment>
           ))}
         </ul>
-      </GridItem>
+      </GridItem> */}
     </GridContainer>
   );
 }

@@ -157,12 +157,12 @@ export const CASES = [
       title: "Highlights",
       numbers: [
         { label: "crescimento nas vendas da Black Friday", value: "+23%" },
+        { label: "dias de estratégia de implementação", value: "20" },
         {
           label:
             "taxa média de abandono convertida em oportunidade (fonte: E-Commerce Radar)",
           value: "82%",
         },
-        { label: "dias de estratégia de implementação", value: "20" },
       ],
       coverImage: "/assets/images/case-gazin-highlights.png",
     },

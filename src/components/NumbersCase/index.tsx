@@ -52,19 +52,19 @@ export default function NumbersCase({
         rowStart={2}
         colStart={1}
         colEnd={13}
-        className="flex flex-wrap h-full gap-4 2xl:hidden justify-center items-center content-center"
+        className="flex flex-wrap h-full gap-6 2xl:hidden justify-center items-center content-center"
       >
         {numbers.map((item, index) => (
           <div
-            className="flex flex-col items-center gap-6 text-center flex-1 min-w-[200px] max-w-[400px] self-start"
+            className="flex flex-wrap items-center gap-2 text-center flex-1 self-start  w-full sm:max-w-[110px] max-w-[400px]"
             key={`${index}-${item.description}`}
           >
             <AnimatedNumber
               value={item.number}
-              className="text-6xl leading-[120%] md:text-[120px] md:leading-[100%]"
+              className="flex justify-center text-6xl leading-[120%] md:text-[120px] md:leading-[100%]"
               delay={index * 1000}
             />
-            <p className="leading-sm-text px-6">{item.description}</p>
+            <p className="leading-sm-text px-0">{item.description}</p>
           </div>
         ))}
       </GridItem>

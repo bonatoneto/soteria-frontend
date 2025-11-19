@@ -149,14 +149,14 @@ export default function FullpageScroller({
     >
       <motion.div
         className="h-full w-full"
-        animate={{ y: `-${index * 100}vh` }}
+        animate={{ y: `-${index * 100}dvh` }}
         transition={{ duration, ease: resolvedEase }}
         style={{ willChange: "transform" }}
       >
         {slides.map((slide, i) => (
-          <section key={i} className="h-dvh w-full">
+          <div key={i} className="h-dvh w-full">
             {slide}
-          </section>
+          </div>
         ))}
       </motion.div>
     </div>

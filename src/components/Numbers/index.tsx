@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import GridContainer, { GridItem } from "../CasesPreview/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import AnimatedNumber from "./AnimatedNumber";
 
 type NumberItem = {

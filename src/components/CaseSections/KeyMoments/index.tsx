@@ -11,7 +11,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         colStart={1}
         colEnd={6}
       >
-        <h2 className="relative text-6xl md:text-lg-title whitespace-nowrap leading-lg-title">
+        <h2 className="relative text-6xl md:text-lg-title leading-lg-title">
           {title}
         </h2>
       </GridItem>

@@ -1,6 +1,7 @@
 import BackToTop from "@/components/BackToTop";
 import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
+import { MenuProvider } from "@/contexts/MenuContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -34,8 +35,10 @@ export default function RootLayout({
       >
         <DividersProvider>
           <FooterProvider>
-            <BackToTop />
-            {children}
+            <MenuProvider>
+              <BackToTop />
+              {children}
+            </MenuProvider>
           </FooterProvider>
         </DividersProvider>
       </body>

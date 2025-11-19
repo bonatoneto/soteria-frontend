@@ -16,7 +16,7 @@ export default function SolutionSection({
         colEnd={12}
         className="lg:col-span-4! lg:col-end-5!"
       >
-        <h2 className="text-lg-text leading-lg-text relative">{title}</h2>
+        <h2 className="text-4xl md:text-lg-text leading-lg-text relative">{title}</h2>
       </GridItem>
       <GridItem
         rowStart={2}

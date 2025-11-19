@@ -179,11 +179,9 @@ export default function AnimatedMenu() {
       {!isActive && (
         <div
           onClick={() => setIsActive(true)}
-          className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer z-1000 transition-all duration-300 ${
-            showBackToTop
-              ? "opacity-0 pointer-events-none"
-              : "opacity-100 pointer-events-auto"
-          }`}
+          className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer z-1000 transition-all duration-500
+            ${showBackToTop ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}
+          `}
         >
           <Image src={MenuButton} width={48} height={48} alt="menu" />
         </div>
@@ -262,7 +260,7 @@ export default function AnimatedMenu() {
         </nav>
       </div>
       <div
-        className="w-full h-dvh bg-[#737373] z-999 fixed px-4 text-center py-8 md:hidden"
+        className="w-full h-dvh bg-[#737373] z-999 fixed px-4 text-center py-8 md:hidden transition"
         ref={mobilePanelRef}
         style={{
           pointerEvents: isActive ? "auto" : "none",

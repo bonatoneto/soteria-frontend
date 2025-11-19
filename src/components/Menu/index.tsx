@@ -191,9 +191,14 @@ export default function AnimatedMenu() {
 
       <div
         ref={panelRef}
-        className="hidden md:flex fixed inset-0 bg-[#737373] flex-col justify-between px-12  z-999 overflow-hidden"
+        className="hidden md:flex fixed bg-[#737373] flex-col justify-between px-12 z-999"
         style={{
           pointerEvents: isActive ? "auto" : "none",
+          visibility: isActive ? "visible" : "hidden",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
         }}
       >
         {/* Botão fechar */}
@@ -257,10 +262,15 @@ export default function AnimatedMenu() {
         </nav>
       </div>
       <div
-        className="w-full h-dvh bg-[#737373] z-999 inset-0 fixed px-4 text-center py-8 md:hidden overflow-hidden"
+        className="w-full h-dvh bg-[#737373] z-999 fixed px-4 text-center py-8 md:hidden"
         ref={mobilePanelRef}
         style={{
           pointerEvents: isActive ? "auto" : "none",
+          visibility: isActive ? "visible" : "hidden",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
         }}
       >
         <div

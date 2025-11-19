@@ -55,7 +55,7 @@ export default function CasesShell({
       <div className="pointer-events-none fixed inset-0 z-[30] select-none">
         {/* 🔽 2) Garantir altura total para o wrapper das linhas */}
         <motion.div
-          className="absolute inset-0 h-screen w-screen"
+          className="absolute inset-0 h-dvh w-screen"
           variants={container}
           initial="hidden"
           animate="show"
@@ -91,14 +91,14 @@ export default function CasesShell({
             >
               {/* 3) Se seu DividersLayout ainda precisa de children para "existir",
                   manter um filler invisível garante altura. */}
-              <div className="h-screen w-screen" />
+              <div className="h-dvh w-screen" />
             </DividersLayout>
           </div>
         </motion.div>
       </div>
 
       {/* Conteúdo dos cases (fica abaixo das linhas por causa do z-index) */}
-      <div className="relative z-[10] w-screen h-screen m-0 p-0">{children}</div>
+      <div className="relative z-[10] w-screen h-dvh m-0 p-0">{children}</div>
     </DividersProvider>
   );
 }

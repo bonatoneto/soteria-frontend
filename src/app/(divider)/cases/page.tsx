@@ -64,7 +64,7 @@ export default function CasesPage() {
         middleLabel={labels.middleLabel}
         bottomLabel={labels.bottomLabel}
       >
-        <main className="fixed inset-0 w-screen h-screen m-0 p-0">
+        <main className="fixed inset-0 w-screen h-dvh m-0 p-0">
           <CasesContent
             showFooter={showFooter}
             containerRef={containerRef}
@@ -169,7 +169,7 @@ function CasesContent({
       {showFooter && (
         <div
           style={{
-            height: "100vh",
+            height: "100dvh",
             width: "100%",
             position: "relative",
             scrollSnapAlign: "start",

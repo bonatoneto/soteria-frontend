@@ -5,18 +5,18 @@ import KeyMoments from "@/components/CaseSections/KeyMoments";
 import ProblemSection from "@/components/CaseSections/Problem";
 import ResultSection from "@/components/CaseSections/Result";
 import SolutionSection from "@/components/CaseSections/Solution";
-import Footer from "@/components/Footer";
-import Section from "@/components/Section";
+import WhatWeDidSection from "@/components/CaseSections/WhatWeDid";
 import CasesShell from "@/components/CasesShell";
+import Footer from "@/components/Footer";
 import FullpageScroller from "@/components/FullpageScroller";
 import AnimatedMenu from "@/components/Menu";
-import { MenuProvider } from "@/contexts/MenuContext";
+import NumbersCase from "@/components/NumbersCase";
+import Section from "@/components/Section";
 import { useFooter } from "@/contexts/FooterContext";
+import { MenuProvider } from "@/contexts/MenuContext";
 import { CASES } from "@/mock";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import WhatWeDidSection from "@/components/CaseSections/WhatWeDid";
-import NumbersCase from "@/components/NumbersCase";
 
 export default function CasePage() {
   const params = useParams();
@@ -84,9 +84,11 @@ export default function CasePage() {
               // cover={aboutSection.cover}
             />
           </Section>
-          {/* <Section variant="secondary" className="md:hidden!">
-            <WhatWeDidSection whatWeDid={aboutSection.whatWeDid} />
-          </Section> */}
+          <div className="block md:hidden">
+            <Section variant="secondary" className="block md:hidden">
+              <WhatWeDidSection whatWeDid={aboutSection.whatWeDid} />
+            </Section>
+          </div>
           <Section variant="primary">
             <ProblemSection
               title={problemSection.title}

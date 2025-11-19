@@ -109,7 +109,7 @@ export default function GridContainer({
     <div
       className={`relative ${
         fullWidth ? "w-screen" : "w-full"
-      } min-h-dvh h-screen overflow-hidden bg-black`}
+      } h-dvh overflow-hidden bg-black`}
     >
       {cover &&
         (animateCover ? (

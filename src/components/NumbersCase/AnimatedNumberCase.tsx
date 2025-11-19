@@ -91,7 +91,7 @@ export default function AnimatedNumberCase({
   return (
     <div
       ref={containerRef}
-      className={`relative inline-block overflow-hidden ${className}`}
+      className={`w-full relative inline-block overflow-hidden ${className}`}
       style={{
         height: "1em",
         lineHeight: 1,

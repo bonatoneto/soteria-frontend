@@ -51,17 +51,13 @@ export default function Section({
           const threshold = isMobile ? 0.3 : 0.5;
           const currentRatio = entry.intersectionRatio;
 
-          console.log(`Section variant="${variant}" ratio=${currentRatio.toFixed(2)} isIntersecting=${entry.isIntersecting} lastRatio=${lastRatio.toFixed(2)}`);
-
           if (entry.isIntersecting) {
             // Atualiza se atingiu o threshold normal
             if (currentRatio >= threshold) {
-              console.log(`✅ Setting variant to "${variant}" (threshold met: ${currentRatio.toFixed(2)} >= ${threshold})`);
               setVariant(variant);
             }
             // OU se está ficando mais visível (scrolling back) e já tem pelo menos 10% visível
             else if (currentRatio > lastRatio && currentRatio > 0.1) {
-              console.log(`✅ Setting variant to "${variant}" (scrolling back: ${currentRatio.toFixed(2)} > ${lastRatio.toFixed(2)})`);
               setVariant(variant);
             }
           }
@@ -84,8 +80,17 @@ export default function Section({
     };
   }, [variant, setVariant]);
 
+  // Log para investigar renderização
+  console.log('[Section] Render', { className, variant, id, width: typeof window !== 'undefined' ? window.innerWidth : 'ssr' });
+
+  // Adiciona fundo vermelho para investigação visual
+  const debugStyle = {
+    background: 'red',
+    opacity: 0.2,
+  };
+
   return (
-    <Component ref={sectionRef} className={className} id={id}>
+    <Component ref={sectionRef} className={className} id={id} style={debugStyle}>
       {children}
     </Component>
   );

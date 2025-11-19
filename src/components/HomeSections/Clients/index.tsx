@@ -1,6 +1,6 @@
 import GridContainer, {
   GridItem,
-} from "@/components/CasesPreview/GridContainer";
+} from "@/components/GridContainer";
 import MarqueeImages from "@/components/Marquee";
 
 const clientLogos = [

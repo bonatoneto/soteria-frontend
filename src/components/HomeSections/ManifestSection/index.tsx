@@ -17,32 +17,32 @@ export default function ManifestSection() {
         className="
           mb-1 col-start-1 row-start-2 col-span-8 
           md:col-start-1 md:mb-5
-          lg:mb-16 lg:col-start-5 lg:col-span-4
-          xl:mb-15 xl:col-start-6 xl:col-span-3
+          lg:mb-14 lg:col-start-5 lg:col-span-4
+          xl:mb-11 xl:col-start-6 xl:col-span-3
           2xl:col-start-6 2xl:col-span-3
           3xl:col-start-7 3xl:col-span-3
         "
       >
         <div className="max-w-[52ch] text-left">
           {/* Parágrafos principais */}
-          <div className="space-y-4">
+          <div className="space-y-2 2xl:space-y-3">
             {paragraphs.map((text, index) => (
               <p
                 key={index}
-                className="text-[clamp(0.80rem,0.9vw,0.938rem)] leading-relaxed text-[#737373]"
+                className="text-[clamp(0.73rem,0.8vw,0.938rem)] leading-relaxed text-[#737373]"
               >
                 {text}
               </p>
             ))}
 
             {/* Frase de fechamento */}
-            <p className="text-[clamp(0.80rem,0.9vw,0.938rem)] leading-relaxed text-[#737373]">
+            <p className="text-[clamp(0.73rem,0.8vw,0.938rem)] leading-relaxed text-[#737373]">
               {closingLine}
             </p>
           </div>
 
           {/* Fonte */}
-          <p className="mt-4 text-[clamp(0.75rem,0.7vw,0.938rem)] text-[#737373]">
+          <p className="mt-1 text-[clamp(0.73rem,0.7vw,0.938rem)] text-[#737373]">
             {sourceLine}
           </p>
         </div>

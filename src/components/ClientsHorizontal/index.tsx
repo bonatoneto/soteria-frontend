@@ -203,7 +203,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
+                      className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed mb-10"
                     >
                       <p className="m-0">
                         A Gazin enfrentava um problema crítico: carrinhos

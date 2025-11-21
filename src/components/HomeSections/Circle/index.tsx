@@ -39,6 +39,7 @@ export default function Circle() {
   const [showTransformation, setShowTransformation] = useState(false);
   const [showMeasurement, setShowMeasurement] = useState(false);
   const [canLeaveSection, setCanLeaveSection] = useState(false);
+  const [isFinishing, setIsFinishing] = useState(false);
 
   useEffect(() => {
     window.dispatchEvent(new Event("fullpage:block-scroll"));
@@ -72,6 +73,19 @@ export default function Circle() {
 
     return () => unsubscribe();
   }, [currentProgress]);
+
+  // 🎬 ANIMAÇÃO DE FINALIZAÇÃO quando chega em 100%
+  useEffect(() => {
+    const unsubscribe = smoothProgress.on("change", (progress) => {
+      if (progress >= 0.99 && !isFinishing) {
+        setTimeout(() => {
+          setIsFinishing(true);
+        }, 800); // Aguarda um momento para o usuário ver a animação completa
+      }
+    });
+
+    return () => unsubscribe();
+  }, [smoothProgress, isFinishing]);
 
   const handleWheel = useCallback(
     (e: React.WheelEvent<HTMLDivElement>) => {
@@ -269,19 +283,25 @@ export default function Circle() {
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       {/* INDICADOR DE PROGRESSO */}
-      <motion.div
-        className="absolute top-4 right-4 z-50"
-        style={{ opacity: isScrolling ? 1 : 0.5 }}
-      >
-        <div className="bg-black/70 backdrop-blur-md px-3 py-2 rounded-lg">
-          <motion.p className="text-white text-sm">
-            {useTransform(
-              smoothProgress,
-              (progress) => `${Math.round(progress * 100)}%`
-            )}
-          </motion.p>
-        </div>
-      </motion.div>
+      <AnimatePresence>
+        {!isFinishing && (
+          <motion.div
+            className="absolute top-4 right-4 z-50"
+            style={{ opacity: isScrolling ? 1 : 0.5 }}
+            exit={{ scale: 1.5, opacity: 0 }}
+            transition={{ duration: 0.6, ease: easeExpo }}
+          >
+            <div className="bg-black/70 backdrop-blur-md px-3 py-2 rounded-lg">
+              <motion.p className="text-white text-sm">
+                {useTransform(
+                  smoothProgress,
+                  (progress) => `${Math.round(progress * 100)}%`
+                )}
+              </motion.p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <GridContainer
         rows={1}
@@ -297,147 +317,205 @@ export default function Circle() {
           colSpan={1}
           className="flex items-center justify-center"
         >
-          <div className="flex items-center justify-center">
-            <div className="relative">
-              <svg
-                viewBox="0 0 100 100"
-                className="h-[clamp(24.688rem,26rem,46.938rem)] w-[clamp(24.688rem,26rem,46.938rem)]"
+          <AnimatePresence>
+            {!isFinishing && (
+              <motion.div
+                className="flex items-center justify-center"
+                exit={{
+                  scale: 1.8,
+                  opacity: 0,
+                }}
+                transition={{
+                  duration: 1.2,
+                  ease: easeExpo,
+                  delay: 0.3,
+                }}
               >
-                {/* CÍRCULO BASE CINZA */}
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={radius}
-                  fill="none"
-                  stroke="#737373"
-                  strokeWidth="0.25"
-                />
-
-                {/* 🔄 CÍRCULO ANIMADO COM GAPS nos marcadores */}
-                <motion.circle
-                  cx={cx}
-                  cy={cy}
-                  r={radius}
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth="0.25"
-                  style={{
-                    transformOrigin: "50% 50%",
-                    rotate: 155,
-                    strokeDasharray: strokeDashArray,
-                  }}
-                />
-
-                {/* 🔹 SETA PRINCIPAL */}
-                <motion.path
-                  d={arrowPath}
-                  fill="#ffffff"
-                  style={{ opacity: arrowOpacity }}
-                />
-
-                {/* 🔹 SETAS MARCADORAS */}
-                <AnimatePresence>
-                  {showDiagnostic && (
-                    <motion.path
-                      d={createMarkerArrow(diagnosticPos)}
-                      fill="#fff"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: easeExpo }}
-                    />
-                  )}
-                </AnimatePresence>
-
-                <AnimatePresence>
-                  {showTransformation && (
-                    <motion.path
-                      d={createMarkerArrow(transformationPos)}
-                      fill="#fff"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: easeExpo, delay: 0.1 }}
-                    />
-                  )}
-                </AnimatePresence>
-
-                <AnimatePresence>
-                  {showMeasurement && (
-                    <motion.path
-                      d={createMarkerArrow(measurementPos)}
-                      fill="#fff"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: easeExpo, delay: 0.2 }}
-                    />
-                  )}
-                </AnimatePresence>
-              </svg>
-
-              {/* TEXTO "CLIENTE" NO CENTRO */}
-              <div className="absolute inset-0 bottom-10 flex items-center justify-center">
-                <motion.p
-                  className="text-[#737373] text-[1.852vh] font-normal"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  Cliente
-                </motion.p>
-              </div>
-
-              {/* MENSAGENS */}
-              <AnimatePresence>
-                {showDiagnostic && (
-                  <motion.div
-                    className="absolute -top-5 left-1/2 transform -translate-x-1/2 -translate-y-full"
-                    initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 20, scale: 0.8 }}
-                    transition={{ duration: 0.5, ease: easeExpo }}
+                <div className="relative">
+                  <svg
+                    viewBox="0 0 100 100"
+                    className="h-[clamp(24.688rem,26rem,46.938rem)] w-[clamp(24.688rem,26rem,46.938rem)]"
                   >
-                    <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
-                      1. Diagnóstico
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    {/* CÍRCULO BASE CINZA */}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={radius}
+                      fill="none"
+                      stroke="#737373"
+                      strokeWidth="0.25"
+                    />
 
-              <AnimatePresence>
-                {showTransformation && (
-                  <motion.div
-                    className="absolute right-0 top-3/4 transform translate-x-full -translate-y-1/2 pl-6"
-                    initial={{ opacity: 0, x: -20, scale: 0.8 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -20, scale: 0.8 }}
-                    transition={{ duration: 0.5, ease: easeExpo, delay: 0.1 }}
-                  >
-                    <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
-                      2. Transformação
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    {/* 🔄 CÍRCULO ANIMADO COM GAPS nos marcadores */}
+                    <motion.circle
+                      cx={cx}
+                      cy={cy}
+                      r={radius}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="0.25"
+                      style={{
+                        transformOrigin: "50% 50%",
+                        rotate: 155,
+                        strokeDasharray: strokeDashArray,
+                      }}
+                    />
 
-              <AnimatePresence>
-                {showMeasurement && (
-                  <motion.div
-                    className="absolute left-0 top-3/4 transform -translate-x-full -translate-y-1/2 pr-6"
-                    initial={{ opacity: 0, x: 20, scale: 0.8 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: 20, scale: 0.8 }}
-                    transition={{ duration: 0.5, ease: easeExpo, delay: 0.2 }}
-                  >
-                    <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
-                      3. Mensuração
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
+                    {/* 🔹 SETA PRINCIPAL */}
+                    <motion.path
+                      d={arrowPath}
+                      fill="#ffffff"
+                      style={{ opacity: arrowOpacity }}
+                    />
+
+                    {/* 🔹 SETAS MARCADORAS */}
+                    <AnimatePresence>
+                      {showDiagnostic && (
+                        <motion.path
+                          d={createMarkerArrow(diagnosticPos)}
+                          fill="#fff"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: easeExpo }}
+                        />
+                      )}
+                    </AnimatePresence>
+
+                    <AnimatePresence>
+                      {showTransformation && (
+                        <motion.path
+                          d={createMarkerArrow(transformationPos)}
+                          fill="#fff"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.3,
+                            ease: easeExpo,
+                            delay: 0.1,
+                          }}
+                        />
+                      )}
+                    </AnimatePresence>
+
+                    <AnimatePresence>
+                      {showMeasurement && (
+                        <motion.path
+                          d={createMarkerArrow(measurementPos)}
+                          fill="#fff"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.3,
+                            ease: easeExpo,
+                            delay: 0.2,
+                          }}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </svg>
+
+                  {/* TEXTO "CLIENTE" NO CENTRO */}
+                  <div className="absolute inset-0 bottom-10 flex items-center justify-center">
+                    <motion.p
+                      className="text-[#737373] text-[1.852vh] font-normal"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, delay: 0.3 }}
+                    >
+                      Cliente
+                    </motion.p>
+                  </div>
+
+                  {/* MENSAGENS */}
+                  <AnimatePresence>
+                    {showDiagnostic && (
+                      <motion.div
+                        className="absolute -top-5 left-1/2 transform -translate-x-1/2 -translate-y-full"
+                        initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.5, ease: easeExpo }}
+                        exit={{
+                          opacity: 0,
+                          scale: 2,
+                          y: -40,
+                          transition: {
+                            duration: 0.8,
+                            delay: 0,
+                            ease: easeExpo,
+                          },
+                        }}
+                      >
+                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                          1. Diagnóstico
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <AnimatePresence>
+                    {showTransformation && (
+                      <motion.div
+                        className="absolute right-0 top-3/4 transform translate-x-full -translate-y-1/2 pl-6"
+                        initial={{ opacity: 0, x: -20, scale: 0.8 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        transition={{
+                          duration: 0.5,
+                          ease: easeExpo,
+                          delay: 0.1,
+                        }}
+                        exit={{
+                          opacity: 0,
+                          scale: 2,
+                          x: 40,
+                          transition: {
+                            duration: 0.8,
+                            delay: 0.1,
+                            ease: easeExpo,
+                          },
+                        }}
+                      >
+                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                          2. Transformação
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <AnimatePresence>
+                    {showMeasurement && (
+                      <motion.div
+                        className="absolute left-0 top-3/4 transform -translate-x-full -translate-y-1/2 pr-6"
+                        initial={{ opacity: 0, x: 20, scale: 0.8 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        transition={{
+                          duration: 0.5,
+                          ease: easeExpo,
+                          delay: 0.2,
+                        }}
+                        exit={{
+                          opacity: 0,
+                          scale: 2,
+                          x: -40,
+                          transition: {
+                            duration: 0.8,
+                            delay: 0.2,
+                            ease: easeExpo,
+                          },
+                        }}
+                      >
+                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                          3. Mensuração
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </GridItem>
       </GridContainer>
     </div>

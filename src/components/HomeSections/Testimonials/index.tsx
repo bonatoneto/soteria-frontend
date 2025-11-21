@@ -63,7 +63,7 @@ export default function Testimonials() {
           >
             <video
               src="/assets/video-testimonials.mp4"
-              className="relative object-cover h-full opacity-100 -right-[31.25rem]"
+              className="relative object-cover h-full opacity-100 lg:-right-[8rem] 2xl:-right-[31.25rem]"
               autoPlay
               loop
               muted
@@ -100,26 +100,22 @@ export default function Testimonials() {
           </GridItem>
 
           <GridItem
-            className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-14 relative z-40
+            className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-10 relative z-40
     lg:col-start-7 lg:col-span-1" // ✅ No desktop volta para col 7
           >
-            <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 bg-black/40 rounded-lg backdrop-blur-sm p-2 sm:p-3">
+            <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 rounded-lg p-2 sm:p-3">
               <button
                 onClick={handlePrevious}
                 aria-label="Depoimento anterior"
                 className="relative z-50"
               >
                 <Image
-                  className="cursor-pointer filter brightness-0 invert drop-shadow-lg 
-      w-10 h-10
-      sm:w-10 sm:h-10
-      lg:w-10 lg:h-10
-      xl:w-10 xl:h-10
-      2xl:w-10 2xl:h-10"
+                  className="cursor-pointer 
+                     w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-left.svg"
                   alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
-                  height={64}
-                  width={64}
+                  height={80}
+                  width={80}
                 />
               </button>
               <button
@@ -128,16 +124,12 @@ export default function Testimonials() {
                 className="relative z-50"
               >
                 <Image
-                  className="cursor-pointer filter brightness-0 invert drop-shadow-lg 
-      w-10 h-10 
-      sm:w-10 sm:h-10 
-      lg:w-10 lg:h-10 
-      xl:w-10 xl:h-10
-      2xl:w-10 2xl:h-10"
+                  className="cursor-pointer
+                       w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-right.svg"
                   alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
-                  height={64}
-                  width={64}
+                  height={80}
+                  width={80}
                 />
               </button>
             </div>

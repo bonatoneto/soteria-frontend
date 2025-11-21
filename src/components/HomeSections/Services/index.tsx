@@ -206,7 +206,7 @@ export default function Services() {
             coverOpacity={1}
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>
-              <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
+              <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,7vw,9rem)]">
                 Serviços
               </h3>
             </GridItem>

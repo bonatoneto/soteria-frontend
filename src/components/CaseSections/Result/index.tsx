@@ -27,7 +27,7 @@ export default function ResultSection({
         className="flex h-full items-center xl:col-span-3! xl:col-start-7!"
       >
         <p
-          className="text-sm-text leading-sm-text mb-12"
+          className="text-sm-text leading-sm-text mb-8"
           dangerouslySetInnerHTML={{ __html: text || "" }}
         ></p>
       </GridItem>

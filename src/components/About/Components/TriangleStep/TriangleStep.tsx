@@ -41,7 +41,7 @@ function Label({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.92, y: -6 }}
+      initial={{ opacity: 0, scale: 1, y: -6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.6, ease: easeExpo, delay }}
       className="absolute pointer-events-none select-none text-[#737373] text-[1.852vh]"
@@ -67,9 +67,9 @@ export default function TriangleStep({
   labels,
 }: TriangleStepProps) {
   return (
-    <div className="relative w-full h-[100dvh] flex items-center justify-center">
+    <div className="relative w-full h-dvh flex items-center justify-center">
       {/* Área visual comum (tamanho/ratio do triângulo) */}
-      <div className="relative w-[min(90vmin,100vw)] aspect-[1/0.85]">
+      <div className="relative w-[min(85vmin,100vw)] aspect-square mt-6">
         {/* BASE fora do clip-path (não é recortada) */}
         <motion.div
           initial={{ opacity: 0.6, scale: 0.995 }}
@@ -86,12 +86,19 @@ export default function TriangleStep({
           />
         </motion.div>
 
+        {/* Label TOP - fora do clipPath para centralização perfeita */}
+        {labels?.top && (
+          <Label x="50%" y="33%" align="center" delay={0.05}>
+            {labels.top}
+          </Label>
+        )}
+
         {/* WRAPPER com clip-path só para peças + labels internos */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 mb-5"
           style={{
-            // triângulo um tiquinho expandido para evitar “comer” borda
-            clipPath: "polygon(50% -2%, 102% 102%, -2% 102%)",
+            // triângulo um tiquinho expandido para evitar "comer" borda
+            clipPath: "polygon(50% -0%, 98.5% 100%, -0% 102%)",
             contain: "paint",
             willChange: "transform",
           }}
@@ -104,9 +111,9 @@ export default function TriangleStep({
                 x: "12vw",
                 y: "12vh",
                 rotate: 6,
-                scale: 1.002,
+                scale: 1.000,
               }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1.002 }}
+              animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1.000 }}
               transition={{ duration: 0.9, ease: easeExpo }}
               className="absolute inset-0"
             >
@@ -143,22 +150,16 @@ export default function TriangleStep({
           )}
 
           {/* LABELS — dentro do clip para nunca vazarem */}
-          {labels?.top && (
-            <Label x="45.5%" y="33%" align="center" delay={0.05}>
-              {labels.top}
-            </Label>
-          )}
-
           {labels?.first && (
-            // região inferior direita (~65%, ~66%)
-            <Label x="68.5%" y="80%" align="center" delay={0.15}>
+            // região inferior direita
+            <Label x="69%" y="79%" align="center" delay={0.15}>
               {labels.first}
             </Label>
           )}
 
           {labels?.finally && (
-            // região inferior esquerda (~34%, ~66%)
-            <Label x="25.7%" y="80%" align="center" delay={0.2}>
+            // região inferior esquerda
+            <Label x="31%" y="79%" align="center" delay={0.2}>
               {labels.finally}
             </Label>
           )}

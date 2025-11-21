@@ -133,7 +133,7 @@ export default function GridContainer({
                 />
               ) : (
                 <Image
-                  className="object-cover w-full h-full"
+                  className="object-center w-full h-full"
                   src={cover}
                   alt="Background Cases"
                   fill

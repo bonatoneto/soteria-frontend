@@ -291,7 +291,7 @@ export default function AnimatedMenu() {
           <div className="col-start-1 col-end-13 row-start-2 self-end">
             <AnimatedSvgLogo
               className="w-full relative"
-              delay={2000}
+              delay={1000}
               staggerDelay={250}
               color="black"
               isActive={isActive}

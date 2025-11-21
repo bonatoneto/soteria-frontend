@@ -1,40 +1,73 @@
 "use client";
 
 import gsap from "gsap";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 interface Props {
   children: ReactNode[];
 }
 
 export default function OpacityTransitionEspecialists({ children }: Props) {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const isTransitioning = useRef(false);
+  const currentIndexRef = useRef(0);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const handleWheel = async (e: WheelEvent) => {
-      const direction = e.deltaY > 0 ? 1 : -1;
-      const nextIndex = currentIndex + direction;
+    let lastWheelTime = 0;
+    const wheelCooldown = 100;
+    const deltaThreshold = 50;
+
+    const handleWheel = (e: WheelEvent) => {
+      // Se já está em transição, bloqueia TUDO
+      if (isTransitioning.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      const currentIndex = currentIndexRef.current;
       const atFirst = currentIndex === 0;
       const atLast = currentIndex === children.length - 1;
+
+      const direction = e.deltaY > 0 ? 1 : -1;
 
       // 🔑 nas bordas, deixe o evento subir para o FullpageScroller
       if ((atFirst && direction < 0) || (atLast && direction > 0)) {
         return; // não preventDefault/stopPropagation aqui
       }
 
-      // no miolo, controlamos a transição e bloqueamos o scroll nativo e a bolha
+      // no miolo, controlamos a transição e bloqueamos o scroll nativo
       e.preventDefault();
       e.stopPropagation();
 
-      if (isTransitioning.current) return;
+      // Verifica se o delta é suficiente
+      if (Math.abs(e.deltaY) < deltaThreshold) {
+        return;
+      }
+
+      // Cooldown entre eventos
+      const now = Date.now();
+      if (now - lastWheelTime < wheelCooldown) {
+        return;
+      }
+      lastWheelTime = now;
+
+      // Calcula o próximo índice
+      const nextIndex = currentIndex + direction;
+
+      // Valida o próximo índice
       if (nextIndex < 0 || nextIndex >= children.length) return;
 
+      // Marca como transitando IMEDIATAMENTE
       isTransitioning.current = true;
+      performTransition(nextIndex);
+    };
+
+    const performTransition = async (nextIndex: number) => {
+      const currentIndex = currentIndexRef.current;
 
       const elements = container.children as unknown as HTMLElement[];
       const currentEl = elements[currentIndex] as HTMLElement;
@@ -70,13 +103,15 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
       ]);
 
       gsap.set(currentEl, { display: "none", zIndex: 1 });
-      setCurrentIndex(nextIndex);
+      currentIndexRef.current = nextIndex;
       isTransitioning.current = false;
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
-  }, [children.length, currentIndex]);
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+    };
+  }, [children.length]);
 
   return (
     <div
@@ -88,10 +123,8 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
         overflow: "hidden",
         pointerEvents: "auto",
       }}
-      // ⚠️ não bloqueie sempre aqui — deixe o handleWheel decidir
-      onWheel={(e) => {
-        // não faça preventDefault/stopPropagation aqui
-      }}
+      // Handler vazio para evitar propagação inesperada
+      onWheel={() => {}}
     >
       {children.map((child, index) => (
         <div

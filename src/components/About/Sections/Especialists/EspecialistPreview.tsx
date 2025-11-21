@@ -1,9 +1,9 @@
+
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Link from "next/link";
-import { MouseEvent, useRef, useState } from "react";
-import GridContainer from "@/components/GridContainer";
-import View from "./View";
-import { motion } from "framer-motion";
-import { cubicBezier } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+// import View from "./View";
+import { cubicBezier, motion } from "framer-motion";
 import Image from "next/image";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -23,11 +23,10 @@ export const containerStagger = {
 };
 
 export const itemFadeUp = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 16 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
       ease: easeExpo,
       duration: 0.75,
@@ -48,105 +47,153 @@ export default function EspecialistPreview({
   cover,
   uid,
 }: CasePreviewProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const textContainerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [translateY, setTranslateY] = useState(0);
+  const [isAtEnd, setIsAtEnd] = useState(false);
+  const [needsReadMore, setNeedsReadMore] = useState(false);
+  const maxTranslateRef = useRef(0);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setMousePosition({ x, y });
-  };
+  // Verifica se o texto precisa do botão "ver mais"
+  useEffect(() => {
+    const checkOverflow = () => {
+      const container = textContainerRef.current;
+      const textEl = textRef.current;
+      if (!container || !textEl) return;
+
+      // Verifica se o elemento está visível
+      const containerRect = container.getBoundingClientRect();
+      if (containerRect.height === 0) return; // Elemento não está visível
+
+      const containerHeight = containerRect.height;
+      const textHeight = textEl.offsetHeight;
+
+      const needsButton = textHeight > containerHeight + 5;
+      setNeedsReadMore(needsButton);
+
+      // Calcula o máximo de translate
+      maxTranslateRef.current = Math.max(0, textHeight - containerHeight);
+    };
+
+    // Aguarda um pouco mais para garantir que o layout esteja pronto
+    const timeoutId = setTimeout(checkOverflow, 150);
+
+    // Verifica periodicamente até o elemento estar visível
+    const intervalId = setInterval(() => {
+      const container = textContainerRef.current;
+      if (container) {
+        const rect = container.getBoundingClientRect();
+        if (rect.height > 0) {
+          checkOverflow();
+          clearInterval(intervalId);
+        }
+      }
+    }, 200);
+
+    window.addEventListener('resize', checkOverflow);
+
+    return () => {
+      clearTimeout(timeoutId);
+      clearInterval(intervalId);
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [text]);
+
+  const handleReadMore = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const container = textContainerRef.current;
+    const textEl = textRef.current;
+    if (!container || !textEl) return;
+
+    const containerHeight = container.clientHeight;
+    const textHeight = textEl.offsetHeight;
+    const maxTranslate = Math.max(0, textHeight - containerHeight);
+
+    // Vai direto até o final do texto
+    setTranslateY(maxTranslate);
+    setIsAtEnd(true);
+  }, []);
+
+  const handleReadLess = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setTranslateY(0);
+    setIsAtEnd(false);
+  }, []);
 
   return (
     <Link href={`/cases/${uid}`}>
-      <motion.div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        className="relative overflow-hidden"
-        variants={containerStagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ amount: 0.6, once: false }}
-      >
-        {/* Imagem de fundo no mobile - posicionada absolutamente */}
-        <motion.div
+      <GridContainer cols={12} rows={2} textMiddle={false}>
+        <motion.h2
           variants={itemFadeUp}
-          className="absolute inset-0 lg:hidden z-0"
+          initial={false}
+          className="flex items-end text-[3.5rem] md:text-lg-title col-span-4 col-start-1 row-start-1 leading-[95%] text-[#737373] relative z-10"
         >
-          <Image
-            src={cover}
-            alt={title}
-            fill
-            className="object-contain"
-            priority
-          />
-          {/* Overlay escuro para dar destaque ao texto */}
-          <div className="absolute inset-0 bg-black/50"></div>
-        </motion.div>
+          {title}
+        </motion.h2>
 
-        {/* NÃO mande mais 'cover' para virar BG */}
-        <GridContainer cols={12} rows={2}>
-          {/* Título à esquerda - 4 colunas de 12 */}
-          <motion.h2
-            variants={itemFadeUp}
-            initial={false}
-            className="flex items-end text-[14.81vh] col-span-4 col-start-1 leading-[95%] text-[#737373] relative z-10"
-          >
-            {title}
-          </motion.h2>
-
-          {/* Texto no meio - 5 colunas de 12 (equivalente a 2.5 de 6) */}
-          <div className="col-span-8 lg:col-span-5 col-start-1 lg:col-start-3 row-start-2 row-end-2 place-self-center relative z-10">
+        <GridItem
+          colStart={1}
+          colEnd={12}
+          className="mb-6 pt-6 md:pt-0 flex h-full items-center relative 2xl:col-start-3! lg:col-end-6!"
+        >
+          <div className="relative w-full h-[80%] flex flex-col">
             <motion.div
+              ref={textContainerRef}
               variants={itemFadeUp}
-              className="mb-[110px] relative max-h-[38vh] pr-3 text-[#737373] break-words hyphens-auto custom-scroll"
-              onWheel={(e) => {
-                const el = e.currentTarget;
-                const atTop = el.scrollTop === 0;
-                const atBottom =
-                  el.scrollHeight - el.scrollTop === el.clientHeight;
-                const goingUp = e.deltaY < 0;
-                const goingDown = e.deltaY > 0;
-                if ((goingUp && !atTop) || (goingDown && !atBottom))
-                  e.stopPropagation();
-              }}
+              className="relative text-[#737373] flex-1 overflow-hidden will-change-transform"
+              style={{ transform: 'translateZ(0)' }}
             >
-              <p className="whitespace-pre-line text-[clamp(0.75rem,0.75vw,1.125rem)]">
-                {text}
-              </p>
+              <p
+                ref={textRef}
+                className="relative whitespace-pre-line wrap-break-word text-xs md:text-base leading-[120%] transition-transform duration-500 ease-out overflow-hidden"
+                style={{ transform: `translateY(-${translateY}px)` }}
+                dangerouslySetInnerHTML={{ __html: text }}
+              ></p>
             </motion.div>
-          </div>
 
-          {/* Imagem à direita - 4 colunas de 12 - APENAS NO DESKTOP */}
-          <motion.div
-            variants={itemFadeUp}
-            className="hidden lg:block col-start-9 col-span-4 row-start-1 row-end-3 lg:justify-self-end lg:self-center relative h-screen w-full"
-          >
+            {needsReadMore && (
+              <div className="sm:hidden mt-4 flex gap-4">
+                {!isAtEnd ? (
+                  <button
+                    onClick={handleReadMore}
+                    className="text-[#737373] text-xs underline underline-offset-4 hover:text-white transition-colors"
+                  >
+                    Ver mais
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleReadLess}
+                    className="text-[#737373] text-xs underline underline-offset-4 hover:text-white transition-colors"
+                  >
+                    Ver menos
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </GridItem>
+        <GridItem
+          colSpan={13}
+          colStart={1}
+          rowStart={1}
+          rowEnd={2}
+          className="relative overflow-hidden h-full lg:col-start-8! lg:row-end-3!"
+        >
+          <motion.div variants={itemFadeUp} className="h-full w-full">
             <Image
               src={cover}
               alt={title}
               fill
-              className="object-contain"
+              className="object-cover object-top"
               priority
             />
           </motion.div>
-        </GridContainer>
-
-        {/* Callout que segue o mouse */}
-        <motion.div
-          variants={itemFadeUp}
-          className="pointer-events-none absolute z-50"
-          style={{
-            left: mousePosition.x,
-            top: mousePosition.y,
-            transform: "translate(-50%, -50%)",
-          }}
-        >
-          <View />
-        </motion.div>
-      </motion.div>
+        </GridItem>
+      </GridContainer>
     </Link>
   );
 }

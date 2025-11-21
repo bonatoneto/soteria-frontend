@@ -1,34 +1,39 @@
 "use client";
 
 import gsap from "gsap";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 interface Props {
-  children: ReactNode[]; // aqui você está sempre passando vários TriangleStep, então ok
+  children: ReactNode[];
 }
 
 export default function OpacityTransitionPolygon({ children }: Props) {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const currentIndexRef = useRef(0);
   const isTransitioning = useRef(false);
+  const scrollAccumulator = useRef(0);
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+  const touchStartY = useRef(0);
+
+  // Bloquear scroll do FullpageScroller ao montar
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
+
+    return () => {
+      window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+    };
+  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const handleWheel = async (e: WheelEvent) => {
-      const direction = e.deltaY > 0 ? 1 : -1;
+    const performTransition = async (direction: number) => {
+      const currentIndex = currentIndexRef.current;
       const nextIndex = currentIndex + direction;
-      const atFirst = currentIndex === 0;
-      const atLast = currentIndex === children.length - 1;
 
-      if ((atFirst && direction < 0) || (atLast && direction > 0)) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      if (isTransitioning.current) return;
       if (nextIndex < 0 || nextIndex >= children.length) return;
+      if (isTransitioning.current) return;
 
       isTransitioning.current = true;
 
@@ -43,12 +48,11 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       const goingToLast = nextIndex === children.length - 1;
 
-      // preparar o próximo slide
+      // Preparar o próximo slide
       gsap.set(nextEl, { opacity: 0, display: "block", zIndex: 2 });
       gsap.set(nextTexts, { scale: 0.85, opacity: 0, y: 20 });
 
-      // timeline: no último passo NÃO fadeamos o current para manter os itens visíveis
-      const animations: Array<gsap.core.Tween | Promise<any>> = [
+      const animations: gsap.core.Tween[] = [
         gsap.to(nextEl, { opacity: 1, duration: 0.8, ease: "power2.inOut" }),
         gsap.to(nextTexts, {
           scale: 1,
@@ -61,7 +65,6 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       ];
 
       if (!goingToLast) {
-        // passos 1→2 e 2→3 (ou 3→2 etc.): comportamento normal (fade-out do atual)
         animations.push(
           gsap.to(currentTexts, {
             scale: 0.85,
@@ -80,24 +83,123 @@ export default function OpacityTransitionPolygon({ children }: Props) {
           })
         );
       } else {
-        // indo para o último slide (3→4): mantém o atual visível como base
         gsap.set(currentEl, { zIndex: 1, pointerEvents: "none", opacity: 1 });
       }
 
       await Promise.all(animations);
 
-      // só esconda o anterior quando NÃO for o último passo
       if (!goingToLast) {
         gsap.set(currentEl, { display: "none", zIndex: 1 });
       }
 
-      setCurrentIndex(nextIndex);
+      currentIndexRef.current = nextIndex;
       isTransitioning.current = false;
     };
 
+    const handleWheel = (e: WheelEvent) => {
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      // Permitir scroll normal se estiver no início/fim - desbloquear FullpageScroller
+      if ((atFirst && e.deltaY < 0) || (atLast && e.deltaY > 0)) {
+        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+        return;
+      }
+
+      // Bloquear scroll do pai
+      window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (isTransitioning.current) return;
+
+      // Acumular scroll
+      scrollAccumulator.current += e.deltaY;
+
+      // Limpar timeout anterior
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
+      }
+
+      // Aguardar para determinar direção final
+      scrollTimeout.current = setTimeout(() => {
+        if (isTransitioning.current) {
+          scrollAccumulator.current = 0;
+          return;
+        }
+
+        const direction = scrollAccumulator.current > 0 ? 1 : -1;
+        scrollAccumulator.current = 0;
+
+        performTransition(direction);
+      }, 100);
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY.current = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const touchCurrentY = e.touches[0].clientY;
+      const deltaY = touchStartY.current - touchCurrentY;
+      const direction = deltaY > 0 ? 1 : -1;
+
+      // Permitir scroll se estiver no início/fim - desbloquear FullpageScroller
+      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+        return;
+      }
+
+      // Bloquear scroll do pai
+      window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      const currentIndex = currentIndexRef.current;
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaY = touchStartY.current - touchEndY;
+
+      // Mínimo de 50px para considerar como swipe
+      if (Math.abs(deltaY) < 50) return;
+
+      const direction = deltaY > 0 ? 1 : -1;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      // Permitir scroll se estiver no início/fim - desbloquear FullpageScroller
+      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+        return;
+      }
+
+      if (isTransitioning.current) return;
+
+      performTransition(direction);
+    };
+
     container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
-  }, [children.length, currentIndex]);
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchmove", handleTouchMove, { passive: false });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
+      }
+    };
+  }, [children.length]);
 
   return (
     <div
@@ -108,6 +210,7 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         height: "100dvh",
         overflow: "hidden",
         pointerEvents: "auto",
+        touchAction: "none",
       }}
     >
       {children.map((child, index) => (

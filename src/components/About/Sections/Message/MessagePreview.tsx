@@ -1,3 +1,5 @@
+"use client";
+
 import GridContainer from "@/components/GridContainer";
 import { cubicBezier, motion } from "framer-motion";
 import Image from "next/image";

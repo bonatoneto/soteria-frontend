@@ -34,10 +34,10 @@ export default function TechPreview({
   } satisfies Variants;
 
   return (
-    <section id={uid} className="relative w-full h-[100dvh] flex items-center">
-      <GridContainer cols={6} rows={2}>
+    <section id={uid} className="relative w-full h-dvh flex items-center">
+      <GridContainer cols={6} rows={2} textMiddle={false}>
         {/* título */}
-        <h2 className="col-span-6 text-[clamp(3.75rem,7vw,10rem)] leading-[clamp(3.75rem,7vw,10rem)] text-[#737373] flex items-end">
+        <h2 className="col-span-6 text-[clamp(3.75rem,7vw,10rem)] leading-lg-text text-[#737373] flex items-end">
           {title}
         </h2>
 
@@ -51,7 +51,7 @@ export default function TechPreview({
             {[...logos, ...logos].map((logo, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 flex items-center justify-center"
+                className="shrink-0 flex items-center justify-center"
               >
                 <Image
                   src={logo.src}

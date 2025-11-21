@@ -102,7 +102,7 @@ export const SERVICE_MORE_INFORMATIONS = {
 
   cover: "/assets/images/hands-image.png",
 
-  text_one: "diagnóstico",
+  text_one: "Diagnóstico",
   text_two:
     "Customer-Company Relationship Mapping Anecdote Circles Business Model Fit Analysis Future Backwards Customer Journey Mapping Service Blueprint",
   text_three:
@@ -114,7 +114,7 @@ export const SERVICE_MORE_INFORMATIONS = {
   text_six:
     "Cultura Organizacional Gestão de Execução do Planejamento Tecnologia – Arquitetura",
 
-  text_seven: "mensuração",
+  text_seven: "Mensuração",
   text_eight: "Customer Feedback Loop MassSense North Star Metric",
 };
 

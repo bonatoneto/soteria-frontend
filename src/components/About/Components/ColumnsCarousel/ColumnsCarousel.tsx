@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 const easeExpo = [0.22, 1, 0.36, 1] as const;
 
@@ -12,29 +10,27 @@ type ColumnsCarouselProps = {
   pages: [string, string, string][];
   /** classes utilitárias para posicionar no grid do pai */
   className?: string;
+  /** índice atual (controlado externamente) */
+  currentIndex?: number;
+  /** callback quando o índice muda */
+  onIndexChange?: (index: number) => void;
+  /** callback para expor o estado de transição */
+  onTransitionChange?: (isTransitioning: boolean) => void;
 };
 
 export default function ColumnsCarousel({
   pages,
-  className,
+  currentIndex: externalIndex,
+  onIndexChange,
+  onTransitionChange,
 }: ColumnsCarouselProps) {
-  const [index, setIndex] = useState(0);
+  const [internalIndex, setInternalIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const ref = useRef<HTMLDivElement>(null);
   const isTransitioning = useRef(false);
 
-  // Função para navegar
-  const navigate = (direction: 1 | -1) => {
-    if (isTransitioning.current) return;
-
-    const next = index + direction;
-    if (next < 0 || next >= pages.length) return;
-
-    isTransitioning.current = true;
-    setDir(direction);
-    setIndex(next);
-    setTimeout(() => (isTransitioning.current = false), 700);
-  };
+  // Usa índice externo se fornecido, senão usa interno
+  const index = externalIndex !== undefined ? externalIndex : internalIndex;
 
   // wheel local: troca página e bloqueia bolha enquanto anima
   useEffect(() => {
@@ -47,52 +43,61 @@ export default function ColumnsCarousel({
         e.stopPropagation();
         return;
       }
+
       const goingDown = e.deltaY > 0;
-      const next = index + (goingDown ? 1 : -1);
+      const direction = goingDown ? 1 : -1;
+      const next = index + direction;
       if (next < 0 || next >= pages.length) return; // deixa subir pro fullpage
 
       e.preventDefault();
       e.stopPropagation();
 
+      // Define isTransitioning IMEDIATAMENTE
       isTransitioning.current = true;
-      setDir(goingDown ? 1 : -1);
-      setIndex(next);
+      if (onTransitionChange) onTransitionChange(true);
+
+      setDir(direction);
+
+      if (onIndexChange) {
+        onIndexChange(next);
+      } else {
+        setInternalIndex(next);
+      }
+
       // libera após a animação (~600-700ms)
-      setTimeout(() => (isTransitioning.current = false), 700);
+      setTimeout(() => {
+        isTransitioning.current = false;
+        if (onTransitionChange) onTransitionChange(false);
+      }, 700);
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [index, pages.length]);
+  }, [index, pages.length, onIndexChange, onTransitionChange]);
 
   const slide = {
     initial: (direction: 1 | -1) => ({
       opacity: 0,
-      x: direction > 0 ? "20vw" : "-20vw",
-      filter: "blur(6px)",
+      x: direction > 0 ? "100%" : "-100%",
     }),
     animate: {
       opacity: 1,
       x: 0,
-      filter: "blur(0px)",
       transition: { duration: 0.6, ease: easeExpo },
     },
     exit: (direction: 1 | -1) => ({
       opacity: 0,
-      x: direction > 0 ? "-20vw" : "20vw",
-      filter: "blur(6px)",
-      transition: { duration: 0.55, ease: easeExpo },
+      x: direction > 0 ? "-100%" : "100%",
+      transition: { duration: 0.5, ease: easeExpo },
     }),
   };
 
   return (
     <div
       ref={ref}
-      className={[className, "relative overflow-hidden"]
-        .filter(Boolean)
-        .join(" ")}
+      className="col-span-6 col-start-4 row-start-2 relative flex items-center"
     >
-      <AnimatePresence custom={dir} mode="popLayout">
+      <AnimatePresence custom={dir} mode="wait">
         <motion.div
           key={index}
           custom={dir}
@@ -100,51 +105,31 @@ export default function ColumnsCarousel({
           initial="initial"
           animate="animate"
           exit="exit"
-          className="grid grid-cols-1 mt-20 md:mt-0 md:grid-cols-3 gap-x-[6vh] gap-y-8"
+          className="grid grid-cols-6 gap-4 w-full"
         >
-          {pages[index].map((text, i) => (
-            <p
-              key={i}
-              className="text-[#C6C4C4] whitespace-pre-line text-[clamp(0.75rem,0.80vw,1.125rem)]"
-              style={{ lineHeight: 1.6 }}
-            >
-              {text}
-            </p>
-          ))}
+          {pages[index].map((text, i) => {
+            // Cada texto nas suas respectivas colunas
+            const colStart = [2, 3, 5][i];
+
+            return (
+              <div
+                key={i}
+                className="self-start"
+                style={{ gridColumnStart: colStart }}
+              >
+                <p
+                  className="text-[#C6C4C4] whitespace-pre-line text-base"
+                  style={{
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {text}
+                </p>
+              </div>
+            );
+          })}
         </motion.div>
       </AnimatePresence>
-
-      {/* Controles de navegação */}
-      <div className="flex items-center justify-end gap-3 mt-6 pr-8">
-        <button
-          onClick={() => navigate(-1)}
-          disabled={index === 0}
-          className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
-          aria-label="Depoimento anterior"
-        >
-          <Image
-            className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
-            src="/assets/icons/arrow-left.svg"
-            alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
-            height={20}
-            width={20}
-          />
-        </button>
-        <button
-          onClick={() => navigate(1)}
-          disabled={index === pages.length - 1}
-          className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
-          aria-label="Próximo depoimento"
-        >
-          <Image
-            className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
-            src="/assets/icons/arrow-right.svg"
-            alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
-            height={20}
-            width={20}
-          />
-        </button>
-      </div>
     </div>
   );
 }

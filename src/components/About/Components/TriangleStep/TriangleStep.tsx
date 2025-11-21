@@ -41,14 +41,15 @@ function Label({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 1, y: -6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.6, ease: easeExpo, delay }}
-      className="absolute right-0 pointer-events-none select-none text-[#737373] text-lg"
+      className="absolute pointer-events-none select-none text-[#737373] text-[1.852vh]"
       style={{
         left: x,
         top: y,
         transform: translate,
+        letterSpacing: "-0.01em",
         lineHeight: 1.1,
         whiteSpace: "nowrap",
         textAlign: align === "center" ? "center" : align,

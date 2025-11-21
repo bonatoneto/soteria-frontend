@@ -57,7 +57,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
   const [direction, setDirection] = useState<1 | -1>(1);
   const animatingRef = useRef(false);
 
-  const totalSlides = clients.length + 1;
+  const totalSlides = clients.length;
   const lastIndex = totalSlides - 1;
 
   const clamp = useCallback(
@@ -132,19 +132,23 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
 
   // 🔥 NOVO: quando o índice muda, rebloqueia o scroll se não estiver nos extremos
   useEffect(() => {
-    if (index > 0 && index < lastIndex) {
-      window.dispatchEvent(new Event("fullpage:block-scroll"));
-    }
-  }, [index, lastIndex]);
+    // Sempre bloqueia, exceto no mount (que já bloqueia no primeiro useEffect)
+    window.dispatchEvent(new Event("fullpage:block-scroll"));
+  }, [index]);
 
-  const isNumbersSlide = index === clients.length;
-  const current = !isNumbersSlide ? clients[index] ?? clients[0] : null;
+  const current = clients[index] ?? clients[0];
+
+  const isFirstClientDescription = index === 0;
+  const isGazin = current?.uid === "gazin";
+
+  const isSecondClientDescription = index === 1;
+  const isAngelus = current?.uid === "angelus";
 
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
-          key={isNumbersSlide ? "numbers-slide" : current?.uid}
+          key={current?.uid}
           className="h-full w-full"
           variants={slideVariants}
           custom={direction}
@@ -152,91 +156,122 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
           animate="center"
           exit="exit"
         >
-          {isNumbersSlide ? (
-            <Numbers
-              variant="primary"
-              titleContent={{
-                title: "By the numbers",
-                colSpan: 8,
-                rowStart: 1,
-                colStart: 1,
-              }}
-              numbers={[
-                {
-                  number: "+13",
-                  description:
-                    "bilhões de reais é o faturamento somado de nossos clientes",
-                  colSpan: 1,
-                  rowStart: 2,
-                  colStart: 3,
-                  marginLeft: "ml-8",
-                },
-                {
-                  number: "26",
-                  description:
-                    "é o número de estados em que nossos clientes estão presentes",
-                  colSpan: 1,
-                  rowStart: 2,
-                  colStart: 5,
-                  marginLeft: "ml-2",
-                },
-                {
-                  number: "+15",
-                  description:
-                    "bilhões de reais é o faturamento somado de nossos clientes",
-                  colSpan: 1,
-                  rowStart: 2,
-                  colStart: 7,
-                  marginLeft: "ml-8",
-                },
-                {
-                  number: "10",
-                  description: "é o nosso NPS (satisfação de nossos clientes)",
-                  colSpan: 1,
-                  rowStart: 2,
-                  colStart: 9,
-                  marginLeft: "ml-7",
-                },
-              ]}
-            />
-          ) : (
-            <GridContainer
-              rows={2}
-              cols={12}
-              textMiddle={false}
-              coverType="image"
-              cover={current?.coverImage}
-              coverOpacity={1}
-              animateCover={true}
-              coverKey={current?.uid}
+          <GridContainer
+            rows={2}
+            cols={12}
+            textMiddle={false}
+            coverType="image"
+            cover={current?.coverImage}
+            coverOpacity={1}
+            animateCover={true}
+            coverKey={current?.uid}
+          >
+            {/* título mantido ou ajustado, se quiser */}
+            <GridItem rowStart={1} colStart={1} colSpan={2}>
+              <div className="relative">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.h3
+                    key={current?.uid}
+                    variants={textVariants}
+                    custom={direction}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.6vw,9rem)]"
+                  >
+                    {current?.title}
+                  </motion.h3>
+                </AnimatePresence>
+              </div>
+            </GridItem>
+
+            <GridItem
+              className="h-full flex items-center
+      col-start-1 row-start-2 col-span-12
+      md:col-start-1
+      lg:col-start-2 lg:col-span-8
+      xl:col-start-9 xl:col-span-3"
             >
-              <GridItem rowStart={1} colStart={1} colSpan={2}>
-                <div className="relative">
-                  <AnimatePresence mode="wait" custom={direction}>
-                    <motion.h3
-                      key={current?.uid}
+              <div className="relative">
+                <AnimatePresence mode="wait" custom={direction}>
+                  {isFirstClientDescription && isGazin ? (
+                    // 👇 Primeiro slide (Gazin): 9 linhas fixas
+                    <motion.div
+                      key={(current?.uid ?? "") + "-desc-gazin-9lines"}
                       variants={textVariants}
                       custom={direction}
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]"
+                      className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed mb-10"
                     >
-                      {current?.title}
-                    </motion.h3>
-                  </AnimatePresence>
-                </div>
-              </GridItem>
-
-              <GridItem
-                className="h-full flex items-center
-                col-start-1 row-start-2 col-span-12
-                md:col-start-1
-                lg:col-start-2 lg:col-span-8
-                xl:col-start-9 xl:col-span-3"
-              >
-                <div className="relative">
-                  <AnimatePresence mode="wait" custom={direction}>
+                      <p className="m-0">
+                        A Gazin enfrentava um problema crítico: carrinhos
+                      </p>
+                      <p className="m-0">
+                        abandonados estavam custando milhões em receita
+                      </p>
+                      <p className="m-0">
+                        perdida. Como uma das maiores redes varejistas do
+                      </p>
+                      <p className="m-0">
+                        Brasil, a empresa precisava de uma solução que
+                      </p>
+                      <p className="m-0">
+                        funcionasse na velocidade do varejo moderno. Em
+                      </p>
+                      <p className="m-0">
+                        20 dias, implementamos uma jornada automatizada
+                      </p>
+                      <p className="m-0">
+                        via WhatsApp integrada ao Salesforce Marketing
+                      </p>
+                      <p className="m-0">
+                        Cloud que resultou em +23,7% de crescimento nas
+                      </p>
+                      <p className="m-0">vendas da Black Friday 2024.</p>
+                    </motion.div>
+                  ) : isSecondClientDescription && isAngelus ? (
+                    <motion.div
+                      key={(current?.uid ?? "") + "-desc-gazin-9lines"}
+                      variants={textVariants}
+                      custom={direction}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
+                    >
+                      <p className="m-0">
+                        O Grupo Angelus, referência em assistência familiar
+                      </p>
+                      <p className="m-0">
+                        no Sul do Brasil, operava com dados fragmentados
+                      </p>
+                      <p className="m-0">
+                        entre vendas e atendimento, impactando
+                      </p>
+                      <p className="m-0">
+                        diretamente na tomada de decisões estratégicas e
+                      </p>
+                      <p className="m-0">
+                        limitando o potencial do time comercial.
+                      </p>
+                      <p className="m-0">
+                        Conduzimos um projeto de transformação digital
+                      </p>
+                      <p className="m-0">
+                        que resultou em um aumento de 77% na
+                      </p>
+                      <p className="m-0">
+                        produtividade dos consultores e na geração de
+                      </p>
+                      <p className="m-0">
+                        inteligência estratégica em todo o ciclo
+                      </p>
+                      <p className="m-0">de relacionamento. </p>
+                    </motion.div>
+                  ) : (
+                    // Demais itens: descrição normal
                     <motion.p
                       key={(current?.uid ?? "") + "-desc"}
                       variants={textVariants}
@@ -248,11 +283,11 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                     >
                       {current?.description}
                     </motion.p>
-                  </AnimatePresence>
-                </div>
-              </GridItem>
-            </GridContainer>
-          )}
+                  )}
+                </AnimatePresence>
+              </div>
+            </GridItem>
+          </GridContainer>
         </motion.div>
       </AnimatePresence>
     </div>

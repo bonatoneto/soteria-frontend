@@ -15,8 +15,8 @@ export default function MarqueeImages({
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Blur nas laterais */}
-      <div className="absolute left-0 top-0 bottom-0 w-20 lg:w-400 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-20 lg:w-400 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-20 lg:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-20 lg:w-40 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
 
       <div className="flex flex-col gap-16 w-full mb-10">
         <Marquee speed={speed} gradient={false}>

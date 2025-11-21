@@ -1,8 +1,6 @@
 "use client";
 
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import { MOCK_TESTIMONIALS } from "@/mock";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
@@ -13,13 +11,21 @@ export default function Testimonials() {
   const currentTestimonial = MOCK_TESTIMONIALS[currentIndex];
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % MOCK_TESTIMONIALS.length);
+    console.log("NEXT clicked - antes:", currentIndex);
+    setCurrentIndex((prev) => {
+      const newIndex = (prev + 1) % MOCK_TESTIMONIALS.length;
+      console.log("NEXT clicked - depois:", newIndex);
+      return newIndex;
+    });
   };
 
   const handlePrevious = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1
-    );
+    console.log("PREV clicked - antes:", currentIndex);
+    setCurrentIndex((prev) => {
+      const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
+      console.log("PREV clicked - depois:", newIndex);
+      return newIndex;
+    });
   };
 
   return (
@@ -57,7 +63,7 @@ export default function Testimonials() {
           >
             <video
               src="/assets/video-testimonials.mp4"
-              className="relative object-cover h-full opacity-100 -right-54"
+              className="relative object-cover h-full opacity-100 lg:-right-[8rem] 2xl:-right-[31.25rem]"
               autoPlay
               loop
               muted
@@ -73,13 +79,13 @@ export default function Testimonials() {
               xl:col-start-4 xl:col-span-4"
           >
             <div className="lg:bg-black/40 lg:p-6 lg:rounded-lg backdrop-blur-sm">
-              <AnimatePresence initial={false}>
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentIndex}
-                  initial={{ opacity: 0, position: "absolute" }}
-                  animate={{ opacity: 1, position: "relative" }}
-                  exit={{ opacity: 0, position: "absolute" }}
-                  transition={{ duration: 1.0, ease: "easeInOut" }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
                   className="flex flex-col gap-10 mb-14"
                 >
                   <p className="text-[clamp(0.75rem,1vw,1.125rem)] text-white drop-shadow-lg">
@@ -94,28 +100,34 @@ export default function Testimonials() {
           </GridItem>
 
           <GridItem
-            rowStart={2}
-            colSpan={1}
-            colStart={8}
-            className="flex h-full items-end mb-14"
+            className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-10 relative z-40
+    lg:col-start-7 lg:col-span-1" // ✅ No desktop volta para col 7
           >
-            <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 bg-black/40 rounded-lg backdrop-blur-sm">
-              <button onClick={handlePrevious} aria-label="Depoimento anterior">
+            <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 rounded-lg p-2 sm:p-3">
+              <button
+                onClick={handlePrevious}
+                aria-label="Depoimento anterior"
+                className="relative z-50"
+              >
                 <Image
-                  className="cursor-pointer filter brightness-0 invert drop-shadow-lg w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
+                  className="cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-left.svg"
                   alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
-                  height={40}
-                  width={40}
+                  height={80}
+                  width={80}
                 />
               </button>
-              <button onClick={handleNext} aria-label="Próximo depoimento">
+              <button
+                onClick={handleNext}
+                aria-label="Próximo depoimento"
+                className="relative z-50"
+              >
                 <Image
-                  className="cursor-pointer filter brightness-0 invert drop-shadow-lg w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
+                  className="cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-right.svg"
                   alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
-                  height={40}
-                  width={40}
+                  height={80}
+                  width={80}
                 />
               </button>
             </div>

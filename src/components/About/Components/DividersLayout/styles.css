@@ -3,7 +3,7 @@
   height: 1px;
   z-index: 30;
   pointer-events: none;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 1.5s ease-in-out;
 }
 
@@ -12,11 +12,10 @@
   font-size: 0.875rem;
   z-index: 30;
   pointer-events: none;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 1.5s ease-in-out;
 }
 
 .divider-visible {
   opacity: 1;
 }
-

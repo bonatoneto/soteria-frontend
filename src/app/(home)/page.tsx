@@ -23,6 +23,8 @@ import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
+import Numbers from "@/components/Numbers";
+import Circle from "@/components/HomeSections/Circle";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -54,7 +56,7 @@ export default function Home() {
 
   // Log para depuração do índice ativo
   useEffect(() => {
-    console.log('Índice ativo do FullpageScroller:', active);
+    console.log("Índice ativo do FullpageScroller:", active);
   }, [active]);
 
   return (
@@ -63,7 +65,7 @@ export default function Home() {
 
       {/* Botão para testar scroll para o topo */}
       <button
-        style={{ position: 'fixed', top: 16, right: 16, zIndex: 9999 }}
+        style={{ position: "fixed", top: 16, right: 16, zIndex: 9999 }}
         onClick={() => setActive(0)}
       >
         Ir para o topo
@@ -74,10 +76,7 @@ export default function Home() {
 
         <main className="font-primary">
           <CasesShell activeIndex={active}>
-            <FullpageScroller
-              activeIndex={active}
-              onIndexChange={setActive}
-            >
+            <FullpageScroller activeIndex={active} onIndexChange={setActive}>
               {/* SLIDE 1 – HERO */}
               <Section variant="primary">
                 <Hero />
@@ -104,6 +103,57 @@ export default function Home() {
                 <ClientsHorizontal clients={MOCK_CLIENTS} />
               </Section>
 
+              <Section variant="primary">
+                <Numbers
+                  variant="primary"
+                  titleGray
+                  titleContent={{
+                    title: "By the numbers",
+                    colSpan: 8,
+                    rowStart: 1,
+                    colStart: 1,
+                  }}
+                  numbers={[
+                    {
+                      number: "+13",
+                      description:
+                        "bilhões de reais é o faturamento somado de nossos clientes",
+                      colSpan: 1,
+                      rowStart: 2,
+                      colStart: 3,
+                      marginLeft: "ml-8",
+                    },
+                    {
+                      number: "26",
+                      description:
+                        "é o número de estados em que nossos clientes estão presentes",
+                      colSpan: 1,
+                      rowStart: 2,
+                      colStart: 5,
+                      marginLeft: "ml-2",
+                    },
+                    {
+                      number: "+15",
+                      description:
+                        "bilhões de reais é o faturamento somado de nossos clientes",
+                      colSpan: 1,
+                      rowStart: 2,
+                      colStart: 7,
+                      marginLeft: "ml-8",
+                    },
+                    {
+                      number: "10",
+                      description:
+                        "é o nosso NPS (satisfação de nossos clientes)",
+                      colSpan: 1,
+                      rowStart: 2,
+                      colStart: 9,
+                      marginLeft: "ml-7",
+                    },
+                  ]}
+                />
+              </Section>
+
               {/* SLIDE 6 – DRIVERS */}
               <Section variant="primary">
                 <Drivers drives={MOCK_DRIVE} />
@@ -112,6 +162,10 @@ export default function Home() {
               {/* SLIDE 7 – SERVIÇOS */}
               <Section variant="primary">
                 <Services />
+              </Section>
+
+              <Section variant="primary">
+                <Circle />
               </Section>
 
               {/* SLIDE 8 – TESTEMUNHOS */}

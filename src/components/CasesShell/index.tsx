@@ -88,6 +88,7 @@ export default function CasesShell({
                   {bottomLabel}
                 </motion.span>
               }
+              isHidden={activeIndex === 1}
             >
               {/* 3) Se seu DividersLayout ainda precisa de children para "existir",
                   manter um filler invisível garante altura. */}

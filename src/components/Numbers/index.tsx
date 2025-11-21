@@ -59,7 +59,7 @@ export default function Numbers({
         colStart={titleContent.colStart}
       >
         <h3
-          className={`text-[clamp(2.5rem,8vw,10rem)] leading-[clamp(2.5rem,8vw,9rem)] lg:whitespace-nowrap overflow-hidden ${
+          className={`z-[9999px] text-[ABC Diatype] text-[clamp(2.5rem,8vw,10rem)] leading-[clamp(2.5rem,6.9vw,9rem)] lg:whitespace-nowrap ${
             titleGray ? "text-[#737373]" : ""
           }`}
         >
@@ -77,7 +77,7 @@ export default function Numbers({
             colStart={item.colStart}
             className="flex items-center h-full"
           >
-            <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-col items-center gap-4">
               <AnimatedNumber
                 value={item.number}
                 className={`text-[clamp(3.75rem,7vw,10rem)] leading-[clamp(3.75rem,7vw,10rem)] ${
@@ -117,7 +117,7 @@ export default function Numbers({
 
             {/* Descrição */}
             <p
-              className={`text-base sm:text-lg leading-relaxed text-center px-4 min-h-[80px] ${
+              className={`text-base sm:text-lg leading-relaxed text-center px-4 min-h-[50px] ${
                 titleGray ? "text-[#737373]" : ""
               }`}
             >

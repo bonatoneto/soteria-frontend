@@ -12,6 +12,15 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
   const isTransitioning = useRef(false);
   const currentIndexRef = useRef(0);
 
+  // Bloqueia o FullpageScroller quando não estamos nas bordas
+  const blockFullpageScroll = () => {
+    window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
+  };
+
+  const unblockFullpageScroll = () => {
+    window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+  };
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -19,6 +28,77 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
     let lastWheelTime = 0;
     const wheelCooldown = 100;
     const deltaThreshold = 50;
+
+    // Touch handling
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    const touchThreshold = 50;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (isTransitioning.current) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (isTransitioning.current) {
+        e.preventDefault();
+        return;
+      }
+
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const deltaY = touchStartY - e.touches[0].clientY;
+      const direction = deltaY > 0 ? 1 : -1;
+
+      // Só deixa o evento passar se estiver na borda E tentando sair
+      // E o swipe já passou do threshold (para evitar propagação prematura)
+      const shouldPassThrough =
+        ((atFirst && direction < 0) || (atLast && direction > 0)) &&
+        Math.abs(deltaY) > touchThreshold;
+
+      if (shouldPassThrough) {
+        return;
+      }
+
+      // Previne o scroll nativo em todos os outros casos
+      e.preventDefault();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (isTransitioning.current) return;
+
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaY = touchStartY - touchEndY;
+      const touchDuration = Date.now() - touchStartTime;
+
+      // Verifica se o swipe é suficiente (distância ou velocidade)
+      const isValidSwipe = Math.abs(deltaY) > touchThreshold ||
+        (Math.abs(deltaY) > 30 && touchDuration < 300);
+
+      if (!isValidSwipe) return;
+
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const direction = deltaY > 0 ? 1 : -1;
+
+      // Nas bordas, desbloqueia o FullpageScroller e deixa o evento subir
+      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        unblockFullpageScroll();
+        return;
+      }
+
+      const nextIndex = currentIndex + direction;
+
+      if (nextIndex < 0 || nextIndex >= children.length) return;
+
+      isTransitioning.current = true;
+      performTransition(nextIndex);
+    };
 
     const handleWheel = (e: WheelEvent) => {
       // Se já está em transição, bloqueia TUDO
@@ -34,8 +114,9 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
 
       const direction = e.deltaY > 0 ? 1 : -1;
 
-      // 🔑 nas bordas, deixe o evento subir para o FullpageScroller
+      // 🔑 nas bordas, desbloqueia e deixe o evento subir para o FullpageScroller
       if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        unblockFullpageScroll();
         return; // não preventDefault/stopPropagation aqui
       }
 
@@ -108,9 +189,42 @@ export default function OpacityTransitionEspecialists({ children }: Props) {
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchmove", handleTouchMove, { passive: false });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+
     return () => {
       container.removeEventListener("wheel", handleWheel);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
+      // Desbloqueia quando o componente é desmontado
+      unblockFullpageScroll();
     };
+  }, [children.length]);
+
+  // Bloqueia quando a seção fica visível, desbloqueia quando sai
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && children.length > 1) {
+            // Seção visível - bloqueia o FullpageScroller
+            blockFullpageScroll();
+          } else if (!entry.isIntersecting) {
+            // Seção não visível - desbloqueia
+            unblockFullpageScroll();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
   }, [children.length]);
 
   return (

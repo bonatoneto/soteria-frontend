@@ -1,10 +1,9 @@
-
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-// import View from "./View";
 import { cubicBezier, motion } from "framer-motion";
 import Image from "next/image";
+import ViewInline from "./ViewInline";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -90,12 +89,12 @@ export default function EspecialistPreview({
       }
     }, 200);
 
-    window.addEventListener('resize', checkOverflow);
+    window.addEventListener("resize", checkOverflow);
 
     return () => {
       clearTimeout(timeoutId);
       clearInterval(intervalId);
-      window.removeEventListener('resize', checkOverflow);
+      window.removeEventListener("resize", checkOverflow);
     };
   }, [text]);
 
@@ -125,7 +124,11 @@ export default function EspecialistPreview({
   }, []);
 
   return (
-    <Link href={`/cases/${uid}`}>
+    <Link
+      href={`https://www.linkedin.com/in/bonatoneto/`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <GridContainer cols={12} rows={2} textMiddle={false}>
         <motion.h2
           variants={itemFadeUp}
@@ -145,7 +148,7 @@ export default function EspecialistPreview({
               ref={textContainerRef}
               variants={itemFadeUp}
               className="relative text-[#737373] flex-1 overflow-hidden will-change-transform"
-              style={{ transform: 'translateZ(0)' }}
+              style={{ transform: "translateZ(0)" }}
             >
               <p
                 ref={textRef}
@@ -194,6 +197,7 @@ export default function EspecialistPreview({
           </motion.div>
         </GridItem>
       </GridContainer>
+      <ViewInline />
     </Link>
   );
 }

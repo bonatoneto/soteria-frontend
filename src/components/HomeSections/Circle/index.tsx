@@ -20,7 +20,10 @@ export default function Circle() {
     damping: 30,
     mass: 0.8,
   });
-
+  const progressText = useTransform(
+    smoothProgress,
+    (progress) => `${Math.round(progress * 100)}%`
+  );
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastScrollTime = useRef(Date.now());
@@ -292,12 +295,7 @@ export default function Circle() {
             transition={{ duration: 0.6, ease: easeExpo }}
           >
             <div className="bg-black/70 backdrop-blur-md px-3 py-2 rounded-lg">
-              <motion.p className="text-white text-sm">
-                {useTransform(
-                  smoothProgress,
-                  (progress) => `${Math.round(progress * 100)}%`
-                )}
-              </motion.p>
+              <motion.p className="text-white text-sm">{progressText}</motion.p>
             </div>
           </motion.div>
         )}

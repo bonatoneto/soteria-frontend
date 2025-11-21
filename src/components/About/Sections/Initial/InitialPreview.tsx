@@ -1,7 +1,6 @@
-import Link from "next/link";
+/* eslint-disable react-hooks/set-state-in-effect */
 import { MouseEvent, useEffect, useRef, useState } from "react";
 import GridContainer from "@/components/GridContainer";
-import View from "./View";
 import { motion } from "framer-motion";
 import { cubicBezier } from "framer-motion";
 
@@ -44,7 +43,6 @@ export default function InitialPreview({
   title,
   text,
   cover,
-  uid,
 }: CasePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -89,51 +87,45 @@ export default function InitialPreview({
   }, [mounted]);
 
   return (
-    <Link href={`/cases/${uid}`}>
-      <motion.div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        className="relative overflow-hidden"
-        variants={containerStagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ amount: 0.6, once: false }}
-      >
-        <GridContainer cover={cover}>
-          <motion.h2
-            variants={itemFadeUp}
-            initial={false}
-            className="w-full flex items-end text-[#C6C4C4] whitespace-nowrap text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]"
-            style={{
-              // 🔥 SOLUÇÃO: aplicar margin apenas após montagem, caso contrário usa classe Tailwind
-              marginRight:
-                titleSpacing !== null ? `${titleSpacing}px` : undefined,
-            }}
-          >
-            {title}
-          </motion.h2>
-
-          <motion.p
-            variants={itemFadeUp}
-            // 🔥 SOLUÇÃO: remover quebras de linha e espaços extras da className
-            className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12 col-start-1 col-span-12 lg:col-span-2 lg:col-start-5 row-start-2 row-end-3 place-self-center"
-          >
-            {text}
-          </motion.p>
-        </GridContainer>
-
-        <motion.div
+    <motion.div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative overflow-hidden"
+      variants={containerStagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ amount: 0.6, once: false }}
+    >
+      <GridContainer cover={cover} textMiddle={false} cols={12} rows={2}>
+        <motion.h2
           variants={itemFadeUp}
-          className="pointer-events-none absolute z-50"
+          initial={false}
+          className="w-full flex items-end text-[#C6C4C4] text-[clamp(3.75rem,8vw,10rem)] col-span-12 leading-[clamp(3.75rem,8vw,9rem)]"
           style={{
-            left: mousePosition.x,
-            top: mousePosition.y,
-            transform: "translate(-50%, -50%)",
+            marginRight:
+              titleSpacing !== null ? `${titleSpacing}px` : undefined,
           }}
         >
-          <View />
-        </motion.div>
-      </motion.div>
-    </Link>
+          {title}
+        </motion.h2>
+
+        <motion.p
+          variants={itemFadeUp}
+          // 🔥 SOLUÇÃO: remover quebras de linha e espaços extras da className
+          className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12 col-start-1 col-span-12 lg:col-span-3 lg:col-start-9 row-start-2 row-end-3 place-self-center"
+          dangerouslySetInnerHTML={{ __html: text }}
+        />
+      </GridContainer>
+
+      <motion.div
+        variants={itemFadeUp}
+        className="pointer-events-none absolute z-50"
+        style={{
+          left: mousePosition.x,
+          top: mousePosition.y,
+          transform: "translate(-50%, -50%)",
+        }}
+      ></motion.div>
+    </motion.div>
   );
 }

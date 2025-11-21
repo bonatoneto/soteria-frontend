@@ -169,7 +169,7 @@ function CasesContent({
       {showFooter && (
         <div
           style={{
-            height: "100dvh",
+            height: "100vh",
             width: "100%",
             position: "relative",
             scrollSnapAlign: "start",

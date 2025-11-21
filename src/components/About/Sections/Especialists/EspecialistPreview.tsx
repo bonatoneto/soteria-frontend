@@ -92,16 +92,16 @@ export default function EspecialistPreview({
           <motion.h2
             variants={itemFadeUp}
             initial={false}
-            className="flex items-end text-[14.81vh] col-span-4 col-start-1 leading-[95%] text-[#737373] relative z-10"
+            className="flex items-end text-lg-title col-span-4 col-start-1 leading-[95%] text-[#737373] relative z-10"
           >
             {title}
           </motion.h2>
 
           {/* Texto no meio - 5 colunas de 12 (equivalente a 2.5 de 6) */}
-          <div className="col-span-8 lg:col-span-5 col-start-1 lg:col-start-3 row-start-2 row-end-2 place-self-center relative z-10">
+          <div className="col-span-8 wrap-break-word 2xl:col-span-4 col-start-1 2xl:col-start-3 row-start-2 row-end-2 relative z-10 mb-16 flex h-full items-center">
             <motion.div
               variants={itemFadeUp}
-              className="mb-[110px] relative max-h-[38vh] pr-3 text-[#737373] break-words hyphens-auto custom-scroll"
+              className="relative text-[#737373] custom-scroll flex h-full items-center"
               onWheel={(e) => {
                 const el = e.currentTarget;
                 const atTop = el.scrollTop === 0;
@@ -113,22 +113,23 @@ export default function EspecialistPreview({
                   e.stopPropagation();
               }}
             >
-              <p className="whitespace-pre-line text-[clamp(0.75rem,0.75vw,1.125rem)]">
-                {text}
-              </p>
+              <p
+                className="whitespace-pre-line wrap-break-word text-base leading-[120%]"
+                dangerouslySetInnerHTML={{ __html: text }}
+              ></p>
             </motion.div>
           </div>
 
           {/* Imagem à direita - 4 colunas de 12 - APENAS NO DESKTOP */}
           <motion.div
             variants={itemFadeUp}
-            className="hidden lg:block col-start-9 col-span-4 row-start-1 row-end-3 lg:justify-self-end lg:self-center relative h-screen w-full"
+            className="hidden lg:block col-start-8 col-span-5 row-start-1 row-end-3 lg:justify-self-end lg:self-center relative h-screen w-full"
           >
             <Image
               src={cover}
               alt={title}
               fill
-              className="object-contain"
+              className="object-cover"
               priority
             />
           </motion.div>

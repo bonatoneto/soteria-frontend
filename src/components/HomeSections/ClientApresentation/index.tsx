@@ -1,6 +1,4 @@
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 
 export type ClientApresentationProps = {
   uid: string;
@@ -10,6 +8,7 @@ export type ClientApresentationProps = {
   coverImage?: string;
   coverType?: "image" | "video";
   coverOpacity?: number;
+  descriptionLines?: string[];
 };
 
 export default function ClientApresentation({
@@ -18,7 +17,7 @@ export default function ClientApresentation({
   description,
   coverImage,
   coverType,
-  coverOpacity
+  coverOpacity,
 }: ClientApresentationProps) {
   return (
     <GridContainer
@@ -42,9 +41,7 @@ export default function ClientApresentation({
         colEnd={11}
         className="flex items-center h-full"
       >
-        <p>
-          {description}
-        </p>
+        <p>{description}</p>
       </GridItem>
     </GridContainer>
   );

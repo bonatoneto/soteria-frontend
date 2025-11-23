@@ -104,15 +104,15 @@ export const SERVICE_MORE_INFORMATIONS = {
 
   text_one: "Diagnóstico",
   text_two:
-    "Customer-Company Relationship Mapping Anecdote Circles Business Model Fit Analysis Future Backwards Customer Journey Mapping Service Blueprint",
+    "Customer-Company<br />Relationship Mapping<br />Anecdote Circles<br />Business Model Fit Analysis<br />Future Backwards<br />Customer Journey Mapping<br />Service Blueprint",
   text_three:
-    "Ritual Dissent Jobs to be Done Analysis Relationship Friction Index Safe-To-Fail Probes Index Strateegia – Estrutura de Colaboração Estratégica",
+    "Ritual Dissent<br />Jobs to be Done Analysis<br />Relationship Friction Index<br />Safe-To-Fail Probes Index<br />Strateegia – Estrutura de Colaboração Estratégica",
 
   text_four: "Transformação",
   text_five:
-    "Solution Roadmap Four Points Contextual Method Impact Mapping Pre-mortem Analysis Planejamento Estratégico Design Organizacional",
+    "Solution Roadmap<br />Four Points Contextual<br />Method Impact Mapping<br />Pre-mortem Analysis<br />Planejamento Estratégico<br />Design Organizacional",
   text_six:
-    "Cultura Organizacional Gestão de Execução do Planejamento Tecnologia – Arquitetura",
+    "Cultura Organizacional<br />Gestão de Execução do Planejamento<br />Tecnologia – Arquitetura",
 
   text_seven: "Mensuração",
   text_eight: "Customer Feedback Loop MassSense North Star Metric",

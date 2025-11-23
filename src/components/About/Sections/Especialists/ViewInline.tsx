@@ -6,13 +6,19 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export default function ViewInline() {
+interface ViewInlineProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export default function ViewInline({ children, className = "" }: ViewInlineProps) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [shouldShow, setShouldShow] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const { isMenuOpen } = useMenu();
 
   let isFooterVisible = false;
@@ -120,37 +126,42 @@ export default function ViewInline() {
     };
   }, []);
 
-  if (!mounted || !visible || !shouldShow || isMobile) return null;
-
-  const showView = shouldShow && !isNearMenuButton;
+  const showView = mounted && visible && shouldShow && !isNearMenuButton && !isMobile && isHovering;
 
   return (
-    <AnimatePresence>
-      {showView && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="fixed pointer-events-none flex items-center justify-center bg-[#C6C4C4]"
-          style={{
-            left: `${position.x}px`,
-            top: `${position.y}px`,
-            transform: "translate(0, -100%)",
-            zIndex: 998,
-          }}
-        >
-          <div className="px-4 py-4 text-base text-black">View</div>
-          <div className="p-5 bg-black flex items-center justify-center">
-            <Image
-              src="/assets/icons/double-arrow.svg"
-              alt="Double Arrow"
-              width={20}
-              height={20}
-            />
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      className={className}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      {children}
+      <AnimatePresence>
+        {showView && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="fixed pointer-events-none flex items-center justify-center bg-[#C6C4C4]"
+            style={{
+              left: `${position.x}px`,
+              top: `${position.y}px`,
+              transform: "translate(0, -100%)",
+              zIndex: 998,
+            }}
+          >
+            <div className="px-4 py-4 text-base text-black">View</div>
+            <div className="p-5 bg-black flex items-center justify-center">
+              <Image
+                src="/assets/icons/double-arrow.svg"
+                alt="Double Arrow"
+                width={20}
+                height={20}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

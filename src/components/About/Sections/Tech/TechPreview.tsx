@@ -1,8 +1,8 @@
 "use client";
 
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
-import GridContainer from "@/components/GridContainer";
+import Marquee from "react-fast-marquee";
 
 export default function TechPreview({
   uid,
@@ -19,20 +19,6 @@ export default function TechPreview({
     { src: "/assets/logos/salesforce-logo.png", alt: "Salesforce" },
   ];
 
-  const marqueeVariants = {
-    animate: {
-      x: ["0%", "-50%"],
-      transition: {
-        x: {
-          repeat: Infinity,
-          repeatType: "loop" as const,
-          duration: 25,
-          ease: "linear",
-        },
-      },
-    },
-  } satisfies Variants;
-
   return (
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
@@ -40,30 +26,68 @@ export default function TechPreview({
         <h2 className="col-span-6 text-[clamp(3.75rem,7vw,10rem)] leading-lg-text text-[#737373] flex items-end">
           {title}
         </h2>
-
-        {/* carrossel de logos */}
-        <div className="pt-[17vh] px-[19.63vh] col-span-6 row-start-2 h-full grid grid-cols-1 md:grid-cols-3 gap-x-[15.926vh] gap-y-8 items-start overflow-hidden">
-          <motion.div
-            variants={marqueeVariants}
-            animate="animate"
-            className="flex gap-[12vh] min-w-[200%]"
-          >
-            {[...logos, ...logos].map((logo, i) => (
+        <GridItem
+          colStart={1}
+          colEnd={7}
+          rowStart={2}
+          rowEnd={3}
+          className="relative flex flex-col gap-4 mb-2 justify-center h-full items-center"
+        >
+          <Marquee pauseOnHover speed={40}>
+            {logos.map((logo, index) => (
               <div
-                key={i}
-                className="shrink-0 flex items-center justify-center"
+                key={index}
+                className="mx-20 h-20 w-[20vh] flex items-center justify-between"
               >
                 <Image
+                  width={0}
+                  height={0}
+                  sizes="100vw"
                   src={logo.src}
                   alt={logo.alt}
-                  width={180}
-                  height={44}
-                  className="h-auto w-auto max-h-[10vh] object-contain opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out"
+                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
                 />
               </div>
             ))}
-          </motion.div>
-        </div>
+          </Marquee>
+          <Marquee direction="right" pauseOnHover speed={40}>
+            {logos.map((logo, index) => (
+              <div
+                key={index}
+                className="mx-20 h-20 w-[20vh] flex items-center justify-center"
+              >
+                <Image
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
+                />
+              </div>
+            ))}
+          </Marquee>
+          <Marquee pauseOnHover speed={40}>
+            {logos.map((logo, index) => (
+              <div
+                key={index}
+                className="mx-20 h-20 w-[20vh] flex items-center justify-center"
+              >
+                <Image
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
+                />
+              </div>
+            ))}
+          </Marquee>
+          {/* Sombras laterais com CSS */}
+          <div className="mt-6 absolute inset-y-0 left-0 w-32 lg:w-100 bg-linear-to-r from-black to-transparent z-30 pointer-events-none" />
+          <div className="mt-6 absolute inset-y-0 right-0 w-32 lg:w-100 bg-linear-to-l from-black to-transparent z-30 pointer-events-none" />
+        </GridItem>
       </GridContainer>
     </section>
   );

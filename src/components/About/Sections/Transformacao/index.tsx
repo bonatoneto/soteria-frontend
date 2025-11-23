@@ -18,7 +18,7 @@ export default function Transformacao({ textTwo }: TransformacaoProps) {
         colStart={1}
         className="flex h-full items-center mr-10 text-xs leading-[125%]"
       >
-        <p>{textTwo[1]}</p>
+        <p dangerouslySetInnerHTML={{ __html: textTwo[1] }}></p>
       </GridItem>
       <GridItem
         rowStart={2}
@@ -26,7 +26,7 @@ export default function Transformacao({ textTwo }: TransformacaoProps) {
         colStart={7}
         className="flex h-full items-center mr-10 text-xs leading-[125%]"
       >
-        <p>{textTwo[2]}</p>
+        <p dangerouslySetInnerHTML={{ __html: textTwo[2] }}></p>
       </GridItem>
     </GridContainer>
   );

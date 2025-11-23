@@ -48,7 +48,6 @@ export default function ServicesPreview({
 }: ServicesPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const isTransitioningRef = useRef(false);
@@ -128,12 +127,6 @@ export default function ServicesPreview({
     return () => el.removeEventListener("wheel", onWheel);
   }, [carouselIndex, pages.length]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
   const slide = {
     initial: (direction: 1 | -1) => ({
       opacity: 0,
@@ -154,7 +147,6 @@ export default function ServicesPreview({
   return (
     <motion.div
       ref={containerRef}
-      onMouseMove={handleMouseMove}
       className="relative overflow-hidden"
       variants={containerStagger}
       initial="hidden"
@@ -164,24 +156,34 @@ export default function ServicesPreview({
       {/* Sem background aqui; usamos apenas o grid e posicionamos a imagem */}
       <GridContainer cols={12} rows={2} textMiddle={false}>
         {/* Título no topo (linha 1), ocupando a largura toda */}
-        <motion.h2
-          variants={itemFadeUp}
-          initial={false}
-          whileInView="show"
-          viewport={{ once: true, amount: 0.6 }}
-          className="flex items-end text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] col-span-2 col-start-1 text-[#737373]"
+        <GridItem
+          colStart={1}
+          colEnd={13}
+          rowStart={1}
+          className="relative z-20"
         >
-          {title}
-        </motion.h2>
+          <motion.h2
+            variants={itemFadeUp}
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.6 }}
+            className="relative flex items-end text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] col-span-2 col-start-1 text-[#737373]"
+          >
+            {title}
+          </motion.h2>
+        </GridItem>
 
         {/* Carousel inline: linha 2, usando GridItem para cada coluna */}
         <GridItem
           colStart={2}
           colSpan={1}
           rowStart={2}
-          className="relative h-full flex items-center"
+          className="relative h-full flex items-center xl:col-start-1! 2xl:col-start-2!"
         >
-          <div ref={carouselRef} className="h-full flex items-center w-full absolute inset-0">
+          <div
+            ref={carouselRef}
+            className="h-full flex max-h-52"
+          >
             <AnimatePresence custom={dir} mode="wait">
               <motion.div
                 key={carouselIndex}
@@ -192,23 +194,21 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 <p
-                  className="text-[#C6C4C4] whitespace-pre-line text-base"
-                  style={{ lineHeight: 1.6 }}
-                >
-                  {pages[carouselIndex][0]}
-                </p>
+                  className="text-basic-gray-02 whitespace-pre-line text-lg xl:pl-0 leading-[150%]"
+                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][0] }}
+                ></p>
               </motion.div>
             </AnimatePresence>
           </div>
         </GridItem>
 
         <GridItem
-          colStart={3}
-          colSpan={2}
+          colStart={4}
+          colSpan={4}
           rowStart={2}
-          className="relative h-full flex items-center"
+          className="relative h-full flex items-center xl:col-start-2! xl:col-span-2! 2xl:col-start-3!"
         >
-          <div className="h-full flex items-center">
+          <div className="h-full flex max-h-52">
             <AnimatePresence custom={dir} mode="wait">
               <motion.div
                 key={carouselIndex}
@@ -219,23 +219,21 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 <p
-                  className="text-[#C6C4C4] whitespace-pre-line text-base"
-                  style={{ lineHeight: 1.6 }}
-                >
-                  {pages[carouselIndex][1]}
-                </p>
+                  className="text-basic-gray-02 pl-8 whitespace-pre-line text-lg leading-[150%]"
+                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][1] }}
+                ></p>
               </motion.div>
             </AnimatePresence>
           </div>
         </GridItem>
 
         <GridItem
-          colStart={5}
-          colSpan={2}
+          colStart={9}
+          colSpan={4}
           rowStart={2}
-          className="relative h-full flex items-center"
+          className="relative h-full flex items-center xl:col-start-5! xl:col-span-2!"
         >
-          <div className="h-full flex items-center">
+          <div className="h-full flex max-h-52">
             <AnimatePresence custom={dir} mode="wait">
               <motion.div
                 key={carouselIndex}
@@ -246,11 +244,9 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 <p
-                  className="text-[#C6C4C4] whitespace-pre-line text-base"
-                  style={{ lineHeight: 1.6 }}
-                >
-                  {pages[carouselIndex][2]}
-                </p>
+                  className="text-basic-gray-02 whitespace-pre-line text-lg pl-8 leading-[150%]"
+                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][2] }}
+                ></p>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -259,7 +255,7 @@ export default function ServicesPreview({
         {/* Botões de navegação do carousel */}
         <motion.div
           variants={itemFadeUp}
-          className="hidden lg:flex col-span-1 col-start-6 row-start-2 gap-3 mb-16"
+          className="hidden md:flex col-span-1 col-start-7 row-start-2 gap-3 mb-16"
         >
           <button
             onClick={() => handleNavigate(-1)}
@@ -293,11 +289,11 @@ export default function ServicesPreview({
 
         {/* Imagem na direita, parte inferior (linha 2, colunas 5-6) */}
         <GridItem
-          colSpan={13}
           colStart={1}
-          rowStart={2}
-          rowEnd={3}
-          className="hidden lg:block relative overflow-hidden h-full lg:col-start-7! lg:row-end-3!"
+          rowStart={1}
+          colEnd={13}
+          rowEnd={2}
+          className="relative overflow-hidden h-full xl:col-start-8! xl:row-end-3! xl:row-start-2!"
         >
           <motion.div variants={itemFadeUp} className="h-full w-full">
             <Image
@@ -310,17 +306,6 @@ export default function ServicesPreview({
           </motion.div>
         </GridItem>
       </GridContainer>
-
-      {/* Callout seguindo o mouse (se quiser manter) */}
-      <motion.div
-        variants={itemFadeUp}
-        className="pointer-events-none absolute z-50"
-        style={{
-          left: mousePosition.x,
-          top: mousePosition.y,
-          transform: "translate(-50%, -50%)",
-        }}
-      ></motion.div>
     </motion.div>
   );
 }

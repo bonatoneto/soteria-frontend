@@ -18,7 +18,7 @@ export default function Diagnostico({ textOne }: DiagnosticoProps) {
         colStart={1}
         className="flex h-full items-center mr-10 text-xs leading-[125%]"
       >
-        <p>{textOne[1]}</p>
+        <p dangerouslySetInnerHTML={{ __html: textOne[1] }}></p>
       </GridItem>
       <GridItem
         rowStart={2}
@@ -26,7 +26,7 @@ export default function Diagnostico({ textOne }: DiagnosticoProps) {
         colStart={7}
         className="flex h-full items-center mr-10 text-xs leading-[125%]"
       >
-        <p>{textOne[2]}</p>
+        <p dangerouslySetInnerHTML={{ __html: textOne[2] }}></p>
       </GridItem>
     </GridContainer>
   );

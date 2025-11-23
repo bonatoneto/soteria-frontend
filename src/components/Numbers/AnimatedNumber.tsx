@@ -11,7 +11,6 @@ interface AnimatedNumberProps {
 
 const ANIMATION_DURATION = 2;
 const ANIMATION_EASE = "power2.inOut";
-const INTERSECTION_THRESHOLD = 0.1;
 
 export default function AnimatedNumber({
   value,
@@ -42,7 +41,10 @@ export default function AnimatedNumber({
           setIsVisible(true);
         }
       },
-      { threshold: INTERSECTION_THRESHOLD }
+      {
+        threshold: 0.01, // 👈 Threshold menor para mobile
+        rootMargin: "50px", // 👈 Margem extra para detectar antes
+      }
     );
 
     observer.observe(currentContainer);

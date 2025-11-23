@@ -18,6 +18,13 @@ export const MOCK_CLIENTS: ClientApresentationProps[] = [
     description:
       "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, operava com dados fragmentados entre vendas e atendimento, impactando diretamente na tomada de decisões estratégicas e limitando o potencial do time comercial. Conduzimos um projeto de transformação digital que resultou em um aumento de 77% na produtividade dos consultores  e na geração de inteligência estratégica em todo o ciclo de relacionamento.",
   },
+  {
+    uid: "yoshii",
+    title: "A.Yoshii",
+    segment: "Construção civil",
+    description:
+      "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro do relacionamento.",
+  },
 ];
 
 export const MOCK_DRIVE = [

@@ -23,6 +23,7 @@ type GridContainerProps = {
   coverType?: "image" | "video";
   cover?: string;
   cols?: number;
+  invert?: boolean;
   rows?: number;
   className?: string;
   textMiddle?: boolean;
@@ -95,6 +96,7 @@ export function GridItem({
 export default function GridContainer({
   children,
   cover,
+  invert,
   coverType,
   cols = 6,
   rows = 2,
@@ -125,15 +127,21 @@ export default function GridContainer({
             >
               {coverType === "video" ? (
                 <video
-                  className="object-cover w-full h-full"
+                  className={`absolute inset-0 object-cover w-full h-full ${
+                    invert ? "-scale-x-100" : ""
+                  }`}
                   src={cover}
+                  style={{ opacity: coverOpacity ?? 1 }}
                   autoPlay
                   loop
                   muted
                 />
               ) : (
                 <Image
-                  className="object-center w-full h-full"
+                  className={`object-cover w-full h-full ${
+                    invert ? "-scale-x-100" : ""
+                  }`}
+                  style={{ opacity: coverOpacity ?? 1 }}
                   src={cover}
                   alt="Background Cases"
                   fill
@@ -146,7 +154,9 @@ export default function GridContainer({
           <>
             {coverType === "video" ? (
               <video
-                className="absolute inset-0 object-cover w-full h-full"
+                className={`absolute inset-0 object-cover w-full h-full ${
+                  invert ? "[transform:scaleX(-1)]" : ""
+                }`}
                 src={cover}
                 style={{ opacity: coverOpacity ?? 1 }}
                 autoPlay

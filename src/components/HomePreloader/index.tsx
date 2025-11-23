@@ -94,7 +94,7 @@ export default function Preloader() {
           }}
         >
           <div className="h-full w-full flex items-center justify-center">
-            <span className="text-[3.333vh] text-white">
+            <span className="text-[clamp(1rem,3.3vh,2.25rem)] text-white">
               {letters.map((char, index) => (
                 <AnimatedLetter
                   key={index}

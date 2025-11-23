@@ -21,7 +21,6 @@ import {
   ABOUT_INFORMATIONS,
   ESPECIALISTS,
   MESSAGE_INFORMATIONS,
-  POLYGON_INFORMATIONS,
   SERVICE_INFORMATIONS,
   SERVICE_MORE_INFORMATIONS,
   TECH_INFORMATIONS,
@@ -88,35 +87,11 @@ export default function AboutPage() {
       />
     </Section>,
     <OpacityTransitionPolygon key="polygon">
-      <TriangleStep external={POLYGON_INFORMATIONS.external} labels={{}} />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        labels={{ top: "estratégia" }}
-      />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        labels={{ top: "estratégia", first: "pessoas" }}
-      />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        finally={POLYGON_INFORMATIONS.finally}
-        labels={{ top: "estratégia", first: "pessoas", finally: "tech" }}
-      />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        finally={POLYGON_INFORMATIONS.finally}
-        labels={{
-          centerTop: "orquestração",
-          centerBottom: "soteria",
-        }}
-      />
+      <TriangleStep src="/assets/images/polygon-1.svg" />
+      <TriangleStep src="/assets/images/polygon-2.svg" />
+      <TriangleStep src="/assets/images/polygon-3.svg" />
+      <TriangleStep src="/assets/images/polygon-4.svg" />
+      <TriangleStep src="/assets/images/polygon-5.svg" />
     </OpacityTransitionPolygon>,
     isMobile && (
       <Section variant="primary" key={SERVICE_INFORMATIONS.uid}>

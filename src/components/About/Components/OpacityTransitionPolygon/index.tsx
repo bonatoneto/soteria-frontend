@@ -9,33 +9,147 @@ interface Props {
 
 export default function OpacityTransitionPolygon({ children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const currentIndexRef = useRef(0);
   const isTransitioning = useRef(false);
-  const scrollAccumulator = useRef(0);
-  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
-  const touchStartY = useRef(0);
+  const currentIndexRef = useRef(0);
 
-  // Bloquear scroll do FullpageScroller ao montar
-  useEffect(() => {
+  // Bloqueia o FullpageScroller quando não estamos nas bordas
+  const blockFullpageScroll = () => {
     window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
+  };
 
-    return () => {
-      window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
-    };
-  }, []);
+  const unblockFullpageScroll = () => {
+    window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
+  };
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const performTransition = async (direction: number) => {
+    let lastWheelTime = 0;
+    const wheelCooldown = 100;
+    const deltaThreshold = 50;
+
+    // Touch handling
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    const touchThreshold = 50;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (isTransitioning.current) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (isTransitioning.current) {
+        e.preventDefault();
+        return;
+      }
+
       const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const deltaY = touchStartY - e.touches[0].clientY;
+      const direction = deltaY > 0 ? 1 : -1;
+
+      // Só deixa o evento passar se estiver na borda E tentando sair
+      // E o swipe já passou do threshold (para evitar propagação prematura)
+      const shouldPassThrough =
+        ((atFirst && direction < 0) || (atLast && direction > 0)) &&
+        Math.abs(deltaY) > touchThreshold;
+
+      if (shouldPassThrough) {
+        return;
+      }
+
+      // Previne o scroll nativo em todos os outros casos
+      e.preventDefault();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (isTransitioning.current) return;
+
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaY = touchStartY - touchEndY;
+      const touchDuration = Date.now() - touchStartTime;
+
+      // Verifica se o swipe é suficiente (distância ou velocidade)
+      const isValidSwipe =
+        Math.abs(deltaY) > touchThreshold ||
+        (Math.abs(deltaY) > 30 && touchDuration < 300);
+
+      if (!isValidSwipe) return;
+
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const direction = deltaY > 0 ? 1 : -1;
+
+      // Nas bordas, desbloqueia o FullpageScroller e deixa o evento subir
+      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        unblockFullpageScroll();
+        return;
+      }
+
       const nextIndex = currentIndex + direction;
 
       if (nextIndex < 0 || nextIndex >= children.length) return;
-      if (isTransitioning.current) return;
 
       isTransitioning.current = true;
+      performTransition(nextIndex);
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      // Se já está em transição, bloqueia TUDO
+      if (isTransitioning.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const atLast = currentIndex === children.length - 1;
+
+      const direction = e.deltaY > 0 ? 1 : -1;
+
+      // Nas bordas, desbloqueia e deixa o evento subir para o FullpageScroller
+      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+        unblockFullpageScroll();
+        return; // não preventDefault/stopPropagation aqui
+      }
+
+      // No miolo, controlamos a transição e bloqueamos o scroll nativo
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Verifica se o delta é suficiente
+      if (Math.abs(e.deltaY) < deltaThreshold) {
+        return;
+      }
+
+      // Cooldown entre eventos
+      const now = Date.now();
+      if (now - lastWheelTime < wheelCooldown) {
+        return;
+      }
+      lastWheelTime = now;
+
+      // Calcula o próximo índice
+      const nextIndex = currentIndex + direction;
+
+      // Valida o próximo índice
+      if (nextIndex < 0 || nextIndex >= children.length) return;
+
+      // Marca como transitando IMEDIATAMENTE
+      isTransitioning.current = true;
+      performTransition(nextIndex);
+    };
+
+    const performTransition = async (nextIndex: number) => {
+      const currentIndex = currentIndexRef.current;
 
       const elements = container.children as unknown as HTMLElement[];
       const currentEl = elements[currentIndex] as HTMLElement;
@@ -96,97 +210,10 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       isTransitioning.current = false;
     };
 
-    const handleWheel = (e: WheelEvent) => {
-      const currentIndex = currentIndexRef.current;
-      const atFirst = currentIndex === 0;
-      const atLast = currentIndex === children.length - 1;
-
-      // Permitir scroll normal se estiver no início/fim - desbloquear FullpageScroller
-      if ((atFirst && e.deltaY < 0) || (atLast && e.deltaY > 0)) {
-        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
-        return;
-      }
-
-      // Bloquear scroll do pai
-      window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      if (isTransitioning.current) return;
-
-      // Acumular scroll
-      scrollAccumulator.current += e.deltaY;
-
-      // Limpar timeout anterior
-      if (scrollTimeout.current) {
-        clearTimeout(scrollTimeout.current);
-      }
-
-      // Aguardar para determinar direção final
-      scrollTimeout.current = setTimeout(() => {
-        if (isTransitioning.current) {
-          scrollAccumulator.current = 0;
-          return;
-        }
-
-        const direction = scrollAccumulator.current > 0 ? 1 : -1;
-        scrollAccumulator.current = 0;
-
-        performTransition(direction);
-      }, 100);
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY.current = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const currentIndex = currentIndexRef.current;
-      const atFirst = currentIndex === 0;
-      const atLast = currentIndex === children.length - 1;
-
-      const touchCurrentY = e.touches[0].clientY;
-      const deltaY = touchStartY.current - touchCurrentY;
-      const direction = deltaY > 0 ? 1 : -1;
-
-      // Permitir scroll se estiver no início/fim - desbloquear FullpageScroller
-      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
-        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
-        return;
-      }
-
-      // Bloquear scroll do pai
-      window.dispatchEvent(new CustomEvent("fullpage:block-scroll"));
-      e.preventDefault();
-      e.stopPropagation();
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      const currentIndex = currentIndexRef.current;
-      const touchEndY = e.changedTouches[0].clientY;
-      const deltaY = touchStartY.current - touchEndY;
-
-      // Mínimo de 50px para considerar como swipe
-      if (Math.abs(deltaY) < 50) return;
-
-      const direction = deltaY > 0 ? 1 : -1;
-      const atFirst = currentIndex === 0;
-      const atLast = currentIndex === children.length - 1;
-
-      // Permitir scroll se estiver no início/fim - desbloquear FullpageScroller
-      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
-        window.dispatchEvent(new CustomEvent("fullpage:unblock-scroll"));
-        return;
-      }
-
-      if (isTransitioning.current) return;
-
-      performTransition(direction);
-    };
-
     container.addEventListener("wheel", handleWheel, { passive: false });
-    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
+    });
     container.addEventListener("touchmove", handleTouchMove, { passive: false });
     container.addEventListener("touchend", handleTouchEnd, { passive: true });
 
@@ -195,10 +222,33 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       container.removeEventListener("touchstart", handleTouchStart);
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", handleTouchEnd);
-      if (scrollTimeout.current) {
-        clearTimeout(scrollTimeout.current);
-      }
+      // Desbloqueia quando o componente é desmontado
+      unblockFullpageScroll();
     };
+  }, [children.length]);
+
+  // Bloqueia quando a seção fica visível, desbloqueia quando sai
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && children.length > 1) {
+            // Seção visível - bloqueia o FullpageScroller
+            blockFullpageScroll();
+          } else if (!entry.isIntersecting) {
+            // Seção não visível - desbloqueia
+            unblockFullpageScroll();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
   }, [children.length]);
 
   return (
@@ -212,6 +262,8 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         pointerEvents: "auto",
         touchAction: "none",
       }}
+      // Handler vazio para evitar propagação inesperada
+      onWheel={() => {}}
     >
       {children.map((child, index) => (
         <div

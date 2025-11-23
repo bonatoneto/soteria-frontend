@@ -31,7 +31,7 @@ export default function TechPreview({
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col gap-4 mb-2 justify-center h-full items-center"
+          className="relative flex flex-col gap-4 lg:gap-8 mb-2 justify-center h-full items-center"
         >
           <Marquee pauseOnHover speed={40}>
             {logos.map((logo, index) => (

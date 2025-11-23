@@ -29,7 +29,7 @@ export default function ManifestSection() {
             {paragraphs.map((text, index) => (
               <p
                 key={index}
-                className="text-[clamp(0.73rem,0.8vw,0.938rem)] leading-relaxed text-[#737373]"
+                className="text-[clamp(0.58rem,0.79vw,0.938rem)] leading-relaxed text-[#737373]"
               >
                 {text}
               </p>

@@ -47,7 +47,7 @@ export default function Testimonials() {
       <div className="relative z-20 h-full">
         <GridContainer rows={2} cols={12} textMiddle={false}>
           <GridItem rowStart={1} colSpan={3}>
-            <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.7vw,9rem)] text-white">
+            <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.7vw,9rem)] text-[#C6C4C4]">
               Depoimentos
             </h3>
           </GridItem>
@@ -87,10 +87,10 @@ export default function Testimonials() {
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                   className="flex flex-col gap-10 mb-14"
                 >
-                  <p className="text-[clamp(0.75rem,1vw,1.125rem)] text-white drop-shadow-lg">
+                  <p className="text-[clamp(0.75rem,1vw,1.125rem)] text-[#C6C4C4] drop-shadow-lg">
                     {currentTestimonial.text}
                   </p>
-                  <h4 className="text-[clamp(0.75rem,1vw,1.125rem)] text-white drop-shadow-lg">
+                  <h4 className="text-[clamp(0.75rem,1vw,1.125rem)] text-[#C6C4C4] drop-shadow-lg">
                     {currentTestimonial.author}, {currentTestimonial.role}
                   </h4>
                 </motion.div>

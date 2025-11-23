@@ -74,16 +74,19 @@ body {
 }
 
 @font-face {
-  font-family: "ABC Diatype";
-  src: url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.eot");
-  src: url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.eot?#iefix")
-      format("embedded-opentype"),
-    url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.woff2")
-      format("woff2"),
-    url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.woff")
-      format("woff"),
-    url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.ttf")
-      format("truetype"),
-    url("https://db.onlinewebfonts.com/t/4c4a87973ef80fc72049e01b9085fadc.svg#ABC Diatype")
-      format("svg");
+  font-family: "SoteriaDiatype";
+  src: url("/fonts/SoteriaDiatype-Regular.woff2") format("woff2"),
+    url("/fonts/SoteriaDiatype-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Melhora performance */
+}
+
+@font-face {
+  font-family: "SoteriaDiatype";
+  src: url("/fonts/SoteriaDiatype-Regular.woff2") format("woff2"),
+    url("/fonts/SoteriaDiatype-Regular.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }

@@ -2,8 +2,9 @@
 
 import { useFooter } from "@/contexts/FooterContext";
 import { useMenu } from "@/contexts/MenuContext";
+import { useVideo } from "@/contexts/VideoContext";
 import { AnimatePresence, motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -14,8 +15,9 @@ export default function View() {
   const [shouldShow, setShouldShow] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [isOverVideoSection, setIsOverVideoSection] = useState(false); // 👈 Novo estado
+  const [isOverVideoSection, setIsOverVideoSection] = useState(false);
   const { isMenuOpen } = useMenu();
+  const { isPlaying } = useVideo(); // 👈 Pega estado do vídeo
 
   let isFooterVisible = false;
   try {
@@ -73,7 +75,6 @@ export default function View() {
     const handleMouseMove = (e: MouseEvent) => {
       targetPosition.current = { x: e.clientX, y: e.clientY };
 
-      // 👇 Detecta se o mouse está sobre um elemento com data-show-view-cursor
       const target = e.target as HTMLElement;
       const videoSection = target.closest('[data-show-view-cursor="true"]');
       setIsOverVideoSection(!!videoSection);
@@ -129,9 +130,9 @@ export default function View() {
   }, []);
 
   if (!mounted || !visible || !shouldShow || isMobile || !isOverVideoSection)
-    return null; // 👈 Adicione !isOverVideoSection
+    return null;
 
-  const showView = shouldShow && !isNearMenuButton && isOverVideoSection; // 👈 Adicione isOverVideoSection
+  const showView = shouldShow && !isNearMenuButton && isOverVideoSection;
 
   return createPortal(
     <AnimatePresence>
@@ -149,9 +150,17 @@ export default function View() {
             zIndex: 998,
           }}
         >
-          <div className="px-4 py-4 text-base text-black">View</div>
+          {/* 👇 Muda texto baseado no estado */}
+          <div className="px-4 py-4 text-base text-black">
+            {isPlaying ? "Pause" : "Play"}
+          </div>
           <div className="p-5 bg-black flex items-center justify-center">
-            <Play className="w-5 h-5" />
+            {/* 👇 Muda ícone baseado no estado */}
+            {isPlaying ? (
+              <Pause className="w-5 h-5" fill="currentColor" />
+            ) : (
+              <Play className="w-5 h-5" />
+            )}
           </div>
         </motion.div>
       )}

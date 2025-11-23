@@ -1,26 +1,66 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useVideo } from "@/contexts/VideoContext";
 import View from "./View";
 
 export default function VideoSection({ videoPath }: { videoPath: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showRipple, setShowRipple] = useState(false);
+  const { setIsPlaying: setGlobalIsPlaying } = useVideo();
 
-  const handleVideoClick = () => {
+  // Sincroniza estado local com contexto global
+  useEffect(() => {
+    setGlobalIsPlaying(isPlaying);
+  }, [isPlaying, setGlobalIsPlaying]);
+
+  // Escuta eventos nativos do vídeo para sincronizar o estado
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+
+    video.addEventListener("play", handlePlay);
+    video.addEventListener("pause", handlePause);
+
+    return () => {
+      video.removeEventListener("play", handlePlay);
+      video.removeEventListener("pause", handlePause);
+    };
+  }, []);
+
+  // Bloqueia/desbloqueia o FullpageScroller baseado no estado do vídeo
+  useEffect(() => {
+    if (isPlaying) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    } else {
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    }
+
+    return () => {
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    };
+  }, [isPlaying]);
+
+  const handleVideoClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // 👇 Ignora cliques no próprio elemento <video> (controles nativos)
+    if (e.target === videoRef.current) {
+      return;
+    }
+
+    // Só permite cliques na overlay ou no botão customizado
     if (videoRef.current) {
       if (isPlaying) {
         videoRef.current.pause();
       } else {
-        // Trigger ripple animation
         setShowRipple(true);
         setTimeout(() => setShowRipple(false), 800);
-
         videoRef.current.play();
       }
-      setIsPlaying(!isPlaying);
     }
   };
 
@@ -39,6 +79,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
           ref={videoRef}
           src={videoPath}
           loop
+          controls
           className="w-full h-full object-cover"
         />
 
@@ -50,13 +91,12 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="absolute inset-0 flex items-center justify-center bg-black/30"
+              className="absolute inset-0 flex items-center justify-center bg-black/30 pointer-events-none"
             >
-              {/* Botão Play */}
               <motion.div
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative"
+                className="relative pointer-events-auto"
               >
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -79,7 +119,6 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
                   </svg>
                 </motion.div>
 
-                {/* Ripple Effect ao clicar */}
                 <AnimatePresence>
                   {showRipple && (
                     <motion.div

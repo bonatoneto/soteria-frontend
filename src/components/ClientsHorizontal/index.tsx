@@ -177,7 +177,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.6vw,9rem)]"
+                    className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)]"
                   >
                     {current?.title}
                   </motion.h3>

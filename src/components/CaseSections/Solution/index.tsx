@@ -16,7 +16,9 @@ export default function SolutionSection({
         colEnd={12}
         className="lg:col-span-4! lg:col-end-5!"
       >
-        <h2 className="text-4xl md:text-lg-text leading-lg-text relative">{title}</h2>
+        <h2 className="text-4xl md:text-lg-text leading-lg-text relative">
+          {title}
+        </h2>
       </GridItem>
       <GridItem
         rowStart={2}
@@ -34,7 +36,7 @@ export default function SolutionSection({
         rowEnd={2}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:col-start-6! lg:col-span-12! lg:row-end-3! 2xl:col-start-7!"
+        className="flex h-full object-center object-cover lg:col-start-6! lg:col-span-12! lg:row-end-3! 2xl:col-start-7! lg:mb-24 -mr-4 md:-mr-12"
       >
         <Image
           width={648}

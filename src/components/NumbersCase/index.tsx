@@ -56,7 +56,7 @@ export default function NumbersCase({
       >
         {numbers.map((item, index) => (
           <div
-            className="flex flex-wrap items-center gap-2 text-center flex-1 self-start  w-full sm:max-w-[110px] max-w-[400px]"
+            className="flex flex-wrap items-center gap-2 text-center flex-1 self-start  w-full max-w-[200px] sm:max-w-[400px]"
             key={`${index}-${item.description}`}
           >
             <AnimatedNumber
@@ -134,7 +134,7 @@ export default function NumbersCase({
           rowStart={1}
           colStart={1}
           colEnd={13}
-          className={`flex h-full object-center object-cover lg:col-start-${
+          className={`flex h-full object-center object-cover lg:mb-8 -mr-4 md:-mr-12 lg:col-start-${
             coverImage.colStart
           }! lg:col-end-${coverImage.colStart + coverImage.colSpan}!`}
         >

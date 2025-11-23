@@ -12,11 +12,11 @@ export default function TechPreview({
   title: string;
 }) {
   const logos = [
-    { src: "/assets/logos/clickup-logo.webp", alt: "ClickUp" },
-    { src: "/assets/logos/copado-logo.png", alt: "Copado" },
-    { src: "/assets/logos/google-logo.png", alt: "Google" },
-    { src: "/assets/logos/microsoft-logo.png", alt: "Microsoft" },
-    { src: "/assets/logos/salesforce-logo.png", alt: "Salesforce" },
+    { src: "/assets/logos/clickup-logo.svg", alt: "ClickUp" },
+    { src: "/assets/logos/copado-logo.svg", alt: "Copado" },
+    { src: "/assets/logos/google-logo.svg", alt: "Google" },
+    { src: "/assets/logos/microsoft-logo.svg", alt: "Microsoft" },
+    { src: "/assets/logos/salesforce-logo.svg", alt: "Salesforce" },
   ];
 
   return (

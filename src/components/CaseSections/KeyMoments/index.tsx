@@ -19,7 +19,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         rowStart={2}
         colSpan={12}
         colStart={1}
-        className="flex h-full items-center mb-6 lg:col-span-5! lg:col-start-3! 2xl:col-start-3! 2xl:col-end-6!"
+        className="flex h-full items-center mb-6 lg:col-span-5! lg:col-start-3! lg:pl-10 2xl:col-start-3! 2xl:col-end-6!"
       >
         <p
           className="text-sm-text leading-sm-text text-basic-gray-02"
@@ -31,7 +31,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         rowEnd={2}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:col-start-9! lg:col-end-13! lg:row-start-1! lg:row-end-3!"
+        className="flex h-full object-center object-cover lg:col-start-9! lg:col-end-13! lg:row-start-1! lg:row-end-3! lg:mb-12 -mr-4 md:-mr-12"
       >
         <Image
           width={1920}

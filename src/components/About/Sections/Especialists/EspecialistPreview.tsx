@@ -172,7 +172,7 @@ export default function EspecialistPreview({
           </div>
         </div>
       </GridItem>
-      <ViewInline className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3!">
+      <ViewInline className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3! lg:mb-16 -mr-4 md:-mr-12">
         <motion.div variants={itemFadeUp} className="h-full w-full">
           <Link
             href={`https://www.linkedin.com/in/bonatoneto/`}

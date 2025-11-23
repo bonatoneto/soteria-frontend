@@ -56,7 +56,10 @@ export default function CasePreview({
             >
               <div className="flex flex-col gap-3 mb-[5%]">
                 <p className="text-xs leading-sm-text">{text}</p>
-                <Link href={`/cases/${uid}`} className="flex items-center gap-2 p-3 text-lg">
+                <Link
+                  href={`/cases/${uid}`}
+                  className="flex items-center gap-2 p-3 text-lg"
+                >
                   Ver Case
                   <Image
                     src="/assets/icons/top-right-arrow.svg"

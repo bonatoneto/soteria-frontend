@@ -24,14 +24,14 @@ export default function Clients() {
           Clientes
         </h3>
       </GridItem>
-      <GridItem
+      {/* <GridItem
         rowStart={2}
         colStart={1}
         colEnd={7}
         className="flex items-center self-center"
       >
         <MarqueeImages images={clientLogos} speed={40} />
-      </GridItem>
+      </GridItem> */}
     </GridContainer>
   );
 }

@@ -27,6 +27,8 @@ import {
 } from "@/mock/about";
 import dynamic from "next/dynamic";
 import Mensuracao from "@/components/About/Sections/Mensuracao";
+import TriangleStep from "@/components/About/Components/TriangleStep/TriangleStep";
+import OpacityTransitionPolygon from "@/components/About/Components/OpacityTransitionPolygon";
 
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
@@ -44,13 +46,14 @@ export default function AboutPage() {
   }, [isMobile]);
 
   const slides = [
-    <InitialPreview
-      key={ABOUT_INFORMATIONS.uid}
-      title={ABOUT_INFORMATIONS.title}
-      text={ABOUT_INFORMATIONS.description}
-      cover={ABOUT_INFORMATIONS.cover}
-      uid={ABOUT_INFORMATIONS.uid}
-    />,
+    <Section variant="primary" key={ABOUT_INFORMATIONS.uid}>
+      <InitialPreview
+        title={ABOUT_INFORMATIONS.title}
+        text={ABOUT_INFORMATIONS.description}
+        cover={ABOUT_INFORMATIONS.cover}
+        uid={ABOUT_INFORMATIONS.uid}
+      />
+    </Section>,
     <OpacityTransitionEspecialists key="especialists">
       {ESPECIALISTS.map((especialist) => (
         <EspecialistPreview
@@ -62,64 +65,44 @@ export default function AboutPage() {
         />
       ))}
     </OpacityTransitionEspecialists>,
-    <MessagePreview
-      key={MESSAGE_INFORMATIONS.uid}
-      title={MESSAGE_INFORMATIONS.title}
-      cover={MESSAGE_INFORMATIONS.cover}
-      uid={MESSAGE_INFORMATIONS.uid}
-      items={[
-        {
-          logo: MESSAGE_INFORMATIONS.logo_one,
-          text: MESSAGE_INFORMATIONS.text_one,
-        },
-        {
-          logo: MESSAGE_INFORMATIONS.logo_two,
-          text: MESSAGE_INFORMATIONS.text_two,
-        },
-        {
-          logo: MESSAGE_INFORMATIONS.logo_three,
-          text: MESSAGE_INFORMATIONS.text_three,
-        },
-      ]}
-    />,
-    /* <OpacityTransitionPolygon key="polygon">
-      <TriangleStep external={POLYGON_INFORMATIONS.external} labels={{}} />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        labels={{ top: "estratégia" }}
+    <Section variant="secondary" key={MESSAGE_INFORMATIONS.uid}>
+      <MessagePreview
+        title={MESSAGE_INFORMATIONS.title}
+        cover={MESSAGE_INFORMATIONS.cover}
+        uid={MESSAGE_INFORMATIONS.uid}
+        items={[
+          {
+            logo: MESSAGE_INFORMATIONS.logo_one,
+            text: MESSAGE_INFORMATIONS.text_one,
+          },
+          {
+            logo: MESSAGE_INFORMATIONS.logo_two,
+            text: MESSAGE_INFORMATIONS.text_two,
+          },
+          {
+            logo: MESSAGE_INFORMATIONS.logo_three,
+            text: MESSAGE_INFORMATIONS.text_three,
+          },
+        ]}
       />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        labels={{ top: "estratégia", first: "pessoas" }}
-      />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        finally={POLYGON_INFORMATIONS.finally}
-        labels={{ top: "estratégia", first: "pessoas", finally: "tech" }}
-      />
-
-      <TriangleStep
-        external={POLYGON_INFORMATIONS.external}
-        first={POLYGON_INFORMATIONS.first}
-        finally={POLYGON_INFORMATIONS.finally}
-        labels={{
-          centerTop: "orquestração",
-          centerBottom: "soteria",
-        }}
-      />
-    </OpacityTransitionPolygon>, */
-    <InitialPreview
-      key={SERVICE_INFORMATIONS.uid}
-      title={SERVICE_INFORMATIONS.title}
-      text={SERVICE_INFORMATIONS.description}
-      cover={SERVICE_INFORMATIONS.cover}
-      uid={SERVICE_INFORMATIONS.uid}
-    />,
+    </Section>,
+    <OpacityTransitionPolygon key="polygon">
+      <TriangleStep src="/assets/images/polygon-1.svg" />
+      <TriangleStep src="/assets/images/polygon-2.svg" />
+      <TriangleStep src="/assets/images/polygon-3.svg" />
+      <TriangleStep src="/assets/images/polygon-4.svg" />
+      <TriangleStep src="/assets/images/polygon-5.svg" />
+    </OpacityTransitionPolygon>,
+    isMobile && (
+      <Section variant="primary" key={SERVICE_INFORMATIONS.uid}>
+        <InitialPreview
+          title={SERVICE_INFORMATIONS.title}
+          text={SERVICE_INFORMATIONS.description}
+          cover={SERVICE_INFORMATIONS.cover}
+          uid={SERVICE_INFORMATIONS.uid}
+        />
+      </Section>
+    ),
     isMobile && (
       <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-1`}>
         <Diagnostico
@@ -181,7 +164,9 @@ export default function AboutPage() {
       title={TECH_INFORMATIONS.title}
       uid={TECH_INFORMATIONS.uid}
     />,
-    <Footer key="footer" />,
+    <Section key="footer" variant="secondary">
+      <Footer />,
+    </Section>,
   ].filter(Boolean);
 
   return (

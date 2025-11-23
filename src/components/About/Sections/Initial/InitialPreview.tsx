@@ -52,7 +52,7 @@ export default function InitialPreview({
       >
         <motion.h2
           variants={itemFadeUp}
-          className="w-full flex items-end text-[#C6C4C4] text-mb-lg-title md:text-lg-title col-span-12 leading-lg-title"
+          className="w-full flex items-end text-basic-off-white text-mb-lg-title md:text-lg-title col-span-12 leading-lg-title"
         >
           {title}
         </motion.h2>

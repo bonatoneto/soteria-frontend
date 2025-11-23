@@ -80,15 +80,6 @@ export default function Section({
     };
   }, [variant, setVariant]);
 
-  // // Log para investigar renderização
-  // console.log('[Section] Render', { className, variant, id, width: typeof window !== 'undefined' ? window.innerWidth : 'ssr' });
-
-  // // Adiciona fundo vermelho para investigação visual
-  // const debugStyle = {
-  //   background: 'red',
-  //   opacity: 0.2,
-  // };
-
   return (
     <Component ref={sectionRef} className={className} id={id}>
       {children}

@@ -293,7 +293,7 @@ export default function ServicesPreview({
           rowStart={1}
           colEnd={13}
           rowEnd={2}
-          className="relative overflow-hidden h-full xl:col-start-8! xl:row-end-3! xl:row-start-2!"
+          className="relative overflow-hidden h-full xl:col-start-8! xl:row-end-3! xl:row-start-2! -mr-14"
         >
           <motion.div variants={itemFadeUp} className="h-full w-full">
             <Image

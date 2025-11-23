@@ -24,7 +24,7 @@ export default function ResultSection({
         rowStart={2}
         colSpan={12}
         colStart={1}
-        className="flex h-full items-center xl:col-span-3! xl:col-start-7!"
+        className="flex h-full items-center xl:col-span-3! xl:col-start-8!"
       >
         <p
           className="text-sm-text leading-sm-text mb-8"
@@ -36,7 +36,7 @@ export default function ResultSection({
         rowEnd={1}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-7! lg:col-end-13!"
+        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-7! lg:col-end-13! lg:mb-8 -mr-4 md:-mr-12"
       >
         <Image
           width={648}

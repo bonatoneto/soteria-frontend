@@ -7,7 +7,8 @@ import CasesShell from "@/components/CasesShell";
 import FullpageScroller from "@/components/FullpageScroller";
 import AnimatedMenu from "@/components/Menu";
 import { MenuProvider } from "@/contexts/MenuContext";
-import { useEffect, useState } from "react";
+import { FooterProvider, useFooter } from "@/contexts/FooterContext";
+import { useEffect, useRef, useState } from "react";
 
 import Diagnostico from "@/components/About/Sections/Diagnostico";
 import MessagePreview from "@/components/About/Sections/Message/MessagePreview";
@@ -29,15 +30,17 @@ import dynamic from "next/dynamic";
 import Mensuracao from "@/components/About/Sections/Mensuracao";
 import TriangleStep from "@/components/About/Components/TriangleStep/TriangleStep";
 import OpacityTransitionPolygon from "@/components/About/Components/OpacityTransitionPolygon";
+import BackToTop from "@/components/BackToTop";
 
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
   { ssr: false }
 );
 
-export default function AboutPage() {
+function AboutPageContent() {
   const [active, setActive] = useState(0);
   const isMobile = useIsMobile();
+  const { setShowBackToTop, setScrollToTopHandler } = useFooter();
 
   useEffect(() => {
     if (isMobile !== null) {
@@ -45,7 +48,20 @@ export default function AboutPage() {
     }
   }, [isMobile]);
 
-  const slides = [
+  // Callback para scroll to top usando FullpageScroller
+  const scrollToTopRef = useRef<((index: number) => void) | null>(null);
+
+  const handleScrollToIndexReady = (scrollToIndex: (index: number) => void) => {
+    scrollToTopRef.current = scrollToIndex;
+    setScrollToTopHandler(() => scrollToIndex(0));
+  };
+
+  const handleIndexChange = (index: number) => {
+    setActive(index);
+  };
+
+  // Mostrar BackToTop apenas quando chegar no último slide (footer)
+  const slidesArray = [
     <Section variant="primary" key={ABOUT_INFORMATIONS.uid}>
       <InitialPreview
         title={ABOUT_INFORMATIONS.title}
@@ -54,36 +70,46 @@ export default function AboutPage() {
         uid={ABOUT_INFORMATIONS.uid}
       />
     </Section>,
-    <OpacityTransitionEspecialists key="especialists">
-      {ESPECIALISTS.map((especialist) => (
-        <EspecialistPreview
-          key={especialist.uid}
-          title={especialist.title}
-          text={especialist.description}
-          cover={especialist.cover}
-          uid={especialist.uid}
-        />
-      ))}
-    </OpacityTransitionEspecialists>,
-    <Section variant="secondary" key={MESSAGE_INFORMATIONS.uid}>
-      <MessagePreview
-        title={MESSAGE_INFORMATIONS.title}
-        cover={MESSAGE_INFORMATIONS.cover}
-        uid={MESSAGE_INFORMATIONS.uid}
-        items={[
-          {
-            logo: MESSAGE_INFORMATIONS.logo_one,
-            text: MESSAGE_INFORMATIONS.text_one,
-          },
-          {
-            logo: MESSAGE_INFORMATIONS.logo_two,
-            text: MESSAGE_INFORMATIONS.text_two,
-          },
-          {
-            logo: MESSAGE_INFORMATIONS.logo_three,
-            text: MESSAGE_INFORMATIONS.text_three,
-          },
-        ]}
+    <Section variant="secondary" key="especialists">
+      <OpacityTransitionEspecialists>
+        {ESPECIALISTS.map((especialist) => (
+          <EspecialistPreview
+            key={especialist.uid}
+            title={especialist.title}
+            text={especialist.description}
+            cover={especialist.cover}
+            uid={especialist.uid}
+          />
+        ))}
+      </OpacityTransitionEspecialists>
+    </Section>,
+    // <Section variant="secondary" key={MESSAGE_INFORMATIONS.uid}>
+    //   <MessagePreview
+    //     title={MESSAGE_INFORMATIONS.title}
+    //     cover={MESSAGE_INFORMATIONS.cover}
+    //     uid={MESSAGE_INFORMATIONS.uid}
+    //     items={[
+    //       {
+    //         logo: MESSAGE_INFORMATIONS.logo_one,
+    //         text: MESSAGE_INFORMATIONS.text_one,
+    //       },
+    //       {
+    //         logo: MESSAGE_INFORMATIONS.logo_two,
+    //         text: MESSAGE_INFORMATIONS.text_two,
+    //       },
+    //       {
+    //         logo: MESSAGE_INFORMATIONS.logo_three,
+    //         text: MESSAGE_INFORMATIONS.text_three,
+    //       },
+    //     ]}
+    //   />
+    // </Section>,
+    <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>
+      <InitialPreview
+        title={SERVICE_INFORMATIONS.title}
+        text={SERVICE_INFORMATIONS.description}
+        cover={SERVICE_INFORMATIONS.cover}
+        uid={SERVICE_INFORMATIONS.uid}
       />
     </Section>,
     <OpacityTransitionPolygon key="polygon">
@@ -93,16 +119,6 @@ export default function AboutPage() {
       <TriangleStep src="/assets/images/polygon-4.svg" />
       <TriangleStep src="/assets/images/polygon-5.svg" />
     </OpacityTransitionPolygon>,
-    isMobile && (
-      <Section variant="primary" key={SERVICE_INFORMATIONS.uid}>
-        <InitialPreview
-          title={SERVICE_INFORMATIONS.title}
-          text={SERVICE_INFORMATIONS.description}
-          cover={SERVICE_INFORMATIONS.cover}
-          uid={SERVICE_INFORMATIONS.uid}
-        />
-      </Section>
-    ),
     isMobile && (
       <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-1`}>
         <Diagnostico
@@ -164,10 +180,18 @@ export default function AboutPage() {
       title={TECH_INFORMATIONS.title}
       uid={TECH_INFORMATIONS.uid}
     />,
-    <Section key="footer" variant="secondary">
+    <Section as="footer" key="footer" variant="secondary">
       <Footer />,
     </Section>,
   ].filter(Boolean);
+
+  const slides = slidesArray;
+
+  // Mostrar BackToTop quando chegar no último slide (footer)
+  useEffect(() => {
+    const isLastSlide = active === slides.length - 1;
+    setShowBackToTop(isLastSlide);
+  }, [active, slides.length, setShowBackToTop]);
 
   return (
     <MenuProvider>
@@ -178,8 +202,22 @@ export default function AboutPage() {
         middleLabel="strategy"
         bottomLabel="future"
       >
-        <FullpageScroller onIndexChange={setActive}>{slides}</FullpageScroller>
+        <FullpageScroller
+          onIndexChange={handleIndexChange}
+          onScrollToIndexReady={handleScrollToIndexReady}
+        >
+          {slides}
+        </FullpageScroller>
       </CasesShell>
+      <BackToTop />
     </MenuProvider>
+  );
+}
+
+export default function AboutPage() {
+  return (
+    <FooterProvider>
+      <AboutPageContent />
+    </FooterProvider>
   );
 }

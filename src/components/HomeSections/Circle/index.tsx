@@ -39,14 +39,32 @@ export default function Circle() {
   const [showTransformation, setShowTransformation] = useState(false);
   const [showMeasurement, setShowMeasurement] = useState(false);
   const [canLeaveSection, setCanLeaveSection] = useState(false);
-  const [isFinishing, setIsFinishing] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [componentKey, setComponentKey] = useState(0);
 
+  // 🔄 RESETA O PROGRESSO quando o componente monta
   useEffect(() => {
-    window.dispatchEvent(new Event("fullpage:block-scroll"));
+    // Força o progresso para 0 IMEDIATAMENTE (sem animação)
+    progressMotionValue.jump(0);
+    smoothProgress.jump(0);
+
+    setShowDiagnostic(false);
+    setShowTransformation(false);
+    setShowMeasurement(false);
+    setCanLeaveSection(false);
+
+    // Incrementa a key para forçar re-render do AnimatePresence
+    setComponentKey((prev) => prev + 1);
+
+    // Marca como montado após o reset
+    requestAnimationFrame(() => {
+      setIsMounted(true);
+    });
+
     return () => {
-      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+      setIsMounted(false);
     };
-  }, []);
+  }, [progressMotionValue, smoothProgress]);
 
   useEffect(() => {
     return () => {
@@ -56,7 +74,7 @@ export default function Circle() {
     };
   }, []);
 
-  // ✅ ÚNICO useEffect para controlar mensagens E permissão de sair
+  // ✅ Controla mensagens E momento em que pode sair da seção
   useEffect(() => {
     const unsubscribe = currentProgress.on("change", (progress) => {
       setShowDiagnostic(progress >= DIAGNOSTIC_THRESHOLD);
@@ -64,7 +82,7 @@ export default function Circle() {
       setShowMeasurement(progress >= MEASUREMENT_THRESHOLD);
 
       // ✅ SÓ PERMITE SAIR DEPOIS QUE A ÚLTIMA MENSAGEM APARECEU
-      if (progress >= MEASUREMENT_THRESHOLD) {
+      if (progress >= MEASUREMENT_THRESHOLD && !canLeaveSection) {
         setTimeout(() => {
           setCanLeaveSection(true);
         }, 700); // 700ms = 500ms da animação + 200ms de buffer
@@ -72,41 +90,42 @@ export default function Circle() {
     });
 
     return () => unsubscribe();
-  }, [currentProgress]);
+  }, [currentProgress, canLeaveSection]);
 
-  // 🎬 ANIMAÇÃO DE FINALIZAÇÃO quando chega em 100%
+  // 🌐 Fala com o FullpageScroller: bloquear / desbloquear globalmente
   useEffect(() => {
-    const unsubscribe = smoothProgress.on("change", (progress) => {
-      if (progress >= 0.99 && !isFinishing) {
-        setTimeout(() => {
-          setIsFinishing(true);
-        }, 800); // Aguarda um momento para o usuário ver a animação completa
-      }
-    });
+    // enquanto não pode sair, manda bloquear
+    window.dispatchEvent(
+      new Event(
+        canLeaveSection ? "fullpage:unblock-scroll" : "fullpage:block-scroll"
+      )
+    );
+  }, [canLeaveSection]);
 
-    return () => unsubscribe();
-  }, [smoothProgress, isFinishing]);
+  // cleanup: garante que ao sair do slide, o fullpage volta ao normal
+  useEffect(() => {
+    return () => {
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    };
+  }, []);
 
+  // 🎡 Controle de scroll dentro do Circle
   const handleWheel = useCallback(
     (e: React.WheelEvent<HTMLDivElement>) => {
-      const currentProgress = progressMotionValue.get();
-      const currentSmoothProgress = smoothProgress.get();
       const delta = e.deltaY;
+
+      if (delta === 0) return;
+
+      // ✅ Se já pode sair da seção, NÃO intercepta o scroll:
+      // o FullpageScroller assume o controle (pra cima ou pra baixo)
+      if (canLeaveSection) {
+        return;
+      }
+
+      // ❌ Enquanto a animação NÃO terminou, o Circle FICA com o scroll
       const dir = delta > 0 ? 1 : -1;
-
-      // 🔥 USA O canLeaveSection ao invés de checar o progress
-      if (canLeaveSection && dir > 0) {
-        // Scrolling para baixo no final - PERMITE trocar de seção
-        return;
-      }
-
-      if (currentSmoothProgress <= 0.01 && dir < 0) {
-        // Scrolling para cima no início - PERMITE trocar de seção
-        return;
-      }
-
-      // 🔥 CASO CONTRÁRIO, BLOQUEIA E CONTROLA O CÍRCULO
       const now = Date.now();
+
       if (now - lastScrollTime.current < SCROLL_COOLDOWN) {
         e.preventDefault();
         e.stopPropagation();
@@ -114,18 +133,24 @@ export default function Circle() {
       }
 
       lastScrollTime.current = now;
+
+      // bloqueia propagação pro FullpageScroller
+      e.preventDefault();
+      e.stopPropagation();
+
       if (Math.abs(delta) < 20) return;
 
+      const currentProgress = progressMotionValue.get();
       let newProgress = currentProgress;
 
       if (dir > 0) {
+        // avança a animação até 1.0
         newProgress = Math.min(currentProgress + SCROLL_SENSITIVITY, 1.0);
       } else {
+        // se quiser, pode permitir "andar pra trás" na animação:
         newProgress = Math.max(currentProgress - SCROLL_SENSITIVITY, 0);
       }
 
-      e.preventDefault();
-      e.stopPropagation();
       progressMotionValue.set(newProgress);
       setIsScrolling(true);
 
@@ -137,7 +162,7 @@ export default function Circle() {
         setIsScrolling(false);
       }, 150);
     },
-    [smoothProgress, canLeaveSection, progressMotionValue]
+    [canLeaveSection, progressMotionValue]
   );
 
   // =========================
@@ -185,10 +210,7 @@ export default function Circle() {
       return `${progressLength} ${totalLength - progressLength}`;
     }
 
-    const totalWhiteLength =
-      progress * totalLength - activeMarkers.length * gapSize;
-
-    const segments = [];
+    const segments: string[] = [];
 
     for (let i = 0; i <= activeMarkers.length; i++) {
       const startThreshold = i === 0 ? 0 : activeMarkers[i - 1];
@@ -196,7 +218,6 @@ export default function Circle() {
         i === activeMarkers.length ? progress : activeMarkers[i];
 
       if (endThreshold > startThreshold) {
-        const segmentProportion = (endThreshold - startThreshold) / progress;
         const segmentLength = (endThreshold - startThreshold) * totalLength;
 
         if (i > 0) {
@@ -280,28 +301,28 @@ export default function Circle() {
     return progress === 0 ? 0 : 1;
   });
 
+  // 🔄 TEXTO DO PROGRESSO
+  const progressText = useTransform(
+    smoothProgress,
+    (progress) => `${Math.round(progress * 100)}%`
+  );
+
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       {/* INDICADOR DE PROGRESSO */}
-      <AnimatePresence>
-        {!isFinishing && (
+      {isMounted && (
+        <AnimatePresence key={`progress-${componentKey}`}>
           <motion.div
             className="absolute top-4 right-4 z-50"
             style={{ opacity: isScrolling ? 1 : 0.5 }}
-            exit={{ scale: 1.5, opacity: 0 }}
             transition={{ duration: 0.6, ease: easeExpo }}
           >
             <div className="bg-black/70 backdrop-blur-md px-3 py-2 rounded-lg">
-              <motion.p className="text-white text-sm">
-                {useTransform(
-                  smoothProgress,
-                  (progress) => `${Math.round(progress * 100)}%`
-                )}
-              </motion.p>
+              <motion.p className="text-white text-sm">{progressText}</motion.p>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      )}
 
       <GridContainer
         rows={1}
@@ -317,24 +338,17 @@ export default function Circle() {
           colSpan={1}
           className="flex items-center justify-center"
         >
-          <AnimatePresence>
-            {!isFinishing && (
-              <motion.div
-                className="flex items-center justify-center"
-                exit={{
-                  scale: 1.8,
-                  opacity: 0,
-                }}
-                transition={{
-                  duration: 1.2,
-                  ease: easeExpo,
-                  delay: 0.3,
-                }}
-              >
+          {isMounted && (
+            <AnimatePresence key={`circle-${componentKey}`}>
+              <motion.div className="flex items-center justify-center">
                 <div className="relative">
                   <svg
                     viewBox="0 0 100 100"
-                    className="h-[clamp(24.688rem,26rem,46.938rem)] w-[clamp(24.688rem,26rem,46.938rem)]"
+                    className="h-[18rem] w-[18rem] 
+           sm:h-[24rem] sm:w-[24rem] 
+           md:h-[35rem] md:w-[25rem]
+           lg:h-[27rem] lg:w-[27rem]
+           xl:h-[30rem] xl:w-[30rem]"
                   >
                     {/* CÍRCULO BASE CINZA */}
                     <circle
@@ -455,10 +469,12 @@ export default function Circle() {
                     )}
                   </AnimatePresence>
 
+                  {/* Transformação - mais próximo e menor no mobile */}
                   <AnimatePresence>
                     {showTransformation && (
                       <motion.div
-                        className="absolute right-0 top-3/4 transform translate-x-full -translate-y-1/2 pl-6"
+                        className="absolute right-0 top-3/4 transform translate-x-full -translate-y-1/2 
+                 pl-2 lg:pl-6" // 👈 padding menor no mobile
                         initial={{ opacity: 0, x: -20, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         transition={{
@@ -477,17 +493,24 @@ export default function Circle() {
                           },
                         }}
                       >
-                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                        <p
+                          className="text-[#C6C4C4] text-right font-normal whitespace-nowrap
+                    text-[clamp(0.775rem,2vh,2.222vh)]"
+                        >
+                          {" "}
+                          {/* 👈 menor no mobile */}
                           2. Transformação
                         </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
 
+                  {/* Mensuração - mais próximo e menor no mobile */}
                   <AnimatePresence>
                     {showMeasurement && (
                       <motion.div
-                        className="absolute left-0 top-3/4 transform -translate-x-full -translate-y-1/2 pr-6"
+                        className="absolute left-0 top-3/4 transform -translate-x-full -translate-y-1/2 
+                 pr-2 lg:pr-6" // 👈 padding menor no mobile
                         initial={{ opacity: 0, x: 20, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         transition={{
@@ -506,7 +529,12 @@ export default function Circle() {
                           },
                         }}
                       >
-                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                        <p
+                          className="text-[#C6C4C4] font-normal whitespace-nowrap
+                    text-[clamp(0.775rem,2vh,2.222vh)]"
+                        >
+                          {" "}
+                          {/* 👈 menor no mobile */}
                           3. Mensuração
                         </p>
                       </motion.div>
@@ -514,8 +542,8 @@ export default function Circle() {
                   </AnimatePresence>
                 </div>
               </motion.div>
-            )}
-          </AnimatePresence>
+            </AnimatePresence>
+          )}
         </GridItem>
       </GridContainer>
     </div>

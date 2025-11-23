@@ -1,16 +1,19 @@
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
+import MarqueeImages from "@/components/Marquee";
 
 const clientLogos = [
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
-  "/assets/logos/redebrasil_logo.svg",
+  "/assets/clients_logos/v4_logo.png",
+  "/assets/clients_logos/reviver_logo.png",
+  "/assets/clients_logos/redebrasil_logo 1.png",
+  "/assets/clients_logos/keune_logo.png",
+  "/assets/clients_logos/gazin_logo.png",
+  "/assets/clients_logos/fibrafort_logo.png",
+  "/assets/clients_logos/chinagate_logo.png",
+  "/assets/clients_logos/Campo incorporadora_Logo.png",
+  "/assets/clients_logos/bm2_logo.png",
+  "/assets/clients_logos/apet_logo.png",
+  "/assets/clients_logos/ANGELUS_LOGO.png",
+  "/assets/clients_logos/Aliter_logo.png",
 ];
 
 export default function Clients() {

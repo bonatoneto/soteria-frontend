@@ -63,14 +63,6 @@ export default function Home() {
     <>
       <Preloader />
 
-      {/* Botão para testar scroll para o topo */}
-      <button
-        style={{ position: "fixed", top: 16, right: 16, zIndex: 9999 }}
-        onClick={() => setActive(0)}
-      >
-        Ir para o topo
-      </button>
-
       <MenuProvider>
         <AnimatedMenu />
 
@@ -83,15 +75,15 @@ export default function Home() {
               </Section>
 
               {/* SLIDE 2 – VÍDEO */}
-              <VideoSection videoPath="/assets/video-testimonials.mp4" />
+              <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/Soteria+-+Video+Institucional+V1.mp4" />
 
               {/* SLIDE 3 – MANIFESTO */}
-              <Section variant="primary">
+              <Section variant="secondary">
                 <ManifestSection />
               </Section>
 
               {/* SLIDE 4 – Clientes */}
-              <Section variant="primary">
+              <Section variant="secondary">
                 <Clients />
               </Section>
 
@@ -103,7 +95,7 @@ export default function Home() {
                 <ClientsHorizontal clients={MOCK_CLIENTS} />
               </Section>
 
-              <Section variant="primary">
+              <Section variant="secondary">
                 <Numbers
                   variant="primary"
                   titleGray
@@ -118,36 +110,36 @@ export default function Home() {
                       number: "+13",
                       description:
                         "bilhões de reais é o faturamento somado de nossos clientes",
-                      colSpan: 1,
+                      colSpan: 2, // 👈 Aumentei para 2
                       rowStart: 2,
-                      colStart: 3,
+                      colStart: 2, // 👈 Mudei de 3 para 2
                       marginLeft: "ml-8",
                     },
                     {
                       number: "26",
                       description:
                         "é o número de estados em que nossos clientes estão presentes",
-                      colSpan: 1,
+                      colSpan: 2, // 👈 Aumentei para 2
                       rowStart: 2,
-                      colStart: 5,
+                      colStart: 4, // 👈 Mudei de 5 para 4
                       marginLeft: "ml-2",
                     },
                     {
                       number: "+15",
                       description:
                         "bilhões de reais é o faturamento somado de nossos clientes",
-                      colSpan: 1,
+                      colSpan: 2, // 👈 Aumentei para 2
                       rowStart: 2,
-                      colStart: 7,
+                      colStart: 6, // 👈 Mudei de 7 para 6
                       marginLeft: "ml-8",
                     },
                     {
                       number: "10",
                       description:
                         "é o nosso NPS (satisfação de nossos clientes)",
-                      colSpan: 1,
+                      colSpan: 2, // 👈 Aumentei para 2
                       rowStart: 2,
-                      colStart: 9,
+                      colStart: 8, // 👈 Mudei de 9 para 8
                       marginLeft: "ml-7",
                     },
                   ]}
@@ -164,7 +156,7 @@ export default function Home() {
                 <Services />
               </Section>
 
-              <Section variant="primary">
+              <Section variant="secondary">
                 <Circle />
               </Section>
 

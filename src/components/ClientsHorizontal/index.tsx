@@ -186,6 +186,30 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
             </GridItem>
 
             <GridItem
+              className="mb-[0.938rem] flex items-center justify-end
+      col-start-10 row-start-1 col-span-10
+      md:col-start-10
+      lg:col-start-10 lg:col-span-8
+      xl:col-start-9 xl:col-span-3 xl:justify-start"
+            >
+              <div className="relative">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.h3
+                    key={current?.uid}
+                    variants={textVariants}
+                    custom={direction}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed"
+                  >
+                    {current?.segment}
+                  </motion.h3>
+                </AnimatePresence>
+              </div>
+            </GridItem>
+
+            <GridItem
               className="h-full flex items-center
       col-start-1 row-start-2 col-span-12
       md:col-start-1

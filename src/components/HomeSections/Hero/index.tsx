@@ -7,6 +7,8 @@ export default function Hero() {
       coverType="video"
       cols={12}
       rows={2}
+      invert
+      coverOpacity={0.3}
     >
       <GridItem className="flex items-center col-span-9 lg:col-span-4 lg:col-start-4 mt-10">
         <div className="text-[clamp(0.75rem,1vw,1.125rem)] leading-relaxed">

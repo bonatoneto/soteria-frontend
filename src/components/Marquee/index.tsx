@@ -13,17 +13,19 @@ export default function MarqueeImages({
   speed = 50,
 }: MarqueeImagesProps) {
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
+    <div className="px-20 lg:px-64 relative w-full h-full flex items-center justify-center">
+      {" "}
+      {/* 👈 px-96 em vez de mx-96 */}
       {/* Blur nas laterais */}
-      <div className="absolute left-0 top-0 bottom-0 w-20 lg:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-20 lg:w-40 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
-
+      <div className="absolute left-20 lg:left-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-20 lg:right-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
       <div className="flex flex-col gap-16 w-full mb-10">
         <Marquee speed={speed} gradient={false}>
           {images.map((image, index) => (
-            <div className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative">
-              {" "}
-              {/* 150:40 = 15:4 */}
+            <div
+              key={index}
+              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+            >
               <Image
                 src={image}
                 alt={`Client ${index + 1}`}
@@ -36,9 +38,10 @@ export default function MarqueeImages({
 
         <Marquee speed={speed} gradient={false} direction="right">
           {images.map((image, index) => (
-            <div className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative">
-              {" "}
-              {/* 150:40 = 15:4 */}
+            <div
+              key={index}
+              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+            >
               <Image
                 src={image}
                 alt={`Client ${index + 2}`}
@@ -51,9 +54,10 @@ export default function MarqueeImages({
 
         <Marquee speed={speed} gradient={false}>
           {images.map((image, index) => (
-            <div className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative">
-              {" "}
-              {/* 150:40 = 15:4 */}
+            <div
+              key={index}
+              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+            >
               <Image
                 src={image}
                 alt={`Client ${index + 3}`}

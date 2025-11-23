@@ -36,6 +36,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     null
   );
   const [customLabelColor, setCustomLabelColor] = useState<string | null>(null);
+  const [shouldHideBySection, setShouldHideBySection] = useState(false);
 
   const { dividerColor, labelColor } = variantStyles[variant];
 
@@ -100,7 +101,47 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    const visibleHiddenSections = new Set<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const isMobile = window.innerWidth < 768;
+        const threshold = isMobile ? 0.3 : 0.5;
+
+        entries.forEach((entry) => {
+          const section = entry.target as HTMLElement;
+          const wantsHide = section.getAttribute("data-hide-dividers") === "true";
+          const isVisibleEnough =
+            entry.isIntersecting && entry.intersectionRatio >= threshold;
+
+          if (!wantsHide) return;
+
+          if (isVisibleEnough) {
+            visibleHiddenSections.add(section);
+          } else {
+            visibleHiddenSections.delete(section);
+          }
+        });
+
+        setShouldHideBySection(visibleHiddenSections.size > 0);
+      },
+      {
+        threshold: [0, 0.3, 0.5, 0.75, 1],
+        rootMargin: "-15% 0px -15% 0px",
+      }
+    );
+
+    const sections = document.querySelectorAll("section");
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   if (isHidden) {
+    return <>{children}</>;
+  }
+  if (shouldHideBySection) {
     return <>{children}</>;
   }
 

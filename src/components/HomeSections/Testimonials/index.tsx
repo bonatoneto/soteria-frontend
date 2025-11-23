@@ -47,7 +47,7 @@ export default function Testimonials() {
       <div className="relative z-20 h-full">
         <GridContainer rows={2} cols={12} textMiddle={false}>
           <GridItem rowStart={1} colSpan={3}>
-            <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] text-white">
+            <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.7vw,9rem)] text-white">
               Depoimentos
             </h3>
           </GridItem>
@@ -56,14 +56,13 @@ export default function Testimonials() {
           <GridItem
             rowStart={1}
             rowEnd={3}
-            colStart={7}
-            colEnd={12}
-            colSpan={6}
-            className="hidden lg:block w-[111.185vh] relative z-30"
+            colStart={8}
+            colEnd={13}
+            className="hidden lg:flex relative z-30 h-full -mr-4 md:-mr-12" // ✅ Margem negativa
           >
             <video
               src="/assets/video-testimonials.mp4"
-              className="relative object-cover h-full opacity-100 lg:-right-[8rem] 2xl:-right-[31.25rem]"
+              className="w-full h-full object-cover"
               autoPlay
               loop
               muted
@@ -75,7 +74,7 @@ export default function Testimonials() {
             className="flex h-full items-center relative
               mb-1 col-start-1 row-start-2 col-span-8 
               md:col-start-1
-              lg:col-start-2 lg:col-span-8
+              lg:col-start-2 lg:col-span-6
               xl:col-start-4 xl:col-span-4"
           >
             <div className="lg:bg-black/40 lg:p-6 lg:rounded-lg backdrop-blur-sm">

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import AnimatedNumber from "./AnimatedNumber";
 
@@ -40,16 +39,6 @@ export default function Numbers({
   coverImage,
   titleGray,
 }: NumbersProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % numbers.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + numbers.length) % numbers.length);
-  };
-
   return (
     <GridContainer cols={10} rows={2} textMiddle={false}>
       {/* Título - sempre na mesma posição */}
@@ -97,107 +86,33 @@ export default function Numbers({
         ))}
       </div>
 
-      {/* Mobile/Tablet - Carousel na row 2 */}
+      {/* Mobile/Tablet - Grid 2x2 */}
       {numbers.length > 0 && (
         <GridItem
           colSpan={10}
           rowStart={2}
           colStart={1}
-          className="lg:hidden flex items-center justify-center relative px-4"
+          className="lg:hidden flex items-center justify-center px-12"
         >
-          <div className="flex flex-col items-center gap-6 w-full max-w-md">
-            {/* Número animado */}
-            <AnimatedNumber
-              value={numbers[currentIndex].number}
-              className={`text-[clamp(3.5rem,15vw,6rem)] leading-[clamp(3.5rem,15vw,6rem)] ${
-                titleGray ? "text-[#737373]" : ""
-              }`}
-              delay={0}
-            />
-
-            {/* Descrição */}
-            <p
-              className={`text-base sm:text-lg leading-relaxed text-center px-4 min-h-[50px] ${
-                titleGray ? "text-[#737373]" : ""
-              }`}
-            >
-              {numbers[currentIndex].description}
-            </p>
-
-            {/* Navegação */}
-            <div className="flex items-center gap-4 mb-14">
-              <button
-                onClick={prevSlide}
-                className={`p-3 rounded-full border ${
-                  titleGray
-                    ? "border-[#737373] text-[#737373] hover:bg-[#737373] hover:text-white"
-                    : "border-current hover:bg-current hover:text-white"
-                } transition-colors`}
-                aria-label="Anterior"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 w-full max-w-2xl mb-10">
+            {numbers.map((item, index) => (
+              <div key={index} className="flex flex-col items-center gap-4">
+                <AnimatedNumber
+                  value={item.number}
+                  className={`text-[clamp(2.5rem,8vw,4rem)] leading-[clamp(2.5rem,8vw,4rem)] ${
+                    titleGray ? "text-[#737373]" : ""
+                  }`}
+                  delay={index * 1000}
+                />
+                <p
+                  className={`text-[clamp(0.73rem,0.8vw,0.938rem)] leading-relaxed text-center ${
+                    titleGray ? "text-[#737373]" : ""
+                  }`}
                 >
-                  <path
-                    d="M12 16L6 10L12 4"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-
-              {/* Indicadores */}
-              <div className="flex gap-2">
-                {numbers.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentIndex
-                        ? titleGray
-                          ? "bg-[#737373] w-8"
-                          : "bg-current w-8"
-                        : titleGray
-                        ? "bg-[#737373]/30"
-                        : "bg-current/30"
-                    }`}
-                    aria-label={`Ir para item ${index + 1}`}
-                  />
-                ))}
+                  {item.description}
+                </p>
               </div>
-
-              <button
-                onClick={nextSlide}
-                className={`p-3 rounded-full border ${
-                  titleGray
-                    ? "border-[#737373] text-[#737373] hover:bg-[#737373] hover:text-white"
-                    : "border-current hover:bg-current hover:text-white"
-                } transition-colors`}
-                aria-label="Próximo"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8 4L14 10L8 16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-            </div>
+            ))}
           </div>
         </GridItem>
       )}

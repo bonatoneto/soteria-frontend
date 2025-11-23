@@ -26,8 +26,9 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
 
   return (
     <section
-      className="w-full h-dvh relative z-[9999px] snap"
+      className="w-full h-dvh relative z-999999999 snap"
       data-show-view-cursor="true"
+      data-hide-dividers="true"
     >
       <View />
       <div

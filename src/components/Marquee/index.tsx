@@ -13,12 +13,12 @@ export default function MarqueeImages({
   speed = 50,
 }: MarqueeImagesProps) {
   return (
-    <div className="px-20 lg:px-64 relative w-full h-full flex items-center justify-center">
+    <div className="px-12 lg:px-64 relative w-full h-full flex items-center justify-center">
       {" "}
       {/* 👈 px-96 em vez de mx-96 */}
       {/* Blur nas laterais */}
-      <div className="absolute left-20 lg:left-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-20 lg:right-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-12 lg:left-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-12 lg:right-64 top-0 bottom-0 w-10 lg:w-64 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
       <div className="flex flex-col gap-16 w-full mb-10">
         <Marquee speed={speed} gradient={false}>
           {images.map((image, index) => (

@@ -1,6 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import { MouseEvent, useRef, useState } from "react";
-import GridContainer from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import View from "../Tech/View";
 import { motion } from "framer-motion";
 import { cubicBezier } from "framer-motion";
@@ -15,7 +16,6 @@ export const containerStagger = {
     transition: {
       ease: easeExpo,
       duration: 1,
-      // controla o escalonamento dos filhos
       staggerChildren: 0.09,
       delayChildren: 0.12,
     },
@@ -65,136 +65,150 @@ export default function ContactUs({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       className="relative overflow-hidden"
-      // dispara assim que o slide entrar bem visível na tela
       variants={containerStagger}
       initial="hidden"
       whileInView="show"
       viewport={{ amount: 0.6, once: false }}
     >
-      <GridContainer cover={cover}>
-        <motion.h2
-          variants={itemFadeUp}
-          initial={false}
-          className="w-full flex items-end text-[#737373] text-[clamp(2rem,14.81vh,14.81vh)] leading-none px-4 lg:px-0"
-          style={{ letterSpacing: "-0.02em" }}
-        >
-          {title}
-        </motion.h2>
-
-        {/* Desktop: Layout original */}
-        <div className="gap-4 flex-col lg:flex col-span-1 col-start-1 lg:col-start-2 row-start-2 row-end-2 place-self-start">
-          <motion.div
+      <GridContainer cover={cover} cols={12} rows={2} textMiddle={false}>
+        {/* Título - fica na row 1, alinhado embaixo */}
+        <GridItem colSpan={12} rowStart={1} className="self-end pb-8">
+          <motion.h2
             variants={itemFadeUp}
-            className="pt-8 text-[2.222vh] flex"
+            initial={false}
+            className="w-full text-[#737373] text-[clamp(2rem,14.81vh,14.81vh)] leading-none"
+            style={{ letterSpacing: "-0.02em" }}
           >
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">Meu nome é</label>
-              <input
-                type="text"
-                name=""
-                id=""
-                placeholder="seu nome"
-                className="w-32 overflow-auto"
-              />
-            </div>
+            {title}
+          </motion.h2>
+        </GridItem>
 
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">E eu sou</label>
-              <input
-                type="text"
-                name=""
-                id=""
-                placeholder="sua posição"
-                className="w-32 overflow-auto"
-              />
-            </div>
+        {/* Formulário - começa na row 2 */}
+        <GridItem
+          colSpan={12}
+          rowStart={2}
+          className="w-full self-start pt-8 col-start-1 lg:col-start-2"
+        >
+          <div className="flex flex-col gap-4 w-full">
+            {/* Primeira linha - Nome e Posição lado a lado no mobile */}
+            <motion.div
+              variants={itemFadeUp}
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-4 md:gap-2"
+            >
+              <div className="flex gap-2 items-center flex-1 min-w-[140px]">
+                <label className="shrink-0 text-sm md:text-base">
+                  Meu nome é
+                </label>
+                <input
+                  type="text"
+                  placeholder="seu nome"
+                  className="flex-1 min-w-[80px] md:w-32 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
 
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">na</label>
-              <input
-                type="text"
-                name=""
-                id=""
-                placeholder="nome da empresa"
-                className="w-32 overflow-auto"
-              />
-            </div>
+              <div className="flex gap-2 items-center flex-1 min-w-[140px]">
+                <label className="shrink-0 text-sm md:text-base">
+                  E eu sou
+                </label>
+                <input
+                  type="text"
+                  placeholder="sua posição"
+                  className="flex-1 min-w-[80px] md:w-32 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
 
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">. Temos</label>
-              <select
-                name="collaborators"
-                id="collaborators"
-                value={collaborators}
-                className="w-32 overflow-auto"
-                onChange={(e) => setCollaborators(e.target.value)}
-              >
-                <option value="selecione a quantidade">
-                  Selecione a quantidade
-                </option>
-                <option value="1-10">1-10</option>
-                <option value="11-50">11-50</option>
-                <option value="51-100">51-100</option>
-                <option value="100+">100+</option>
-              </select>
-            </div>
-          </motion.div>
+              <div className="flex gap-2 items-center w-full md:w-auto">
+                <label className="shrink-0 text-sm md:text-base">na</label>
+                <input
+                  type="text"
+                  placeholder="nome da empresa"
+                  className="flex-1 md:w-32 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
 
-          <motion.div variants={itemFadeUp} className="text-[2.222vh] flex">
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">
-                colaboradores e gostaríamos de falar sobre
-              </label>
-              <input
-                type="text"
-                name=""
-                id=""
-                className="w-32 overflow-auto"
-                placeholder="breve descrição do seu projeto ou desafio"
-              />
-            </div>
-          </motion.div>
+              <div className="flex gap-2 items-center w-full md:w-auto">
+                <label className="shrink-0 text-sm md:text-base">. Temos</label>
+                <select
+                  name="collaborators"
+                  value={collaborators}
+                  className="flex-1 md:w-48 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                  onChange={(e) => setCollaborators(e.target.value)}
+                >
+                  <option value="selecione a quantidade">Selecione</option>
+                  <option value="1-10">1-10</option>
+                  <option value="11-50">11-50</option>
+                  <option value="51-100">51-100</option>
+                  <option value="100+">100+</option>
+                </select>
+              </div>
+            </motion.div>
 
-          <motion.div variants={itemFadeUp} className="text-[2.222vh] flex">
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">Meu e-mail corporativo é</label>
-              <input
-                type="text"
-                name=""
-                id=""
-                placeholder="seu@email.com"
-                className="w-32 overflow-auto"
-              />
-            </div>
+            {/* Segunda linha - Descrição */}
+            <motion.div
+              variants={itemFadeUp}
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex"
+            >
+              <div className="flex gap-2 items-center w-full">
+                <label className="shrink-0 text-sm md:text-base">
+                  colaboradores e gostaríamos de falar sobre
+                </label>
+                <input
+                  type="text"
+                  placeholder="descrição breve"
+                  className="flex-1 md:w-72 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
+            </motion.div>
 
-            <div className="flex gap-2 items-center justify-start">
-              <label className="text-nowrap">e meu telefone é</label>
-              <input
-                type="text"
-                name=""
-                id=""
-                className="w-32 overflow-auto"
-                placeholder="+55 (11) 99999 - 9999"
-              />
-            </div>
-          </motion.div>
+            {/* Email e Telefone - lado a lado no mobile */}
+            <motion.div
+              variants={itemFadeUp}
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-4 md:gap-2"
+            >
+              <div className="flex gap-2 items-center flex-1 min-w-[140px]">
+                <label className="shrink-0 text-sm md:text-base">E-mail</label>
+                <input
+                  type="email"
+                  placeholder="seu@email.com"
+                  className="flex-1 min-w-[80px] md:w-32 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
 
-          <motion.div variants={itemFadeUp} className="flex">
-            <button className="w-[7.037vh] h-[4.444vh] bg-[#C6C4C4] text-black text-[1.481vh]">
-              Enviar
-            </button>
-            <div className="w-[4.806vh] h-[4.444vh] bg-[#464646] flex items-center justify-center">
-              <ArrowUpRight color="#C6C4C4" />
-            </div>
-          </motion.div>
+              <div className="flex gap-2 items-center flex-1 min-w-[150px]">
+                <label className="shrink-0 text-sm md:text-base">
+                  Telefone
+                </label>
+                <input
+                  type="tel"
+                  placeholder="+55 (11) 99999-9999"
+                  className="flex-1 min-w-[100px] md:w-52 bg-transparent border-b border-current outline-none text-sm md:text-base"
+                />
+              </div>
+            </motion.div>
 
-          <motion.p className="text-[1.667vh] text-[#737373] flex mt-56 text-nowrap">
-            Ao clicar no botão "Enviar", concordo com a Política de Privacidade.
-          </motion.p>
-        </div>
+            {/* Botão Enviar */}
+            <motion.div variants={itemFadeUp} className="flex mt-4">
+              <button className="h-12 px-6 bg-[#C6C4C4] text-black text-sm md:text-base lg:text-[1.481vh] hover:bg-white transition-colors">
+                Enviar
+              </button>
+              <div className="w-12 h-12 bg-[#464646] flex items-center justify-center">
+                <ArrowUpRight color="#C6C4C4" />
+              </div>
+            </motion.div>
+
+            {/* Política de Privacidade */}
+            <motion.p
+              variants={itemFadeUp}
+              className="text-[clamp(0.7rem,1.667vh,1.667vh)] text-[#737373] mt-4 lg:mt-56"
+            >
+              Ao clicar no botão "Enviar", concordo com a Política de
+              Privacidade.
+            </motion.p>
+          </div>
+        </GridItem>
       </GridContainer>
 
-      {/* Botão/Callout também entra no stagger */}
+      {/* Cursor customizado */}
       <motion.div
         variants={itemFadeUp}
         className="pointer-events-none absolute z-50"

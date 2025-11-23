@@ -310,7 +310,7 @@ export default function Circle() {
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       {/* INDICADOR DE PROGRESSO */}
-      {isMounted && (
+      {/* {isMounted && (
         <AnimatePresence key={`progress-${componentKey}`}>
           <motion.div
             className="absolute top-4 right-4 z-50"
@@ -322,7 +322,7 @@ export default function Circle() {
             </div>
           </motion.div>
         </AnimatePresence>
-      )}
+      )} */}
 
       <GridContainer
         rows={1}

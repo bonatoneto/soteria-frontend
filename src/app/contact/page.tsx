@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import ContactUs from "@/components/Contact/InitialPreview";
 import WorkWithUs from "@/components/Contact/WorkWithUs";
 import BusinnessAnalyst from "@/components/Contact/BusinnessAnalyst";
+import Section from "@/components/Section";
 
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
@@ -153,7 +154,9 @@ export default function ContactPage() {
 
           <BusinnessAnalyst /> */}
 
-          <Footer />
+          <Section variant="secondary" as="footer">
+            <Footer />
+          </Section>
         </FullpageScroller>
       </CasesShell>
     </MenuProvider>

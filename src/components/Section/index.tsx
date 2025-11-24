@@ -10,6 +10,7 @@ interface SectionProps {
   className?: string;
   id?: string;
   as?: ElementType;
+  style?: React.CSSProperties;
 }
 
 export default function Section({
@@ -18,6 +19,7 @@ export default function Section({
   className = "snap",
   id,
   as: Component = "section",
+  style,
 }: SectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { setVariant } = useDividers();
@@ -60,12 +62,6 @@ export default function Section({
             else if (currentRatio > lastRatio && currentRatio > 0.1) {
               setVariant(variant);
             }
-          } else {
-            // Quando a section sai da viewport, reseta para primary
-            // Isso garante que ao sair do footer, volte para a cor padrão
-            if (variant === "secondary" && currentRatio < 0.1) {
-              setVariant("primary");
-            }
           }
 
           lastRatio = currentRatio;
@@ -87,7 +83,7 @@ export default function Section({
   }, [variant, setVariant]);
 
   return (
-    <Component ref={sectionRef} className={className} id={id}>
+    <Component ref={sectionRef} className={className} id={id} style={style}>
       {children}
     </Component>
   );

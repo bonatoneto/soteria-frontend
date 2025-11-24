@@ -38,12 +38,14 @@ export type CasePreviewProps = {
   text: string;
   cover: string;
   uid: string;
+  linkLinkedin?: string;
 };
 
 export default function EspecialistPreview({
   title,
   text,
   cover,
+  linkLinkedin,
 }: CasePreviewProps) {
   const textContainerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -163,7 +165,7 @@ export default function EspecialistPreview({
               </div>
             )}
             <Link
-              href={`https://www.linkedin.com/in/bonatoneto/`}
+              href={linkLinkedin || ""}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -175,7 +177,7 @@ export default function EspecialistPreview({
       <ViewInline className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3! lg:mb-16 -mr-4 md:-mr-12">
         <motion.div variants={itemFadeUp} className="h-full w-full">
           <Link
-            href={`https://www.linkedin.com/in/bonatoneto/`}
+            href={linkLinkedin || ""}
             target="_blank"
             rel="noopener noreferrer"
           >

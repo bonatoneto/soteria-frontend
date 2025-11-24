@@ -76,6 +76,7 @@ function AboutPageContent() {
           <EspecialistPreview
             key={especialist.uid}
             title={especialist.title}
+            linkLinkedin={especialist.linkLinkedin}
             text={especialist.description}
             cover={especialist.cover}
             uid={especialist.uid}

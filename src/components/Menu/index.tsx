@@ -20,6 +20,7 @@ export default function AnimatedMenu() {
   const router = useRouter();
   const pathname = usePathname();
   const [isActive, setIsActive] = useState(false);
+  const [showMenuButton, setShowMenuButton] = useState(true);
   const { setIsMenuOpen } = useMenu();
   const { showBackToTop } = useFooter();
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -64,6 +65,9 @@ export default function AnimatedMenu() {
     if (!panel) return;
 
     if (isActive) {
+      // Esconde o botão do menu imediatamente
+      setShowMenuButton(false);
+
       // Habilita a visibilidade
       panel.style.visibility = "visible";
       panel.style.pointerEvents = "auto";
@@ -141,6 +145,8 @@ export default function AnimatedMenu() {
         onComplete: () => {
           panel.style.visibility = "hidden";
           panel.style.pointerEvents = "none";
+          // Mostra o botão do menu só após a animação terminar
+          setShowMenuButton(true);
         },
       });
       animationRef.current = tl;
@@ -224,7 +230,7 @@ export default function AnimatedMenu() {
 
   return (
     <>
-      {!isActive && (
+      {showMenuButton && (
         <div
           onClick={() => setIsActive(true)}
           className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer z-1000 transition-all duration-500

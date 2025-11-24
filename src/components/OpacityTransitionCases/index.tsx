@@ -96,7 +96,7 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
       const nextTexts = nextElement.querySelectorAll('h1, h2, h3, p, a, .text-content')
 
       gsap.set(nextElement, { opacity: 0, visibility: 'visible', zIndex: 2 })
-      gsap.set(nextTexts, { scale: 0.85, opacity: 0, y: 20 })
+      gsap.set(nextTexts, { scale: 1, opacity: 0, y: 20 })
 
       gsap.timeline({
         onComplete: () => {
@@ -105,7 +105,7 @@ export default function OpacityTransitionCases({ children, onReachEnd, onLeaveEn
         }
       })
         .to(currentTexts, {
-          scale: 0.85,
+          scale: 1,
           opacity: 0,
           y: -20,
           duration: 1,

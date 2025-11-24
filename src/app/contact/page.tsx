@@ -7,7 +7,7 @@ import { MenuProvider } from "@/contexts/MenuContext";
 import FullpageScroller from "@/components/FullpageScroller";
 import CasesShell from "@/components/CasesShell";
 import { useFooter } from "@/contexts/FooterContext";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import EspecialistPreview from "@/components/About/Sections/Especialists/EspecialistPreview";
 
 import dynamic from "next/dynamic";
@@ -109,10 +109,57 @@ const techInformations = {
 };
 
 export default function ContactPage() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => {
+    // Detecta hash na URL e inicia na seção correta
+    if (typeof window !== 'undefined' && window.location.hash === '#form') {
+      return 1; // Index 1 é a seção do formulário
+    }
+    return 0;
+  });
   const { setShowBackToTop, setScrollToTopHandler } = useFooter();
+  const lastHashRef = useRef('');
 
   const totalSlides = 3; // InitialPreview, ContactUs, Footer
+
+  // Monitora mudanças no hash para navegar para a seção correta
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#form') {
+        setActive(1);
+      } else if (window.location.hash === '') {
+        setActive(0);
+      }
+    };
+
+    const handleNavigateToForm = () => {
+      setActive(1);
+    };
+
+    // Escuta mudanças no hash
+    window.addEventListener('hashchange', handleHashChange);
+
+    // Escuta evento customizado do Footer
+    window.addEventListener('navigate-to-form', handleNavigateToForm);
+
+    // Polling para detectar mudanças no hash (para quando Next.js Link não dispara hashchange)
+    const interval = setInterval(() => {
+      const currentHash = window.location.hash;
+      if (currentHash !== lastHashRef.current) {
+        lastHashRef.current = currentHash;
+        if (currentHash === '#form') {
+          setActive(1);
+        } else if (currentHash === '') {
+          setActive(0);
+        }
+      }
+    }, 100);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('navigate-to-form', handleNavigateToForm);
+      clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     setScrollToTopHandler(() => setActive(0));
@@ -138,7 +185,7 @@ export default function ContactPage() {
               uid={initialContact.uid}
             />
           </Section>
-          <Section variant="secondary">
+          <Section id="form" variant="secondary">
             <ContactUs
               key={contactUs.uid}
               title={contactUs.title}

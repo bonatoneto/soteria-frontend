@@ -420,11 +420,11 @@ export default function Circle() {
                 <div className="relative">
                   <svg
                     viewBox="0 0 100 100"
-                    className="h-[18rem] w-[18rem] 
-           sm:h-[24rem] sm:w-[24rem] 
+                    className="h-[18rem] w-[18rem]
+           sm:h-[24rem] sm:w-[24rem]
            md:h-[35rem] md:w-[25rem]
            lg:h-[27rem] lg:w-[27rem]
-           xl:h-[30rem] xl:w-[30rem]"
+           xl:h-[42rem] xl:w-[42rem]"
                   >
                     {/* CÍRCULO BASE CINZA */}
                     <circle
@@ -442,7 +442,7 @@ export default function Circle() {
                       cy={cy}
                       r={radius}
                       fill="none"
-                      stroke="#ffffff"
+                      stroke="#737373"
                       strokeWidth="0.25"
                       style={{
                         transformOrigin: "50% 50%",
@@ -454,7 +454,7 @@ export default function Circle() {
                     {/* 🔹 SETA PRINCIPAL */}
                     <motion.path
                       d={arrowPath}
-                      fill="#ffffff"
+                      fill="#737373"
                       style={{ opacity: arrowOpacity }}
                     />
 
@@ -463,7 +463,7 @@ export default function Circle() {
                       {showDiagnostic && (
                         <motion.path
                           d={createMarkerArrow(diagnosticPos)}
-                          fill="#fff"
+                          fill="#737373"
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0, opacity: 0 }}
@@ -476,7 +476,7 @@ export default function Circle() {
                       {showTransformation && (
                         <motion.path
                           d={createMarkerArrow(transformationPos)}
-                          fill="#fff"
+                          fill="#737373"
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0, opacity: 0 }}
@@ -493,7 +493,7 @@ export default function Circle() {
                       {showMeasurement && (
                         <motion.path
                           d={createMarkerArrow(measurementPos)}
-                          fill="#fff"
+                          fill="#737373"
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0, opacity: 0 }}
@@ -510,7 +510,7 @@ export default function Circle() {
                   {/* TEXTO "CLIENTE" NO CENTRO */}
                   <div className="absolute inset-0 bottom-10 flex items-center justify-center">
                     <motion.p
-                      className="text-[#737373] text-[1.852vh] font-normal"
+                      className="text-[#737373] text-lg font-normal"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.5, delay: 0.3 }}
@@ -538,7 +538,7 @@ export default function Circle() {
                           },
                         }}
                       >
-                        <p className="text-[#C6C4C4] text-[2.222vh] font-normal whitespace-nowrap">
+                        <p className="text-[#737373] text-lg font-normal whitespace-nowrap">
                           1. Diagnóstico
                         </p>
                       </motion.div>
@@ -548,8 +548,7 @@ export default function Circle() {
                   <AnimatePresence>
                     {showTransformation && (
                       <motion.div
-                        className="absolute right-0 top-3/4 transform translate-x-full -translate-y-1/2 
-                 pl-2 lg:pl-6"
+                        className="absolute right-0 top-[71%] transform translate-x-full -translate-y-1/2 pl-2 lg:pl-2"
                         initial={{ opacity: 0, x: -20, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         transition={{
@@ -569,8 +568,8 @@ export default function Circle() {
                         }}
                       >
                         <p
-                          className="text-[#C6C4C4] text-right font-normal whitespace-nowrap
-                    text-[clamp(0.775rem,2vh,2.222vh)]"
+                          className="text-[#737373] text-right font-normal whitespace-nowrap
+                    text-lg"
                         >
                           2. Transformação
                         </p>
@@ -581,8 +580,7 @@ export default function Circle() {
                   <AnimatePresence>
                     {showMeasurement && (
                       <motion.div
-                        className="absolute left-0 top-3/4 transform -translate-x-full -translate-y-1/2 
-                 pr-2 lg:pr-6"
+                        className="absolute left-0 top-[71%] transform -translate-x-full -translate-y-1/2 pr-2 lg:pr-2"
                         initial={{ opacity: 0, x: 20, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         transition={{
@@ -602,8 +600,8 @@ export default function Circle() {
                         }}
                       >
                         <p
-                          className="text-[#C6C4C4] font-normal whitespace-nowrap
-                    text-[clamp(0.775rem,2vh,2.222vh)]"
+                          className="text-[#737373] font-normal whitespace-nowrap
+                    text-lg"
                         >
                           3. Mensuração
                         </p>

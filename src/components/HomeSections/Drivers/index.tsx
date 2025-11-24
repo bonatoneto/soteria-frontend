@@ -214,9 +214,6 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
           animate="center"
           exit="exit"
         >
-          {/* ========================= */}
-          {/*  🔴 SLIDE 0 – SEU LAYOUT  */}
-          {/* ========================= */}
           {isIntroSlide ? (
             <Section variant="primary">
               <GridContainer
@@ -228,7 +225,7 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                 coverOpacity={1}
               >
                 <GridItem rowStart={1} colStart={1} colSpan={2}>
-                  <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
+                  <h3 className="text-lg-title leading-[95%] right-3 relative">
                     Drivers
                   </h3>
                 </GridItem>
@@ -238,9 +235,9 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                     h-full flex items-center
                     col-start-1 row-start-2 col-span-8
                     lg:col-start-7 lg:col-span-8
-                    xl:col-start-9 xl:col-span-3"
+                    xl:col-start-9 xl:col-span-3 mr-20"
                 >
-                  <p className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12">
+                  <p className="text-[0.938vw] leading-[120%] mb-12">
                     Os drivers traduzem nossos valores e ações, expressando como
                     fazemos o que fazemos.
                   </p>
@@ -248,9 +245,6 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
               </GridContainer>
             </Section>
           ) : (
-            // =========================
-            // 🔵 SLIDES 1..N – DRIVE
-              // =========================
               <Section variant="secondary">
                 <Drive title={driveSlide!.title} text={driveSlide!.text} />
               </Section>

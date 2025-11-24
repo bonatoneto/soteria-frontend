@@ -24,11 +24,11 @@ export const MOCK_CLIENTS: ClientApresentationProps[] = [
   {
     uid: "yoshii",
     title: "A.Yoshii",
-    segment: "Construção civil",
+    segment: "Incorporação imobiliária",
     coverImage:
       "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/ayoshi/Soteria---Thumbs-A.Yoshii.psd.png",
     description:
-      "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro do relacionamento. ",
+      "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro de relacionamento. ",
   },
 ];
 
@@ -39,8 +39,8 @@ export const MOCK_DRIVE = [
     text: "Para nós, as pessoas são o ponto de partida e o destino de tudo o que fazemos. Por isso, entendemos suas necessidades e desenvolvemos soluções que impactam tanto suas vidas quanto os negócios.",
   },
   {
-    uid: "t-shape-strategy",
-    title: "T-Shape Strategy",
+    uid: "t-shaped-strategy",
+    title: "T-Shaped Strategy",
     text: "Somente unindo visão sistêmica e profundidade é possível descobrir os reais problemas e combinar os elementos certos para construir soluções que criem novas e melhores realidades.",
   },
   {
@@ -49,13 +49,13 @@ export const MOCK_DRIVE = [
     text: "Para que as empresas alcancem o próximo nível de maturidade, a estratégia deve ser pensada de forma digital. Para nós, a tecnologia não é apenas uma ferramenta, mas uma visão de mundo.",
   },
   {
-    uid: "craft-solutions",
-    title: "Craft Solutions",
+    uid: "crafted-solutions",
+    title: "Crafted Solutions",
     text: "Se cada contexto é único, cada solução deve ser cuidadosamente elaborada sob medida, como em uma alfaiataria. Grandes resultados são fruto da soma dos pequenos detalhes.",
   },
   {
     uid: "results-oriented",
-    title: "Results Oriented",
+    title: "Results-Oriented",
     text: "Nosso modelo de negócio foi projetado com um único objetivo: otimizar ao máximo os resultados. Para isso, equilibramos eficiência e inovação, considerando tanto o presente quanto o futuro dos negócios.",
   },
 ];
@@ -63,28 +63,34 @@ export const MOCK_DRIVE = [
 export const MOCK_TESTIMONIALS = [
   {
     id: 1,
-    text: "Revitalizar o relacionamento com o cliente exige mais do que um discurso: é preciso traduzir o estratégico em práticas operacionais do dia a dia. O modelo da Soteria aborda exatamente esse desafio e entrega valor real através da orquestração entre estratégia, cultura e tecnologia, evitando o 'vazamento de valor' presente em outras abordagens.",
+    text: `Para mim, o que a Soteria traz é clareza — uma bússola estratégica potencializada por dados confiáveis e sustentada pela cultura, tudo de forma integrada.`,
+    author: "Rodrigo Giraldelli",
+    role: "Fundador e CEO da China Gate",
+  },
+  {
+    id: 2,
+    text: "O produto final da Soteria é como uma mesa limpa: sem caos, com dados organizados e processos ágeis. Isso facilita muito a vida do CEO.",
+    author: "Rodrigo Gonçalves",
+    role: "Diretor Administrativo, Aliter",
+  },
+  {
+    id: 3,
+    text: `Revitalizar o relacionamento com o cliente exige mais do que um discurso: é preciso traduzir o estratégico em práticas operacionais do dia a dia. O modelo da Soteria aborda exatamente esse desafio e entrega valor real através da orquestração entre estratégia, cultura e tecnologia, evitando o "vazamento de valor" presente em outras abordagens.`,
     author: "Douglas Granitz",
     role: "Presidente na Hilton International Industries – USA",
   },
   {
-    id: 2,
-    text: "A parceria com a Soteria transformou completamente nossa operação. A implementação foi rápida e os resultados superaram nossas expectativas. A equipe demonstrou profundo conhecimento técnico e uma capacidade impressionante de traduzir necessidades de negócio em soluções práticas.",
-    author: "Maria Silva",
-    role: "Diretora de Operações na Tech Innovations",
-  },
-  {
-    id: 3,
-    text: "O que mais nos impressionou foi a abordagem centrada no ser humano. A Soteria não apenas entregou tecnologia, mas transformou a cultura da nossa organização. Os resultados em produtividade e satisfação da equipe foram além do esperado.",
-    author: "Carlos Mendes",
-    role: "CEO na Future Retail Group",
-  },
-  {
     id: 4,
-    text: "Trabalhar com a Soteria foi uma experiência única. A combinação de visão estratégica com execução impecável nos permitiu alcançar resultados que pareciam impossíveis. Recomendo fortemente para qualquer empresa que busca transformação real.",
-    author: "Ana Paula Costa",
-    role: "VP de Marketing na Global Solutions",
+    text: "Não tenho dúvidas de que, com eles, nada será entregue de qualquer maneira. Se houver um resultado melhor do que o planejado, eles vão atrás disso. São incansáveis na busca pelo melhor.",
+    author: "Andréa da Cunha",
+    role: "Diretora de RH do Grupo Angelus (2019-2022)",
   },
+  {
+    id: 5,
+    text: "Quando converso com eles, não parece uma consultoria, parece um núcleo de negócios dentro da minha empresa.",
+    author: "Luiz Genova",
+    role: "Sócio-Fundador e CEO da APet",
+  }
 ];
 
 export const MOCK_BUSINESSANALYTICS = [
@@ -112,14 +118,6 @@ export const CASES_PREVIEW = [
       "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+1+Gazin+00+Thumb.png",
   },
   {
-    uid: "BM2",
-    title: "BM2",
-    description:
-      "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
-    cover:
-      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+01.png",
-  },
-  {
     uid: "angelus",
     title: "Angelus",
     description:
@@ -144,12 +142,12 @@ export const CASES_PREVIEW = [
       "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/fibrafort/Soteria+-+Case+5+Fibrafort+00+Thumb.png",
   },
   {
-    uid: "reviver",
-    title: "Reviver",
+    uid: "BM2",
+    title: "BM2",
     description:
-      "A Reviver, referência em assistência familiar no Rio de Janeiro, enfrentava uma forte pressão regulatória: digitalizar mais de 100 mil registros manuais de jazigos e migrar para o novo Livro Digital. A Soteria transformou esse desafio em oportunidade, desenvolvendo uma solução integrada ao Salesforce que automatizava novos registros e eliminava tarefas manuais. Com Marketing Cloud e WhatsApp integrados, campanhas personalizadas passaram a ser enviadas automaticamente, elevando o engajamento, a eficiência e a conformidade.",
+      "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
     cover:
-      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/reviver/Soteria---Case-3-Reviver-00.png",
+      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+01.png",
   },
   {
     uid: "china-gate",
@@ -158,6 +156,14 @@ export const CASES_PREVIEW = [
       "A China Gate, referência nacional em educação e serviços de importação B2B/B2C da China para o Brasil, buscava previsibilidade comercial, menos retrabalho e visão do lead ao recebimento. A jornada se quebrava entre Marketing, Comercial, CX e Financeiro, multiplicando fricções operacionais e atrasando o faturamento. A Soteria liderou a transformação com CRM orquestrado, automações por estágio e integrações financeiras, padronizando processos, acelerando o ciclo de receita e estabelecendo governança de dados em tempo real. ",
     cover:
       "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria+-+Case+7+China+Gate+00+Thumb.png",
+  },
+  {
+    uid: "reviver",
+    title: "Reviver",
+    description:
+      "A Reviver, referência em assistência familiar no Rio de Janeiro, enfrentava uma forte pressão regulatória: digitalizar mais de 100 mil registros manuais de jazigos e migrar para o novo Livro Digital. A Soteria transformou esse desafio em oportunidade, desenvolvendo uma solução integrada ao Salesforce que automatizava novos registros e eliminava tarefas manuais. Com Marketing Cloud e WhatsApp integrados, campanhas personalizadas passaram a ser enviadas automaticamente, elevando o engajamento, a eficiência e a conformidade.",
+    cover:
+      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/reviver/Soteria---Case-3-Reviver-00.png",
   },
   {
     uid: "yoshii",
@@ -172,7 +178,7 @@ export const CASES_PREVIEW = [
 export const CASES = [
   {
     uid: "gazin",
-    category: "Varejo e atacado",
+    category: "Varejo",
     about: {
       cover: "/assets/images/bg-gazin-preview.png",
       title: "Gazin",
@@ -371,7 +377,7 @@ export const CASES = [
   },
   {
     uid: "fibrafort",
-    category: "Indústria naval de luxo",
+    category: "indústria náutica",
     about: {
       title: "Fibrafort",
       description:
@@ -410,7 +416,7 @@ export const CASES = [
   },
   {
     uid: "reviver",
-    category: "Cemitérios e serviços funerários",
+    category: "assistência familiar",
     about: {
       title: "Reviver",
       description:
@@ -451,7 +457,7 @@ export const CASES = [
   },
   {
     uid: "china-gate",
-    category: "Educação e importação B2B/B2C",
+    category: "importação",
     about: {
       title: "China Gate",
       description:

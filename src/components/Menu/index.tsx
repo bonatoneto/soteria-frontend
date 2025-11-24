@@ -261,7 +261,7 @@ export default function AnimatedMenu() {
         </div>
 
         {/* Idiomas */}
-        <ul className="flex flex-col gap-1 absolute top-[68px] left-12">
+        <ul className="flex flex-col gap-1 absolute top-16 left-12">
           {["português", "english"].map((lang, i) => (
             <li
               key={lang}

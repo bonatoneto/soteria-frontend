@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import AnimatedSvgLogo from "../AnimatedSvgLogo";
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 interface FooterProps {
   showBackToTop?: boolean;
@@ -18,6 +19,22 @@ export default function Footer({
 }: FooterProps) {
   const { setShowBackToTop } = useFooter();
   const footerRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
+    // Se já estamos na página de contato, apenas atualiza o hash e dispara evento
+    if (pathname === '/contact') {
+      window.location.hash = 'form';
+      // Dispara evento customizado para a página detectar
+      window.dispatchEvent(new CustomEvent('navigate-to-form'));
+    } else {
+      // Se estamos em outra página, navega normalmente
+      router.push('/contact#form');
+    }
+  };
 
   useEffect(() => {
     if (!showBackToTop) {
@@ -46,14 +63,18 @@ export default function Footer({
           rowStart={1}
           colEnd={12}
           colStart={1}
-          className="md:col-end-7!"
+          className="md:col-end-6! h-full flex items-center mt-12"
         >
           <div className="flex flex-col gap-2 items-start justify-center h-full">
-            <h3 className="text-[3.333vh] leading-[100%] xl:text-[80px] xl:leading-lg-text ">
+            <h3 className="text-[3.333vh] leading-[100%] xl:text-[80px] xl:leading-lg-text pr-10">
               Let’s orchestrate the change together
             </h3>
             <div>
-              <a className="flex items-center gap-4 py-2 text-xs" href="#">
+              <Link
+                className="flex items-center gap-4 py-2 text-[0.938vw]"
+                href="/contact#form"
+                onClick={handleContactClick}
+              >
                 lets&apos;s get started
                 <Image
                   src="/assets/icons/top-right-arrow.svg"
@@ -61,7 +82,7 @@ export default function Footer({
                   width={12}
                   height={12}
                 />
-              </a>
+              </Link>
             </div>
           </div>
         </GridItem>
@@ -74,7 +95,7 @@ export default function Footer({
           className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
         >
           <div className="flex gap-5 lg:gap-36 max-h-[400px]">
-            <div className="flex flex-col gap-6 text-lg justify-between">
+            <div className="flex flex-col gap-26 text-[0.938vw] justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-2">
@@ -119,7 +140,7 @@ export default function Footer({
                 política de privacidade
               </a>
             </div>
-            <div className="flex flex-col gap-6 text-lg justify-between">
+            <div className="flex flex-col gap-6 text-[0.938vw] justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Social</span>
                 <ul className="flex flex-col gap-2">

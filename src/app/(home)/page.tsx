@@ -120,39 +120,39 @@ export default function Home() {
                   }}
                   numbers={[
                     {
-                      number: "+13",
+                      number: "14",
                       description:
                         "bilhões de reais é o faturamento somado de nossos clientes",
-                      colSpan: 2, // 👈 Aumentei para 2
+                      colSpan: 2,
                       rowStart: 2,
-                      colStart: 2, // 👈 Mudei de 3 para 2
-                      marginLeft: "ml-8",
+                      colStart: 3,
+                      // marginLeft: "ml-8",
                     },
                     {
                       number: "26",
                       description:
                         "é o número de estados em que nossos clientes estão presentes",
-                      colSpan: 2, // 👈 Aumentei para 2
+                      colSpan: 2,
                       rowStart: 2,
-                      colStart: 4, // 👈 Mudei de 5 para 4
-                      marginLeft: "ml-2",
+                      colStart: 5,
+                      marginLeft: "mr-8",
                     },
                     {
-                      number: "+15",
+                      number: "17",
                       description:
-                        "bilhões de reais é o faturamento somado de nossos clientes",
-                      colSpan: 2, // 👈 Aumentei para 2
+                        "setores atendidos, como financeiro, varejo, seguros e tecnologia",
+                      colSpan: 2,
                       rowStart: 2,
-                      colStart: 6, // 👈 Mudei de 7 para 6
+                      colStart: 7,
                       marginLeft: "ml-8",
                     },
                     {
                       number: "10",
                       description:
                         "é o nosso NPS (satisfação de nossos clientes)",
-                      colSpan: 2, // 👈 Aumentei para 2
+                      colSpan: 2,
                       rowStart: 2,
-                      colStart: 8, // 👈 Mudei de 9 para 8
+                      colStart: 9,
                       marginLeft: "ml-7",
                     },
                   ]}

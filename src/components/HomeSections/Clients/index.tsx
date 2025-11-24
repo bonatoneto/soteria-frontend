@@ -20,7 +20,7 @@ export default function Clients() {
   return (
     <GridContainer rows={2} cols={6} textMiddle={false}>
       <GridItem rowStart={1} colStart={1} colEnd={3} className="self-end">
-        <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] text-[#737373]">
+        <h3 className="relative right-2 text-lg-title leading-[95%] text-[#737373]">
           Clientes
         </h3>
       </GridItem>
@@ -30,7 +30,7 @@ export default function Clients() {
         colEnd={7}
         className="flex items-center self-center"
       >
-        <MarqueeImages images={clientLogos} speed={40} />
+        <MarqueeImages images={clientLogos} speed={20} />
       </GridItem>
     </GridContainer>
   );

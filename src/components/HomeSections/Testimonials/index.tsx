@@ -43,7 +43,7 @@ export default function Testimonials() {
       <div className="relative z-20 h-full">
         <GridContainer rows={2} cols={12} textMiddle={false}>
           <GridItem rowStart={1} colSpan={3}>
-            <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,6.7vw,9rem)] text-[#737373]">
+            <h3 className="text-lg-title leading-lg-title text-[#737373] relative right-3.5">
               Depoimentos
             </h3>
           </GridItem>
@@ -54,7 +54,7 @@ export default function Testimonials() {
             rowEnd={3}
             colStart={8}
             colEnd={13}
-            className="hidden lg:flex relative z-30 h-full -mr-4 md:-mr-12" // ✅ Margem negativa
+            className="hidden lg:flex relative z-30 h-full -mr-4 md:-mr-12"
           >
             <video
               src="/assets/video-testimonials.mp4"
@@ -68,12 +68,12 @@ export default function Testimonials() {
 
           <GridItem
             className="flex h-full items-center relative
-              mb-1 col-start-1 row-start-2 col-span-8
+              col-start-1 row-start-2 col-span-8
               md:col-start-1
               lg:col-start-2 lg:col-span-6
-              xl:col-start-4 xl:col-span-4"
+              xl:col-start-3 xl:col-span-4 mb-6"
           >
-            <div className="lg:bg-black/40 lg:p-6 lg:rounded-lg backdrop-blur-sm">
+            <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentIndex}
@@ -81,12 +81,11 @@ export default function Testimonials() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="flex flex-col gap-10 mb-14"
+                  className="flex flex-col gap-6"
                 >
-                  <p className="text-[clamp(0.75rem,1vw,1.125rem)] text-[#737373] drop-shadow-lg">
-                    {currentTestimonial.text}
+                  <p className="text-[0.938vw] leading-[120%] text-[#737373] drop-shadow-lg" dangerouslySetInnerHTML={{ __html: currentTestimonial.text}}>
                   </p>
-                  <h4 className="text-[clamp(0.75rem,1vw,1.125rem)] text-[#737373] drop-shadow-lg">
+                  <h4 className="text-[0.938vw] leading-[120%] text-[#737373] drop-shadow-lg">
                     {currentTestimonial.author}, {currentTestimonial.role}
                   </h4>
                 </motion.div>
@@ -98,7 +97,7 @@ export default function Testimonials() {
             className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-10 relative z-40
     lg:col-start-7 lg:col-span-1" // ✅ No desktop volta para col 7
           >
-            <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 rounded-lg p-2 sm:p-3">
+            <div className="flex items-center gap-4 rounded-lg p-2 sm:p-3">
               <button
                 onClick={handlePrevious}
                 aria-label="Depoimento anterior"
@@ -118,7 +117,7 @@ export default function Testimonials() {
                 className="relative z-50"
               >
                 <Image
-                  className="text-basic-off-white cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
+                  className="text-[#737373] cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-right.svg"
                   alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
                   height={80}

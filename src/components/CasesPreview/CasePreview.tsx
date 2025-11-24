@@ -29,7 +29,7 @@ export default function CasePreview({
               coverOpacity={0.6}
               coverType="image"
             >
-              <GridItem rowStart={1} colSpan={2} colStart={1}>
+              <GridItem rowStart={1} colSpan={7} colStart={1}>
                 <h2 className="flex items-end text-lg-title leading-lg-title text-[#C6C4C4]">
                   {title}
                 </h2>

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -212,13 +213,12 @@ export default function Services() {
             </GridItem>
             <GridItem
               className="h-full flex items-center mb-6
-                  col-start-1 row-start-2 col-span-8 
+                  col-start-1 row-start-2 col-span-8
                   lg:col-start-7 lg:col-span-8
                   xl:col-start-9 xl:col-span-3"
             >
               <p className="text-[clamp(0.75rem,1vw,1.125rem)]">
-                Com métodos utilizados pelas organizações mais robustas dos
-                nossos dias, como Nestlé, John Deere, Piracanjuba, entre outras.
+                Em um mundo de rápidas mudanças, existimos como um ecossistema vivo que se adapta constantemente para reinventar negócios e transformar futuros em realidade.
               </p>
             </GridItem>
           </GridContainer>

@@ -48,7 +48,7 @@ export default function Numbers({
         colStart={titleContent.colStart}
       >
         <h3
-          className={`z-[9999px] text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)] lg:whitespace-nowrap ${
+          className={`z-[9999px] text-lg-title leading-[95%] lg:whitespace-nowrap right-3 relative ${
             titleGray ? "text-[#737373]" : ""
           }`}
         >
@@ -64,18 +64,18 @@ export default function Numbers({
             rowStart={item.rowStart}
             colSpan={item.colSpan}
             colStart={item.colStart}
-            className="flex items-center h-full"
+            className="flex items-center h-full mb-6 relative right-10"
           >
             <div className="flex flex-col items-center gap-1">
               <AnimatedNumber
                 value={item.number}
-                className={`text-[clamp(3.75rem,7vw,10rem)] leading-[clamp(3.75rem,7vw,10rem)] ${
+                className={`text-lg-title leading-[95%] ${
                   titleGray ? "text-[#737373]" : ""
                 }`}
                 delay={index * 1000}
               />
               <p
-                className={`w-32 text-sm-text leading-sm-text h-24 ${
+                className={`w-47 text-[0.938vw] leading-[120%] h-24 ml-10 ${
                   item.marginLeft
                 }  ${titleGray ? "text-[#737373]" : ""}`}
               >
@@ -105,7 +105,7 @@ export default function Numbers({
                   delay={index * 1000}
                 />
                 <p
-                  className={`text-[clamp(0.73rem,0.8vw,0.938rem)] leading-relaxed text-center ${
+                  className={`text-[0.938vw] leading-[120%] text-center ${
                     titleGray ? "text-[#737373]" : ""
                   }`}
                 >

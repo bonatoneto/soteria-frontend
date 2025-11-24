@@ -237,7 +237,6 @@ export default function ClientsHorizontal({
 
   const current = clients[index] ?? clients[0];
 
-
   return (
     <div
       className="h-full w-full overflow-hidden"
@@ -276,7 +275,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)]"
+                    className="text-lg-title leading-[95%] relative"
                   >
                     {current?.title}
                   </motion.h3>
@@ -285,7 +284,7 @@ export default function ClientsHorizontal({
             </GridItem>
 
             <GridItem
-              className="mb-[0.938rem] flex items-center justify-end
+              className="mb-2.5 items-center justify-end
       col-start-10 row-start-1 col-span-13
       md:col-start-10
       lg:col-start-10 lg:col-span-8
@@ -300,7 +299,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed"
+                    className="text-[0.938vw] leading-[120%]"
                   >
                     {current?.segment}
                   </motion.h3>
@@ -324,7 +323,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
+                    className="text-[0.938vw] leading-[120%] mb-10"
                   >
                     {current?.description}
                   </motion.p>

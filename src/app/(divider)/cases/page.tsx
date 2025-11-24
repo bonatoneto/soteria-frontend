@@ -30,7 +30,7 @@ export default function CasesPage() {
       const category = currentCase?.category || "Area do Cliente";
 
       return {
-        topLabel: "case",
+        topLabel: "cases",
         middleLabel: category,
         bottomLabel: (
           <AnimatedIndex

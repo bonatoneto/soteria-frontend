@@ -8,6 +8,7 @@ import GridContainer, { GridItem } from "@/components/GridContainer";
 import { motion } from "framer-motion";
 import { cubicBezier } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
@@ -130,7 +131,7 @@ export default function ContactUs({
             {/* Primeira linha - Nome e Posição lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-4"
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-1.5 md:mt-8"
             >
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
@@ -150,14 +151,14 @@ export default function ContactUs({
               </div>
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
-                  E eu sou
+                  {" "}e eu sou
                 </label>
                 <input
                   type="text"
                   placeholder="sua posição"
                   size={11}
                   {...register("position")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={` bg-tansparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.position
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -179,10 +180,11 @@ export default function ContactUs({
                       : "border-basic-gray-01"
                   }`}
                 />
+                .
               </div>
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
-                  . Temos
+                  Temos
                 </label>
                 <select
                   {...register("collaborators")}
@@ -230,7 +232,7 @@ export default function ContactUs({
             {/* Email e Telefone - lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-4 md:mt-8"
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-0 md:mt-8"
             >
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
@@ -286,8 +288,7 @@ export default function ContactUs({
               variants={itemFadeUp}
               className="text-xs md:text-[clamp(0.7rem,1.667vh,1.667vh)] text-[#737373] mt-4"
             >
-              Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a Política
-              de Privacidade.
+              Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a <Link className="underline" href="">Política de Privacidade.</Link>
             </motion.p>
           </form>
         </GridItem>

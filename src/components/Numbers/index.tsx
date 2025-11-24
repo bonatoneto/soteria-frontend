@@ -75,7 +75,7 @@ export default function Numbers({
                 delay={index * 1000}
               />
               <p
-                className={`w-[8rem] text-sm-text leading-sm-text h-24 ${
+                className={`w-32 text-sm-text leading-sm-text h-24 ${
                   item.marginLeft
                 }  ${titleGray ? "text-[#737373]" : ""}`}
               >

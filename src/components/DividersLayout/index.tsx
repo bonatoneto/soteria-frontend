@@ -73,16 +73,14 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
             const newDividerColor = section.getAttribute("data-divider-color");
             const newLabelColor = section.getAttribute("data-label-color");
 
-            if (newDividerColor) {
-              setCustomDividerColor(newDividerColor);
-            } else {
-              setCustomDividerColor(null);
+            // Só atualiza se a section tiver o atributo definido
+            // Isso evita reset para cores padrão quando section não tem o atributo
+            if (section.hasAttribute("data-divider-color")) {
+              setCustomDividerColor(newDividerColor || null);
             }
 
-            if (newLabelColor) {
-              setCustomLabelColor(newLabelColor);
-            } else {
-              setCustomLabelColor(null);
+            if (section.hasAttribute("data-label-color")) {
+              setCustomLabelColor(newLabelColor || null);
             }
           }
         });

@@ -28,9 +28,9 @@ const labelItem = {
 
 type CasesShellProps = {
   activeIndex?: number;
-  topLabel?: string;
-  middleLabel?: string;
-  bottomLabel?: string;
+  topLabel?: React.ReactNode;
+  middleLabel?: React.ReactNode;
+  bottomLabel?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -51,15 +51,12 @@ export default function CasesShell({
 
   return (
     <DividersProvider>
-      {/* 🔼 1) Elevar z-index para ficar acima do conteúdo */}
-      <div className="pointer-events-none fixed inset-0 z-[30] select-none">
-        {/* 🔽 2) Garantir altura total para o wrapper das linhas */}
+      <div className="pointer-events-none fixed inset-0 z-30 select-none">
         <motion.div
           className="absolute inset-0 h-dvh w-screen"
           variants={container}
           initial="hidden"
           animate="show"
-          key={activeIndex}
         >
           {/* Se o DividersLayout aceitar className, passe explicitamente full-bleed */}
           <div className="relative h-full w-full">
@@ -89,8 +86,6 @@ export default function CasesShell({
                 </motion.span>
               }
               >
-              {/* 3) Se seu DividersLayout ainda precisa de children para "existir",
-                  manter um filler invisível garante altura. */}
               <div className="h-dvh w-screen" />
             </DividersLayout>
           </div>
@@ -98,7 +93,7 @@ export default function CasesShell({
       </div>
 
       {/* Conteúdo dos cases (fica abaixo das linhas por causa do z-index) */}
-      <div className="relative z-[10] w-screen h-dvh m-0 p-0">{children}</div>
+      <div className="relative z-10 w-screen h-dvh m-0 p-0">{children}</div>
     </DividersProvider>
   );
 }

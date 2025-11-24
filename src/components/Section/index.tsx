@@ -60,6 +60,12 @@ export default function Section({
             else if (currentRatio > lastRatio && currentRatio > 0.1) {
               setVariant(variant);
             }
+          } else {
+            // Quando a section sai da viewport, reseta para primary
+            // Isso garante que ao sair do footer, volte para a cor padrão
+            if (variant === "secondary" && currentRatio < 0.1) {
+              setVariant("primary");
+            }
           }
 
           lastRatio = currentRatio;

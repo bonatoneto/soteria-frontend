@@ -6,6 +6,7 @@ import AnimatedMenu from "@/components/Menu";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
 import CasesShell from "@/components/CasesShell";
+import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { CASES_PREVIEW, CASES } from "@/mock";
@@ -27,15 +28,16 @@ export default function CasesPage() {
     } else {
       const currentCase = CASES[currentCaseIndex];
       const category = currentCase?.category || "Area do Cliente";
-      const indexLabel = `${String(currentCaseIndex + 1).padStart(
-        2,
-        "0"
-      )}/${String(CASES_PREVIEW.length).padStart(2, "0")}`;
 
       return {
         topLabel: "case",
         middleLabel: category,
-        bottomLabel: indexLabel,
+        bottomLabel: (
+          <AnimatedIndex
+            value={currentCaseIndex + 1}
+            total={CASES_PREVIEW.length}
+          />
+        ),
       };
     }
   };

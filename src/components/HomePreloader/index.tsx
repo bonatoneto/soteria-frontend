@@ -80,7 +80,7 @@ export default function Preloader() {
       {visible && (
         <motion.div
           key="preloader"
-          className="fixed inset-0 bg-black z-[9999] flex flex-col justify-between overflow-hidden"
+          className="fixed inset-0 bg-black z-[9999] flex items-center justify-center overflow-hidden"
           initial={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           exit={{
@@ -93,30 +93,12 @@ export default function Preloader() {
             },
           }}
         >
-          <div className="h-full w-full flex items-center justify-center">
-            <span className="text-[clamp(1rem,3.3vh,2.25rem)] text-white">
-              {letters.map((char, index) => (
-                <AnimatedLetter
-                  key={index}
-                  char={char}
-                  index={index}
-                  centerIndex={centerIndex}
-                />
-              ))}
-            </span>
-          </div>
-
-          <div className="px-12">
-            <AnimatedSvgLogo
-              className="w-full relative"
-              delay={200}
-              staggerDelay={250}
-              color="#464646"
-              isActive={true}
-              animateOnView={false}
-              closeDuration={250}
-            />
-          </div>
+          <iframe
+            src="https://lottie.host/embed/a197254e-8815-4f9c-8be1-a852d3f7f670/7gPjoTjCAn.lottie"
+            width="1200"
+            height="800"
+            style={{ border: "none" }}
+          />
         </motion.div>
       )}
     </AnimatePresence>

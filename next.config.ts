@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "prismic-videos.s3.us-east-2.amazonaws.com",
+        port: "",
+        pathname: "/**",
       },
     ],
   },

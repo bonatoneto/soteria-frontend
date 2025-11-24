@@ -15,6 +15,7 @@ type DriverItem = {
 
 type DriversProps = {
   drives: DriverItem[];
+  isActive?: boolean;
 };
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -36,9 +37,10 @@ const slideVariants = {
   }),
 };
 
-export default function Drivers({ drives }: DriversProps) {
+export default function Drivers({ drives, isActive = false }: DriversProps) {
   const [index, setIndex] = useState(0); // 0 = slide intro
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [isMobile, setIsMobile] = useState(false);
   const animatingRef = useRef(false);
 
   const totalSlides = 1 + drives.length;
@@ -70,16 +72,25 @@ export default function Drivers({ drives }: DriversProps) {
 
   // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
   useEffect(() => {
-    // Bloqueia quando o componente monta
-    window.dispatchEvent(new Event("fullpage:block-scroll"));
-
-    return () => {
-      // Desbloqueia quando o componente desmonta
+    if (isActive) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    } else {
       window.dispatchEvent(new Event("fullpage:unblock-scroll"));
-    };
+    }
+  }, [isActive]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    const handleChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!isActive) return;
     if (animatingRef.current) return;
 
     const delta = e.deltaY || e.deltaX || 0;
@@ -116,6 +127,63 @@ export default function Drivers({ drives }: DriversProps) {
     }
   };
 
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
+  const handleTouchStart = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (!isActive) return;
+      touchStartX.current = e.touches[0].clientX;
+      touchStartY.current = e.touches[0].clientY;
+    },
+    [isActive]
+  );
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (!isActive) return;
+      if (
+        touchStartX.current === null ||
+        touchStartY.current === null ||
+        animatingRef.current
+      ) {
+        return;
+      }
+
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+
+      const deltaX = touchStartX.current - touchEndX;
+      const deltaY = touchStartY.current - touchEndY;
+
+      const isVerticalSwipe = Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 50;
+      const isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50;
+      const shouldHandleVertical = isMobile && isVerticalSwipe;
+      const shouldHandleHorizontal = !isMobile && isHorizontalSwipe;
+
+      if (shouldHandleVertical || shouldHandleHorizontal) {
+        const canGoNext = index < lastIndex;
+        const canGoPrev = index > 0;
+
+        const goForward = shouldHandleVertical ? deltaY > 0 : deltaX > 0;
+        const shouldNavigate =
+          (goForward && canGoNext) || (!goForward && canGoPrev);
+
+        if (shouldNavigate) {
+          e.preventDefault();
+          e.stopPropagation();
+          goForward ? goTo(index + 1) : goTo(index - 1);
+        } else {
+          window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+        }
+      }
+
+      touchStartX.current = null;
+      touchStartY.current = null;
+    },
+    [index, lastIndex, goTo, isMobile, isActive]
+  );
+
   // 🔥 NOVO: quando o índice muda, rebloqueia o scroll se não estiver nos extremos
   useEffect(() => {
     if (index > 0 && index < lastIndex) {
@@ -127,7 +195,12 @@ export default function Drivers({ drives }: DriversProps) {
   const driveSlide = !isIntroSlide ? drives[index - 1] : null;
 
   return (
-    <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
+    <div
+      className="h-full w-full overflow-hidden"
+      onWheel={handleWheel}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={isIntroSlide ? "drivers-intro" : driveSlide?.uid}

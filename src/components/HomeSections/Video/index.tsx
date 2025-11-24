@@ -98,7 +98,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
                 whileTap={{ scale: 0.95 }}
                 className="relative pointer-events-auto"
               >
-                <motion.div
+                {/* <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{
@@ -117,7 +117,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
                   >
                     <path d="M8 5v14l11-7L8 5z" fill="currentColor" />
                   </svg>
-                </motion.div>
+                </motion.div> */}
 
                 <AnimatePresence>
                   {showRipple && (

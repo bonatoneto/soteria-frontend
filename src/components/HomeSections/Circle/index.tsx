@@ -28,10 +28,13 @@ export default function Circle() {
   // 🔥 NOVO: Estado para touch
   const touchStartY = useRef<number | null>(null);
   const lastTouchY = useRef<number | null>(null);
+  const isTouchingRef = useRef(false);
+  const requireReleaseToLeaveRef = useRef(false);
 
   const SCROLL_SENSITIVITY = 0.1;
   const SCROLL_COOLDOWN = 50;
   const TOUCH_SENSITIVITY = 0.002; // 👈 Sensibilidade para touch
+  const PROGRESS_EPSILON = 0.02;
 
   // 🔄 THRESHOLDS para marcadores
   const DIAGNOSTIC_THRESHOLD = 0.316;
@@ -102,6 +105,13 @@ export default function Circle() {
     );
   }, [canLeaveSection]);
 
+  // Se atingir o final enquanto ainda está tocando, exige soltar o dedo antes de liberar o fullpage
+  useEffect(() => {
+    if (canLeaveSection && isTouchingRef.current) {
+      requireReleaseToLeaveRef.current = true;
+    }
+  }, [canLeaveSection]);
+
   // cleanup: garante que ao sair do slide, o fullpage volta ao normal
   useEffect(() => {
     return () => {
@@ -116,7 +126,10 @@ export default function Circle() {
 
       if (delta === 0) return;
 
+      const currentProgress = progressMotionValue.get();
+
       if (canLeaveSection) {
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
         return;
       }
 
@@ -131,12 +144,16 @@ export default function Circle() {
 
       lastScrollTime.current = now;
 
+      if (Math.abs(delta) < 20) return;
+
+      if (dir < 0 && currentProgress <= PROGRESS_EPSILON) {
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+        return;
+      }
+
       e.preventDefault();
       e.stopPropagation();
 
-      if (Math.abs(delta) < 20) return;
-
-      const currentProgress = progressMotionValue.get();
       let newProgress = currentProgress;
 
       if (dir > 0) {
@@ -164,6 +181,7 @@ export default function Circle() {
     (e: React.TouchEvent<HTMLDivElement>) => {
       touchStartY.current = e.touches[0].clientY;
       lastTouchY.current = e.touches[0].clientY;
+      isTouchingRef.current = true;
     },
     []
   );
@@ -173,7 +191,10 @@ export default function Circle() {
       if (touchStartY.current === null || lastTouchY.current === null) return;
 
       // Se já pode sair da seção, não intercepta o scroll
-      if (canLeaveSection) {
+      const canLetFullpageHandle =
+        canLeaveSection && !requireReleaseToLeaveRef.current;
+      if (canLetFullpageHandle) {
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
         return;
       }
 
@@ -182,11 +203,22 @@ export default function Circle() {
 
       lastTouchY.current = currentY;
 
+      const currentProgress = progressMotionValue.get();
+      const movingBackwards = deltaY < 0;
+      const atStart = currentProgress <= PROGRESS_EPSILON;
+
+      if (!canLeaveSection && atStart && movingBackwards) {
+        window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+        return;
+      }
+
+      // Garante que o fullpage fique bloqueado enquanto animamos
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+
       // Bloqueia propagação pro FullpageScroller
       e.preventDefault();
       e.stopPropagation();
 
-      const currentProgress = progressMotionValue.get();
       const progressDelta = deltaY * TOUCH_SENSITIVITY;
 
       const newProgress = Math.max(
@@ -211,6 +243,11 @@ export default function Circle() {
   const handleTouchEnd = useCallback(() => {
     touchStartY.current = null;
     lastTouchY.current = null;
+    isTouchingRef.current = false;
+    requireReleaseToLeaveRef.current = false;
+    if (canLeaveSection) {
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    }
   }, []);
 
   // =========================

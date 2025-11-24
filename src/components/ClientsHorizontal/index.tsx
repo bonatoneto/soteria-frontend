@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import type { ClientApresentationProps } from "@/components/HomeSections/ClientApresentation";
-import Numbers from "@/components/Numbers";
 
 type ClientsHorizontalProps = {
   clients: ClientApresentationProps[];
+  isActive?: boolean;
 };
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -52,10 +52,20 @@ const slideVariants = {
   }),
 };
 
-export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
+export default function ClientsHorizontal({
+  clients,
+  isActive = false,
+}: ClientsHorizontalProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [isMobile, setIsMobile] = useState(false);
   const animatingRef = useRef(false);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const swipeIntent = useRef<"none" | "horizontal" | "vertical">("none");
+  // Mantido para evitar refs inexistentes em builds antigos
+  const isHorizontalSwipe = useRef(false);
 
   const totalSlides = clients.length;
   const lastIndex = totalSlides - 1;
@@ -82,18 +92,30 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
     [clamp, index]
   );
 
-  // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
+  // Bloqueia o FullpageScroller quando este componente está ativo
   useEffect(() => {
-    // Bloqueia quando o componente monta
+    if (!isActive) {
+      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+      return;
+    }
+
     window.dispatchEvent(new Event("fullpage:block-scroll"));
 
     return () => {
-      // Desbloqueia quando o componente desmonta
       window.dispatchEvent(new Event("fullpage:unblock-scroll"));
     };
+  }, [isActive]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const handleChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
   }, []);
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!isActive) return;
     if (animatingRef.current) return;
 
     const delta = e.deltaY || e.deltaX || 0;
@@ -103,38 +125,114 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
     const canGoNext = index < lastIndex;
     const canGoPrev = index > 0;
 
-    // rolando pra baixo/direita
-    if (dir > 0) {
-      if (canGoNext) {
-        e.preventDefault();
-        e.stopPropagation();
-        goTo(index + 1);
-        return;
-      }
-      // 🔥 NOVO: no último slide, desbloqueia o FullpageScroller e deixa ele assumir
-      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    if (dir > 0 && canGoNext) {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(index + 1);
       return;
     }
 
-    // rolando pra cima/esquerda
-    if (dir < 0) {
-      if (canGoPrev) {
-        e.preventDefault();
-        e.stopPropagation();
-        goTo(index - 1);
-        return;
-      }
-      // 🔥 NOVO: no primeiro slide, desbloqueia o FullpageScroller e deixa ele assumir
-      window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+    if (dir < 0 && canGoPrev) {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(index - 1);
       return;
     }
+
+    window.dispatchEvent(new Event("fullpage:unblock-scroll"));
   };
 
-  // 🔥 NOVO: quando o índice muda, rebloqueia o scroll se não estiver nos extremos
+  const handleTouchStart = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (!isActive) return;
+      touchStartX.current = e.touches[0].clientX;
+      touchStartY.current = e.touches[0].clientY;
+      swipeIntent.current = "none";
+    },
+    [isActive]
+  );
+
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (
+        touchStartX.current === null ||
+        touchStartY.current === null ||
+        animatingRef.current
+      ) {
+        return;
+      }
+
+      const deltaX = e.touches[0].clientX - touchStartX.current;
+      const deltaY = e.touches[0].clientY - touchStartY.current;
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+
+      if (swipeIntent.current === "none") {
+        const prefersVertical = isMobile && absY > absX && absY > 20;
+        const prefersHorizontal = !isMobile && absX > absY && absX > 20;
+        if (prefersVertical) swipeIntent.current = "vertical";
+        if (prefersHorizontal) swipeIntent.current = "horizontal";
+      }
+
+      if (swipeIntent.current !== "none") {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    [isMobile]
+  );
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (
+        touchStartX.current === null ||
+        touchStartY.current === null ||
+        animatingRef.current
+      ) {
+        return;
+      }
+
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+
+      const deltaX = touchStartX.current - touchEndX;
+      const deltaY = touchStartY.current - touchEndY;
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+
+      const verticalSwipe = isMobile && absY > absX && absY > 50;
+      const horizontalSwipe = !isMobile && absX > absY && absX > 50;
+
+      if (verticalSwipe || horizontalSwipe) {
+        const canGoNext = index < lastIndex;
+        const canGoPrev = index > 0;
+        const forward = verticalSwipe ? deltaY > 0 : deltaX > 0;
+        const shouldNavigate =
+          (forward && canGoNext) || (!forward && canGoPrev);
+
+        if (shouldNavigate) {
+          e.preventDefault();
+          e.stopPropagation();
+          forward ? goTo(index + 1) : goTo(index - 1);
+        } else {
+          window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+        }
+      }
+
+      touchStartX.current = null;
+      touchStartY.current = null;
+      swipeIntent.current = "none";
+    },
+    [index, lastIndex, goTo, isMobile]
+  );
+
+  // Quando o índice muda, rebloqueia o scroll se não estiver nos extremos
   useEffect(() => {
-    // Sempre bloqueia, exceto no mount (que já bloqueia no primeiro useEffect)
-    window.dispatchEvent(new Event("fullpage:block-scroll"));
-  }, [index]);
+    if (!isActive) return;
+    if (index > 0 && index < lastIndex) {
+      window.dispatchEvent(new Event("fullpage:block-scroll"));
+    }
+  }, [index, lastIndex, isActive]);
 
   const current = clients[index] ?? clients[0];
 
@@ -145,7 +243,13 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
   const isAngelus = current?.uid === "angelus";
 
   return (
-    <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
+    <div
+      className="h-full w-full overflow-hidden"
+      onWheel={handleWheel}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={current?.uid}
@@ -166,7 +270,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
             animateCover={true}
             coverKey={current?.uid}
           >
-            {/* título mantido ou ajustado, se quiser */}
             <GridItem rowStart={1} colStart={1} colSpan={2}>
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
@@ -219,7 +322,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
                   {isFirstClientDescription && isGazin ? (
-                    // 👇 Primeiro slide (Gazin): 9 linhas fixas
                     <motion.div
                       key={(current?.uid ?? "") + "-desc-gazin-9lines"}
                       variants={textVariants}
@@ -257,7 +359,7 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                     </motion.div>
                   ) : isSecondClientDescription && isAngelus ? (
                     <motion.div
-                      key={(current?.uid ?? "") + "-desc-gazin-9lines"}
+                      key={(current?.uid ?? "") + "-desc-angelus-10lines"}
                       variants={textVariants}
                       custom={direction}
                       initial="enter"
@@ -295,7 +397,6 @@ export default function ClientsHorizontal({ clients }: ClientsHorizontalProps) {
                       <p className="m-0">de relacionamento. </p>
                     </motion.div>
                   ) : (
-                    // Demais itens: descrição normal
                     <motion.p
                       key={(current?.uid ?? "") + "-desc"}
                       variants={textVariants}

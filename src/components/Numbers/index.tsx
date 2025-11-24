@@ -48,7 +48,7 @@ export default function Numbers({
         colStart={titleContent.colStart}
       >
         <h3
-          className={`z-[9999px] text-[clamp(2.5rem,8vw,10rem)] leading-[clamp(2.5rem,8vw,10rem)] lg:whitespace-nowrap ${
+          className={`z-[9999px] text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)] lg:whitespace-nowrap ${
             titleGray ? "text-[#737373]" : ""
           }`}
         >

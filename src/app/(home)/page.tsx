@@ -87,7 +87,7 @@ export default function Home() {
                 Agora este componente recebe as props automaticamente do FullpageScroller
               */}
               <Section variant="primary">
-                <ClientsHorizontal clients={MOCK_CLIENTS} />
+                <ClientsHorizontal clients={MOCK_CLIENTS} isActive={active === 4} />
               </Section>
 
               <Section variant="secondary">
@@ -143,7 +143,7 @@ export default function Home() {
 
               {/* SLIDE 6 – DRIVERS */}
               <Section variant="primary">
-                <Drivers drives={MOCK_DRIVE} />
+                <Drivers drives={MOCK_DRIVE} isActive={active === 6} />
               </Section>
 
               {/* SLIDE 7 – SERVIÇOS */}

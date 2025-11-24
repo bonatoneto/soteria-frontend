@@ -6,24 +6,29 @@ export const MOCK_CLIENTS: ClientApresentationProps[] = [
     title: "Gazin",
     segment: "Varejo",
     description:
-      "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que funcionasse na velocidade do varejo moderno. Em 20 dias, implementamos uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que resultou em +23,7% de crescimento nas vendas da Black Friday 2024.",
-    coverImage: "/assets/images/bg-gazin.png",
+      "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que acompanhasse a velocidade do comércio eletrônico. Em 20 dias, a Soteria orquestrou uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que gerou 23,7% de crescimento nas vendas da Black Friday 2024 — 2,2x acima da média do e-commerce brasileiro.",
+    coverImage:
+      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+1+Gazin+00+Thumb.png",
     coverType: "image",
     coverOpacity: 0.3,
   },
   {
     uid: "angelus",
     title: "Angelus",
+    coverImage:
+      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+6+Angelus+00.png",
     segment: "Assistência familiar",
     description:
-      "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, operava com dados fragmentados entre vendas e atendimento, impactando diretamente na tomada de decisões estratégicas e limitando o potencial do time comercial. Conduzimos um projeto de transformação digital que resultou em um aumento de 77% na produtividade dos consultores  e na geração de inteligência estratégica em todo o ciclo de relacionamento.",
+      "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, se deparava com dados fragmentados entre vendas e atendimento, dificultando o alinhamento entre áreas e restringindo a capacidade de antecipar oportunidades. A Soteria conduziu um projeto de transformação digital com mentoria executiva, redesenho de processos e implementação do ecossistema Salesforce, gerando um aumento de 32% nas vendas digitais, 13% na retenção de clientes nos primeiros 6 meses, e inteligência estratégica em todo o ciclo de relacionamento. ",
   },
   {
     uid: "yoshii",
     title: "A.Yoshii",
     segment: "Construção civil",
+    coverImage:
+      "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/ayoshi/Soteria---Thumbs-A.Yoshii.psd.png",
     description:
-      "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro do relacionamento.",
+      "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro do relacionamento. ",
   },
 ];
 

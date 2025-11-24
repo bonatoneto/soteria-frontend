@@ -66,7 +66,7 @@ export default function CasePage() {
         <WhatWeDidSection whatWeDid={aboutSection?.whatWeDid || []} />
       </Section>
     ),
-    <Section variant="primary" key="problem">
+    <Section variant="secondary" key="problem">
       <ProblemSection
         title={problemSection?.title || ""}
         text={problemSection?.text || ""}
@@ -80,7 +80,7 @@ export default function CasePage() {
         coverImage={solutionSection?.coverImage || ""}
       />
     </Section>,
-    <Section variant="primary" key="result">
+    <Section variant="secondary" key="result">
       <ResultSection
         title={resultSection?.title || ""}
         text={resultSection?.text || ""}
@@ -131,7 +131,7 @@ export default function CasePage() {
     //     }}
     //   />
     // </Section>,
-    <Section variant="primary" key="keymoments">
+    <Section variant="secondary" key="keymoments">
       <KeyMoments
         title={keyMomentsSection?.title || ""}
         text={keyMomentsSection?.text || ""}

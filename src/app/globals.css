@@ -11,7 +11,9 @@
   --basic-off-white: #c6c4c4;
   --basic-black: #000000;
   --basic-gray: #464646;
+  --basic-gray-01: #464646;
   --basic-gray-02: #737373;
+  --error: #ee9696;
   --neutral-50: #f7f7f7f7;
   --neutral-100: #dedede;
   --neutral-200: #c6c4c4;
@@ -41,6 +43,7 @@
   --color-basic-off-white: var(--basic-off-white);
   --color-basic-black: var(--basic-black);
   --color-basic-gray: var(--basic-gray);
+  --color-basic-gray-01: var(--basic-gray-01);
   --color-basic-gray-02: var(--basic-gray-02);
   --color-neutral-50: var(--neutral-50);
   --color-neutral-100: var(--neutral-100);
@@ -52,6 +55,7 @@
   --color-neutral-700: var(--neutral-700);
   --color-neutral-800: var(--neutral-800);
   --color-neutral-900: var(--neutral-900);
+  --color-error: var(--error);
   --text-lg-title: var(--text-lg-title);
   --text-mb-lg-title: var(--text-mb-lg-title);
   --text-md-title: var(--text-md-title);

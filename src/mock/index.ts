@@ -214,7 +214,7 @@ export const CASES = [
     },
     keyMoments: {
       title: "Key-Moments",
-      text: "Diagnóstico preciso<br /><br />Mapeamento da jornada de carrinhos abandonados e identificação de pontos de abandono.<br /><br />Automação que converte<br /><br />WhatsApp + Marketing Cloud impulsionou as vendas em 23,7%.<br /><br />Velocidade de execução<br /><br />Estratégia implantada em 20 dias.<br /><br />Segmentação inteligente<br /><br />Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada<br /><br />Automação de e-commerce com atuação em todo território nacional.",
+      text: "Diagnóstico preciso<br />Mapeamento da jornada de carrinhos abandonados e identificação de pontos de abandono.<br /><br />Automação que converte<br />WhatsApp + Marketing Cloud impulsionou as vendas em 23,7%.<br /><br />Velocidade de execução<br />Estratégia implantada em 20 dias.<br /><br />Segmentação inteligente<br />Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada<br />Automação de e-commerce com atuação em todo território nacional.",
       coverImage:
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/gazin/Soteria+-+Case+1+Gazin+05.png",
     },

@@ -87,7 +87,10 @@ export default function Home() {
                 Agora este componente recebe as props automaticamente do FullpageScroller
               */}
               <Section variant="primary">
-                <ClientsHorizontal clients={MOCK_CLIENTS} isActive={active === 4} />
+                <ClientsHorizontal
+                  clients={MOCK_CLIENTS}
+                  isActive={active === 4}
+                />
               </Section>
 
               <Section variant="secondary">
@@ -156,7 +159,7 @@ export default function Home() {
               </Section>
 
               {/* SLIDE 8 – TESTEMUNHOS */}
-              <Section variant="primary">
+              <Section variant="secondary">
                 <Testimonials />
               </Section>
 

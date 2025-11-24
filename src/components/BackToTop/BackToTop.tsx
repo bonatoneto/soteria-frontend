@@ -29,10 +29,10 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.3, ease: easeExpo }}
           onClick={scrollToTop}
-          className="fixed top-16 right-8 z-50 p-3 rounded-full text-white transition-colors duration-300"
+          className="fixed top-7 right-3 md:top-12 md:right-10 z-50 p-3 rounded-full text-basic-gray-02 transition-colors duration-300"
           aria-label="Back to top"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-8 h-8" />
         </motion.button>
       )}
     </AnimatePresence>

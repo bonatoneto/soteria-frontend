@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 import { useFooter } from "@/contexts/FooterContext";
 import { useMenu } from "@/contexts/MenuContext";
@@ -65,7 +66,6 @@ export default function AnimatedMenu() {
     if (!panel) return;
 
     if (isActive) {
-      // Esconde o botão do menu imediatamente
       setShowMenuButton(false);
 
       // Habilita a visibilidade
@@ -257,7 +257,7 @@ export default function AnimatedMenu() {
           onClick={() => setIsActive(false)}
           className="fixed top-14 right-12 cursor-pointer z-1000"
         >
-          <Image src={CloseButton} width={32} height={32} alt="close" />
+          <Image src={CloseButton} width={48} height={48} alt="close" />
         </div>
 
         {/* Idiomas */}
@@ -328,7 +328,7 @@ export default function AnimatedMenu() {
             width={32}
             height={32}
             alt="close"
-            className="w-8 h-8"
+            className="w-12 h-12"
           />
         </div>
         <div className="flex w-full h-full items-center justify-center">

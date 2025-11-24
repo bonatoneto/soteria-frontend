@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import AnimatedSvgLogo from "../AnimatedSvgLogo";
 import GridContainer, { GridItem } from "@/components/GridContainer";
+import Link from "next/link";
 
 interface FooterProps {
   showBackToTop?: boolean;
@@ -163,12 +164,12 @@ export default function Footer({
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-0">
                   <li>
-                    <a
+                    <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
                       href="/cases"
                     >
                       cases
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a
@@ -244,7 +245,7 @@ export default function Footer({
           className="relative pointer-events-none flex items-end justify-center self-end"
         >
           <AnimatedSvgLogo
-            className="w-full relative mb-[5vh] md:mb-[10vh] lg:mb-[6.9vh] xl:mb-[7vh] 2xl:mb-[4vh]"
+            className="w-full relative mb-12"
             delay={2000}
             staggerDelay={500}
           />

@@ -3,14 +3,25 @@ import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { VideoProvider } from "@/contexts/VideoContext";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const soteriaDiatype = localFont({
+  src: [
+    {
+      path: "../../public/fonts/SoteriaDiatype-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/SoteriaDiatype-Regular.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-soteria",
+  display: "block",
 });
 
 export const metadata: Metadata = {
@@ -29,8 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
-      <body className={`font-[SoteriaDiatype] antialiased`}>
+    <html lang="pt-BR" className={soteriaDiatype.variable}>
+      <body className={`font-(family-name:--font-soteria) antialiased`}>
         <VideoProvider>
           <DividersProvider>
             <FooterProvider>

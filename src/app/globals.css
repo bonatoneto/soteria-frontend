@@ -73,20 +73,3 @@ body {
   color: var(--foreground);
 }
 
-@font-face {
-  font-family: "SoteriaDiatype";
-  src: url("/fonts/SoteriaDiatype-Regular.woff2") format("woff2"),
-    url("/fonts/SoteriaDiatype-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap; /* Melhora performance */
-}
-
-@font-face {
-  font-family: "SoteriaDiatype";
-  src: url("/fonts/SoteriaDiatype-Regular.woff2") format("woff2"),
-    url("/fonts/SoteriaDiatype-Regular.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}

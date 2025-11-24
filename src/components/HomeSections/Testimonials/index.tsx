@@ -11,19 +11,15 @@ export default function Testimonials() {
   const currentTestimonial = MOCK_TESTIMONIALS[currentIndex];
 
   const handleNext = () => {
-    console.log("NEXT clicked - antes:", currentIndex);
     setCurrentIndex((prev) => {
       const newIndex = (prev + 1) % MOCK_TESTIMONIALS.length;
-      console.log("NEXT clicked - depois:", newIndex);
       return newIndex;
     });
   };
 
   const handlePrevious = () => {
-    console.log("PREV clicked - antes:", currentIndex);
     setCurrentIndex((prev) => {
       const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
-      console.log("PREV clicked - depois:", newIndex);
       return newIndex;
     });
   };
@@ -72,7 +68,7 @@ export default function Testimonials() {
 
           <GridItem
             className="flex h-full items-center relative
-              mb-1 col-start-1 row-start-2 col-span-8 
+              mb-1 col-start-1 row-start-2 col-span-8
               md:col-start-1
               lg:col-start-2 lg:col-span-6
               xl:col-start-4 xl:col-span-4"

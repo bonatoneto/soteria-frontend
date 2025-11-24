@@ -19,7 +19,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
         rowStart={2}
         colSpan={12}
         colStart={1}
-        className="flex h-full items-center mb-6 lg:col-span-5! lg:col-start-3! lg:pl-10 2xl:col-start-3! 2xl:col-end-6!"
+        className="flex h-full items-center mb-6 lg:col-span-5! lg:col-start-3! lg:pl-6 2xl:col-start-3! 2xl:col-end-6!"
       >
         <p
           className="text-sm-text leading-sm-text text-basic-gray-02"
@@ -39,6 +39,8 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
           src={coverImage}
           alt={title}
           className="object-cover h-full w-full"
+          unoptimized
+          priority
         />
       </GridItem>
     </GridContainer>

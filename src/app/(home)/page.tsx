@@ -54,14 +54,9 @@ const itemFadeUp = {
 export default function Home() {
   const [active, setActive] = useState(0);
 
-  // Log para depuração do índice ativo
-  useEffect(() => {
-    console.log("Índice ativo do FullpageScroller:", active);
-  }, [active]);
-
   return (
     <>
-      <Preloader />
+      {/* <Preloader /> */}
 
       <MenuProvider>
         <AnimatedMenu />

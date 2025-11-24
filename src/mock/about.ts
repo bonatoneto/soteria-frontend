@@ -18,29 +18,37 @@ export const ESPECIALISTS = [
     uid: "mauricio_bernardes",
     title: "Maurício Bernardes",
     description: `
-      Arquiteto de transformações empresariais com mais de 25 anos de experiência executiva, navega com precisão na interseção entre estratégia e execução. Como sócio-fundador e CEO da Soteria, lidera iniciativas de reestruturação organizacional e profissionalização de empresas familiares, transformando ambiguidades em planos de ação concretos.
+      Arquiteto de transformações empresariais com mais de 25 anos de experiência executiva, navega com precisão na interseção entre estratégia e execução. Como Managing Partner e CEO da Soteria, lidera iniciativas de reestruturação organizacional e profissionalização de empresas familiares, transformando ambiguidades em planos de ação concretos.
 
       Sua abordagem combina visão sistêmica e execução disciplinada, gerando resultados tangíveis em setores como seguros, saúde, varejo e serviços financeiros. Conselheiro direto de CEOs e acionistas, é reconhecido por sua capacidade de alinhar objetivos de longo prazo com entregas consistentes, sempre priorizando pessoas e cultura organizacional.
 
-      Com formação internacional em Liberal Studies pela Bethel University (EUA) — com ênfase em filosofia, psicologia, antropologia, ciências políticas e economia — e mestrado pela mesma instituição,
-      complementa sua expertise com formações em áreas técnicas de governança e planejamento estratégico. Seu principal compromisso está em criar valor real e sustentável para os negócios, conduzindo-os através de momentos críticos com clareza, estrutura, propósito e foco em resultados.
+      Com formação internacional em Liberal Studies pela Bethel University (EUA) — com ênfase em filosofia, psicologia, antropologia, ciências políticas e economia — e mestrado pela mesma instituição, complementa sua expertise com formações em áreas técnicas de governança e planejamento estratégico. Seu principal compromisso está em criar valor real e sustentável para os negócios, conduzindo-os através de momentos críticos com clareza, estrutura, propósito e foco em resultados.
       `,
+    linkLinkedin: "https://www.linkedin.com/in/bernardesm/",
     cover: "/assets/images/mauricio.png",
+  },
+  {
+    uid: "lucas_saad",
+    title: "Lucas Saad",
+    description: `
+      Estrategista de ruptura com mais de 20 anos construindo negócios e marcas que desafiam mercados. Como Managing Director, Strategy & Partner da Soteria, lidera a criação de novos modelos de negócio e a construção de organizações adaptáveis e resilientes.
+
+      Sua abordagem integra diagnóstico cirúrgico, estratégias de inovação, branding, design, experiência e implementação end-to-end, acelerando o crescimento real em diversos setores como tecnologia, bens de consumo, saúde, energia, agronegócio, mobilidade e serviços — desde marcas emergentes a líderes globais como Dow AgroSciences e Brookfield Renewable Energy. Acumula 16 prêmios nacionais e internacionais (incluindo 2x iF Design Awards — Alemanha), presença em mais de 50 publicações especializadas e palestras no Brasil e exterior.
+
+      Graduado em Design, pós-graduado em Branding com extensão de seu MBA pela Brunel University (Londres) e especialização em Gestão para Organizações do Futuro (TEAL) pela CESAR School, combina rigor metodológico com originalidade criativa. Transforma ambiguidades em estratégias precisas — medido por resultados tangíveis, não por discursos.
+    `,
+    linkLinkedin: "https://www.linkedin.com/in/lucassaad/",
+    cover: "/assets/images/lucas_saad.png",
   },
   {
     uid: "andre_aguiar",
     title: "André Aguiar",
     description: `
-      CTO e sócio-fundador da Soteria, é especializado na transformação de complexidades tecnológicas em vantagens competitivas tangíveis.
-      Com mais de 20 anos de experiência executiva, lidera transformações digitais que conectam estratégia empresarial e excelência técnica, convertendo desafios em resultados mensuráveis.
+      Managing Director, Technology & Partner da Soteria, há mais de 20 anos transformando complexidades tecnológicas em vantagens competitivas tangíveis. Lidera transformações digitais que conectam estratégia empresarial e excelência técnica, convertendo desafios em impacto econômico real e escalável.
 
-      Executivo com profunda visão de tecnologia aplicada a negócios, prioriza o valor ao cliente e o impacto econômico, garantindo soluções robustas e escaláveis que impulsionam o crescimento dos clientes
-      e alinha retorno sobre investimento e aderência operacional em cada projeto.
-      É especialista em ambientes tecnológicos complexos, integrando múltiplas soluções por meio de uma visão sistêmica.
+      Executivo com profunda visão de tecnologia aplicada a negócios, prioriza valor ao cliente e retorno sobre investimento. Especialista em ambientes de alta complexidade, integra múltiplas soluções — Salesforce, Inteligência Artificial, Big Data — através de visão sistêmica que garante aderência operacional em cada projeto. Conselheiro de CTOs e CEOs, é reconhecido por alinhar roadmaps técnicos com objetivos estratégicos, traduzindo inovação em crescimento comprovado.
 
-      Conselheiro de CEOs e CTOs, é reconhecido por alinhar roadmaps com objetivos estratégicos.
-      Sua abordagem combina domínio e certificações em metodologias avançadas de Salesforce, Inteligência Artificial (IA) e Big Data,
-      traduzindo inovação em valor concreto por meio de jornadas digitais focadas em resultados mensuráveis.
+      Combina domínio de metodologias avançadas com certificações em plataformas críticas, construindo jornadas digitais focadas em valor. Não implementa tecnologia por tecnologia — transforma dados em decisões, sistemas em vantagem competitiva, complexidade em clareza.
       `,
     cover: "/assets/images/andre.png",
   },
@@ -48,17 +56,13 @@ export const ESPECIALISTS = [
     uid: "max_vasconcelos",
     title: "Max Vasconcelos",
     description: `
-      Diretor de Projetos e sócio-fundador da Soteria, transforma complexidade em resultados através de sua expertise em gestão estratégica de projetos.
-      Com mais de 9 anos de experiência, estabeleceu-se como especialista na implementação de gestão de projetos (PMO) e processos (BPMO) que impulsionam transformações organizacionais.
+      Managing Director, Operations & Partner da Soteria, há mais de 9 anos orquestrando complexidades através de gestão avançada de projetos. Especialista em traduzir visões ambiciosas em ações concretas, liderando equipes multidisciplinares e entregando resultados que excedem expectativas consistentemente.
 
-      Sua trajetória abrange empresas renomadas de diversos setores como financeiro, tecnologia, saúde e seguros,
-      onde desenvolveu a capacidade de liderar equipes multidisciplinares e entregar projetos complexos com excelência operacional.
-      Na Soteria, orquestra cronogramas e relacionamentos com clientes, garantindo que cada entrega atenda às expectativas mais exigentes.
+      Sua trajetória abrange setores críticos — financeiro, tecnologia, saúde e seguros — onde desenvolveu expertise em implementar PMO e BPMO que impulsionam transformações reais e permanentes. Na Soteria, garante que cada projeto não apenas seja entregue no prazo, mas gere impacto estrutural duradouro, orquestrando cronogramas, relacionamentos e expectativas com precisão cirúrgica.
 
-      Domina metodologias como OKRs e Balanced Scorecard, aplicando-as com precisão para criar soluções de alto impacto.
-      Seu foco está em traduzir estratégias em ações concretas, estabelecendo estruturas que permitem às empresas alcançarem resultados significativos e mensuráveis.
+      Domina metodologias como OKRs e Balanced Scorecard, aplicando-as com rigor para criar soluções de alto impacto e valor mensurável. Transforma ambiguidades em planos de ação — medidos, auditáveis e replicáveis.
       `,
-    cover: "/assets/images/max.png",
+    cover: "/assets/images/max_vasconcelos.png",
   },
 ];
 
@@ -77,7 +81,7 @@ export const MESSAGE_INFORMATIONS = {
     "A Dheo é uma consultoria de cultura organizacional fundada em 2011 e especializada em diagnosticar, desenhar e implementar culturas empresariais alinhadas aos objetivos estratégicos das organizações. Com métodos como pesquisa cultural, observação etnográfica e entrevistas em profundidade, promove projetos de transformação, criando culturas únicas que se tornam diferencial competitivo.",
   logo_three: "/assets/logos/ferreri-logo.svg",
   text_three:
-    "A Ferreri é uma software factory fundada em 2015 especializada no desenvolvimento de soluções digitais altamente personalizadas. Com um modelo de trabalho que foca no conhecimento do usuário e na proximidade com o cliente, a Ferreri garante personalização e alta qualidade em cada projeto, atuando desde a concepção até a entrega de produtos digitais robustos e eficientes. ",
+    "A Ferreri é uma software factory fundada em 2015 especializada no desenvolvimento de soluções digitais altamente personalizadas. Com um modelo de trabalho que foca no conhecimento do usuário e na proximidade com o cliente, a Ferreri garante personalização e alta qualidade em cada projeto, atuando desde a concepção até a entrega de produtos digitais robustos e eficientes.",
 };
 
 export const POLYGON_INFORMATIONS = {

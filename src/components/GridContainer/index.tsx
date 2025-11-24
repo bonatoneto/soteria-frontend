@@ -145,6 +145,9 @@ export default function GridContainer({
                   src={cover}
                   alt="Background Cases"
                   fill
+                  priority
+                  sizes="100vw"
+                  unoptimized
                 />
               )}
             </motion.div>
@@ -155,7 +158,7 @@ export default function GridContainer({
             {coverType === "video" ? (
               <video
                 className={`absolute inset-0 object-cover w-full h-full ${
-                  invert ? "[transform:scaleX(-1)]" : ""
+                  invert ? "transform-[scaleX(-1)]" : ""
                 }`}
                 src={cover}
                 style={{ opacity: coverOpacity ?? 1 }}
@@ -170,6 +173,9 @@ export default function GridContainer({
                 src={cover}
                 alt="Background Cases"
                 fill
+                priority
+                sizes="100vw"
+                unoptimized
               />
             )}
           </>

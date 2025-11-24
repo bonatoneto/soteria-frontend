@@ -27,7 +27,10 @@ export default function CasesPage() {
     } else {
       const currentCase = CASES[currentCaseIndex];
       const category = currentCase?.category || "Area do Cliente";
-      const indexLabel = `${String(currentCaseIndex + 1).padStart(2, "0")}/${String(CASES_PREVIEW.length).padStart(2, "0")}`;
+      const indexLabel = `${String(currentCaseIndex + 1).padStart(
+        2,
+        "0"
+      )}/${String(CASES_PREVIEW.length).padStart(2, "0")}`;
 
       return {
         topLabel: "case",

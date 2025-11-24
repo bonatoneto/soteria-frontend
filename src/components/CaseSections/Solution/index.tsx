@@ -44,6 +44,8 @@ export default function SolutionSection({
           src={coverImage}
           alt={title}
           className="object-cover h-full w-full"
+          unoptimized
+          priority
         />
       </GridItem>
     </GridContainer>

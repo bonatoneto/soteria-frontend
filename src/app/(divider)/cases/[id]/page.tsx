@@ -87,50 +87,50 @@ export default function CasePage() {
         coverImage={resultSection?.coverImage || ""}
       />
     </Section>,
-    <Section variant="secondary" key="numbers">
-      <NumbersCase
-        variant="secondary"
-        titleContent={{
-          title: highlightsSection?.title || "",
-          colSpan: 6,
-          rowStart: 1,
-          colStart: 1,
-        }}
-        numbers={[
-          {
-            number: highlightsSection?.numbers[0].value || "",
-            description: highlightsSection?.numbers[0].label || "",
-            colSpan: 2,
-            rowStart: 2,
-            colStart: 7,
-            colEnd: 9,
-          },
-          {
-            number: highlightsSection?.numbers[1].value || "",
-            description: highlightsSection?.numbers[1].label || "",
-            colSpan: 2,
-            rowStart: 2,
-            colStart: 9,
-            colEnd: 11,
-          },
-          {
-            number: highlightsSection?.numbers[2].value || "",
-            description: highlightsSection?.numbers[2].label || "",
-            colSpan: 2,
-            rowStart: 2,
-            colStart: 11,
-            colEnd: 13,
-          },
-        ]}
-        coverImage={{
-          src: highlightsSection?.coverImage || "",
-          alt: highlightsSection?.title || "",
-          colSpan: 6,
-          rowStart: 1,
-          colStart: 7,
-        }}
-      />
-    </Section>,
+    // <Section variant="secondary" key="numbers">
+    //   <NumbersCase
+    //     variant="secondary"
+    //     titleContent={{
+    //       title: highlightsSection?.title || "",
+    //       colSpan: 6,
+    //       rowStart: 1,
+    //       colStart: 1,
+    //     }}
+    //     numbers={[
+    //       {
+    //         number: highlightsSection?.numbers[0].value || "",
+    //         description: highlightsSection?.numbers[0].label || "",
+    //         colSpan: 2,
+    //         rowStart: 2,
+    //         colStart: 7,
+    //         colEnd: 9,
+    //       },
+    //       {
+    //         number: highlightsSection?.numbers[1].value || "",
+    //         description: highlightsSection?.numbers[1].label || "",
+    //         colSpan: 2,
+    //         rowStart: 2,
+    //         colStart: 9,
+    //         colEnd: 11,
+    //       },
+    //       {
+    //         number: highlightsSection?.numbers[2].value || "",
+    //         description: highlightsSection?.numbers[2].label || "",
+    //         colSpan: 2,
+    //         rowStart: 2,
+    //         colStart: 11,
+    //         colEnd: 13,
+    //       },
+    //     ]}
+    //     coverImage={{
+    //       src: highlightsSection?.coverImage || "",
+    //       alt: highlightsSection?.title || "",
+    //       colSpan: 6,
+    //       rowStart: 1,
+    //       colStart: 7,
+    //     }}
+    //   />
+    // </Section>,
     <Section variant="primary" key="keymoments">
       <KeyMoments
         title={keyMomentsSection?.title || ""}

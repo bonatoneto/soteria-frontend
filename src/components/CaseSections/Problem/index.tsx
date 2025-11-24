@@ -30,21 +30,25 @@ export default function ProblemSection({
           dangerouslySetInnerHTML={{ __html: text || "" }}
         ></p>
       </GridItem>
-      <GridItem
-        rowStart={1}
-        rowEnd={2}
-        colStart={1}
-        colEnd={13}
-        className="flex h-full object-center object-cover xl:col-start-9! lg:row-end-3! lg:col-start-6! lg:col-end-13! lg:mb-24 -mr-4 md:-mr-12"
-      >
-        <Image
-          width={648}
-          height={985}
-          src={coverImage}
-          alt={title}
-          className="object-cover h-full w-full"
-        />
-      </GridItem>
+      {coverImage && (
+        <GridItem
+          rowStart={1}
+          rowEnd={2}
+          colStart={1}
+          colEnd={13}
+          className="flex h-full object-center object-cover xl:col-start-9! lg:row-end-3! lg:col-start-6! lg:col-end-13! lg:mb-24 -mr-4 md:-mr-12"
+        >
+          <Image
+            width={648}
+            height={985}
+            src={coverImage}
+            alt={title}
+            className="object-cover h-full w-full"
+            unoptimized
+            priority
+          />
+        </GridItem>
+      )}
     </GridContainer>
   );
 }

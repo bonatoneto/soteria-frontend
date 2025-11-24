@@ -18,9 +18,9 @@ const DividersContext = createContext<DividersContextType | undefined>(
 
 export function DividersProvider({ children }: { children: ReactNode }) {
   const [variant, setVariant] = useState<Variant>("primary");
-  const [topLabel, setTopLabel] = useState("crafet");
-  const [middleLabel, setMiddleLabel] = useState("experiences");
-  const [bottomLabel, setBottomLabel] = useState("that matter ");
+  const [topLabel, setTopLabel] = useState("orchestrating");
+  const [middleLabel, setMiddleLabel] = useState("the transition");
+  const [bottomLabel, setBottomLabel] = useState("to the future");
 
   const setLabels = (top: string, middle: string, bottom: string) => {
     setTopLabel(top);

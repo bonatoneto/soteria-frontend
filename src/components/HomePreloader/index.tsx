@@ -68,7 +68,7 @@ export default function Preloader() {
 
   useEffect(() => {
     // mantém o preloader 5s
-    const timer = setTimeout(() => setVisible(false), 5000);
+    const timer = setTimeout(() => setVisible(false), 2500);
     return () => clearTimeout(timer);
   }, []);
 

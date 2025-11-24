@@ -4,6 +4,7 @@ import { cubicBezier } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import AnimatedMenu from "@/components/Menu";
+import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 
 import CasesShell from "@/components/CasesShell";
@@ -53,6 +54,15 @@ const itemFadeUp = {
 
 export default function Home() {
   const [active, setActive] = useState(0);
+  const { setScrollToTopHandler } = useFooter();
+
+  useEffect(() => {
+    return () => setScrollToTopHandler(null);
+  }, [setScrollToTopHandler]);
+
+  const handleScrollToIndexReady = (scrollToIndex: (index: number) => void) => {
+    setScrollToTopHandler(() => scrollToIndex(0));
+  };
 
   return (
     <>
@@ -63,7 +73,11 @@ export default function Home() {
 
         <main className="font-primary">
           <CasesShell activeIndex={0}>
-            <FullpageScroller activeIndex={active} onIndexChange={setActive}>
+            <FullpageScroller
+              activeIndex={active}
+              onIndexChange={setActive}
+              onScrollToIndexReady={handleScrollToIndexReady}
+            >
               {/* SLIDE 1 – HERO */}
               <Section variant="primary">
                 <Hero />

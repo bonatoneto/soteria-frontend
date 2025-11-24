@@ -88,7 +88,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/about"
                     >
                       quem somos
                     </a>
@@ -96,7 +96,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/contact"
                     >
                       trabalhe conosco
                     </a>
@@ -104,7 +104,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/contact"
                     >
                       contato
                     </a>
@@ -165,7 +165,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/cases"
                     >
                       cases
                     </a>
@@ -173,7 +173,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/about"
                     >
                       quem somos
                     </a>
@@ -181,7 +181,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/contact"
                     >
                       trabalhe conosco
                     </a>
@@ -189,7 +189,7 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/contact"
                     >
                       contato
                     </a>
@@ -244,7 +244,7 @@ export default function Footer({
           className="relative pointer-events-none flex items-end justify-center self-end"
         >
           <AnimatedSvgLogo
-            className="w-full relative mb-12"
+            className="w-full relative mb-[5vh] md:mb-[10vh] lg:mb-[6.9vh] xl:mb-[7vh] 2xl:mb-[4vh]"
             delay={2000}
             staggerDelay={500}
           />

@@ -21,7 +21,14 @@ export default function CasePreview({
       <div className="hidden lg:block">
         <Link href={`/cases/${uid}`}>
           <div className="relative">
-            <GridContainer cover={cover} cols={12} rows={2} textMiddle={false}>
+            <GridContainer
+              cover={cover}
+              cols={12}
+              rows={2}
+              textMiddle={false}
+              coverOpacity={0.6}
+              coverType="image"
+            >
               <GridItem rowStart={1} colSpan={2} colStart={1}>
                 <h2 className="flex items-end text-lg-title leading-lg-title text-[#C6C4C4]">
                   {title}
@@ -42,7 +49,14 @@ export default function CasePreview({
       </div>
       <div className="block lg:hidden">
         <div className="relative">
-          <GridContainer cover={cover} cols={12} rows={2} textMiddle={false}>
+          <GridContainer
+            cover={cover}
+            cols={12}
+            rows={2}
+            textMiddle={false}
+            coverOpacity={0.6}
+            coverType="image"
+          >
             <GridItem rowStart={1} colSpan={2} colStart={1}>
               <h2 className="flex items-end text-mb-lg-title leading-lg-title text-[#C6C4C4]">
                 {title}

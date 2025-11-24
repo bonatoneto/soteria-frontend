@@ -55,6 +55,7 @@ const itemFadeUp = {
 export default function Home() {
   const [active, setActive] = useState(0);
   const { setScrollToTopHandler } = useFooter();
+  const [preloaderKey] = useState(() => Date.now());
 
   useEffect(() => {
     return () => setScrollToTopHandler(null);
@@ -66,7 +67,7 @@ export default function Home() {
 
   return (
     <>
-      <Preloader />
+      <Preloader key={preloaderKey} />
 
       <MenuProvider>
         <AnimatedMenu />

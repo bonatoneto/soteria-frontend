@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -6,6 +8,7 @@ import GridContainer, {
   GridItem,
 } from "@/components/GridContainer";
 import Drive from "@/components/Drive";
+import Section from "@/components/Section";
 
 type DriverItem = {
   uid: string;
@@ -215,38 +218,42 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
           {/*  🔴 SLIDE 0 – SEU LAYOUT  */}
           {/* ========================= */}
           {isIntroSlide ? (
-            <GridContainer
-              rows={2}
-              cols={12}
-              textMiddle={false}
-              coverType="image"
-              cover="/assets/images/bg-drivers.png"
-              coverOpacity={1}
-            >
-              <GridItem rowStart={1} colStart={1} colSpan={2}>
-                <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
-                  Drivers
-                </h3>
-              </GridItem>
-
-              <GridItem
-                className="
-                  h-full flex items-center
-                  col-start-1 row-start-2 col-span-8 
-                  lg:col-start-7 lg:col-span-8
-                  xl:col-start-9 xl:col-span-3"
+            <Section variant="primary">
+              <GridContainer
+                rows={2}
+                cols={12}
+                textMiddle={false}
+                coverType="image"
+                cover="/assets/images/bg-drivers.png"
+                coverOpacity={1}
               >
-                <p className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12">
-                  Os drivers traduzem nossos valores e ações, expressando como
-                  fazemos o que fazemos.
-                </p>
-              </GridItem>
-            </GridContainer>
+                <GridItem rowStart={1} colStart={1} colSpan={2}>
+                  <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)]">
+                    Drivers
+                  </h3>
+                </GridItem>
+
+                <GridItem
+                  className="
+                    h-full flex items-center
+                    col-start-1 row-start-2 col-span-8
+                    lg:col-start-7 lg:col-span-8
+                    xl:col-start-9 xl:col-span-3"
+                >
+                  <p className="text-[clamp(0.75rem,1vw,1.125rem)] mb-12">
+                    Os drivers traduzem nossos valores e ações, expressando como
+                    fazemos o que fazemos.
+                  </p>
+                </GridItem>
+              </GridContainer>
+            </Section>
           ) : (
             // =========================
             // 🔵 SLIDES 1..N – DRIVE
-            // =========================
-            <Drive title={driveSlide!.title} text={driveSlide!.text} />
+              // =========================
+              <Section variant="secondary">
+                <Drive title={driveSlide!.title} text={driveSlide!.text} />
+              </Section>
           )}
         </motion.div>
       </AnimatePresence>

@@ -135,6 +135,8 @@ export default function GridContainer({
                   autoPlay
                   loop
                   muted
+                  playsInline
+                  disablePictureInPicture
                 />
               ) : (
                 <Image
@@ -165,6 +167,8 @@ export default function GridContainer({
                 autoPlay
                 loop
                 muted
+                playsInline
+                disablePictureInPicture
               />
             ) : (
               <Image

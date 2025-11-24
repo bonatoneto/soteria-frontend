@@ -100,52 +100,56 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
   }, []);
 
   useEffect(() => {
-    const visibleHiddenSections = new Set<Element>();
+    let lastShouldHide = false;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const isMobile = window.innerWidth < 768;
-        const threshold = isMobile ? 0.3 : 0.5;
+    const checkHiddenSections = () => {
+      const sections = document.querySelectorAll("section[data-hide-dividers='true']");
+      const viewportHeight = window.innerHeight;
+      const viewportCenter = viewportHeight / 2;
 
-        entries.forEach((entry) => {
-          const section = entry.target as HTMLElement;
-          const wantsHide = section.getAttribute("data-hide-dividers") === "true";
-          const isVisibleEnough =
-            entry.isIntersecting && entry.intersectionRatio >= threshold;
+      let shouldHide = false;
 
-          if (!wantsHide) return;
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
 
-          if (isVisibleEnough) {
-            visibleHiddenSections.add(section);
-          } else {
-            visibleHiddenSections.delete(section);
-          }
-        });
+        // Verifica se o centro do viewport está dentro da seção
+        const sectionContainsCenter = rect.top <= viewportCenter && rect.bottom >= viewportCenter;
 
-        setShouldHideBySection(visibleHiddenSections.size > 0);
-      },
-      {
-        threshold: [0, 0.3, 0.5, 0.75, 1],
-        rootMargin: "-15% 0px -15% 0px",
+        if (sectionContainsCenter) {
+          shouldHide = true;
+        }
+      });
+
+      // Só atualiza se mudou
+      if (shouldHide !== lastShouldHide) {
+        lastShouldHide = shouldHide;
+        setShouldHideBySection(shouldHide);
       }
-    );
+    };
 
-    const sections = document.querySelectorAll("section");
-    sections.forEach((section) => observer.observe(section));
+    // Verifica a cada frame para detectar mudanças de transform
+    let animationId: number;
+    const animate = () => {
+      checkHiddenSections();
+      animationId = requestAnimationFrame(animate);
+    };
 
-    return () => observer.disconnect();
+    animationId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
   }, []);
 
   if (isHidden) {
     return <>{children}</>;
   }
-  if (shouldHideBySection) {
-    return <>{children}</>;
-  }
+
+  const hiddenOpacity = shouldHideBySection ? 0 : 1;
 
   return (
     <>
-      {/* Linhas fixas, sempre visíveis */}
+      {/* Linhas fixas */}
       <div
         className="divider-line divider-visible"
         style={{
@@ -153,6 +157,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           top: `${spacing}px`,
           left: `${spacing}px`,
           right: `${spacing}px`,
+          opacity: hiddenOpacity,
         }}
       />
       <div
@@ -163,6 +168,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           left: `${spacing}px`,
           right: `${spacing}px`,
           transform: "translateY(-50%)",
+          opacity: hiddenOpacity,
         }}
       />
       <div
@@ -172,16 +178,18 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           bottom: `${spacing}px`,
           left: `${spacing}px`,
           right: `${spacing}px`,
+          opacity: hiddenOpacity,
         }}
       />
 
-      {/* Labels fixos, sempre visíveis, sem animação */}
+      {/* Labels fixos */}
       <span
         className="divider-label divider-visible"
         style={{
           color: currentLabelColor,
           top: `${spacing}px`,
           left: `${spacing}px`,
+          opacity: hiddenOpacity,
         }}
       >
         {topLabelNode}
@@ -193,6 +201,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           top: "calc(50% + 10px)",
           left: `${spacing}px`,
           transform: "translateY(-50%)",
+          opacity: hiddenOpacity,
         }}
       >
         {middleLabelNode}
@@ -203,6 +212,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           color: currentLabelColor,
           bottom: `calc(${spacing}px - 20px)`,
           left: `${spacing}px`,
+          opacity: hiddenOpacity,
         }}
       >
         {bottomLabelNode}

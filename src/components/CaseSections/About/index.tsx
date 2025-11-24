@@ -24,7 +24,7 @@ export default function AboutSection({
       coverOpacity={0.5}
     >
       <GridItem rowStart={1} colSpan={7} colStart={1}>
-        <h2 className="text-[3.75rem] w-full leading-lg-text whitespace-nowrap md:text-lg-title md:leading-lg-title">
+        <h2 className="text-[3.75rem] w-full leading-lg-text whitespace-nowrap md:text-lg-title md:leading-lg-title relative z-40">
           {title}
         </h2>
       </GridItem>

@@ -13,9 +13,9 @@ export default function ProblemSection({
         rowStart={1}
         colSpan={12}
         colStart={1}
-        className="lg:col-span-5! lg:col-end-5!"
+        className="lg:col-span-5! lg:col-end-6!"
       >
-        <h2 className="text-4xl lg:text-lg-text leading-lg-text relative">
+        <h2 className="text-4xl lg:text-lg-text leading-lg-text relative z-40">
           {title}
         </h2>
       </GridItem>

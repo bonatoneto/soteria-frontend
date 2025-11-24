@@ -29,7 +29,6 @@ export default function View() {
 
   const requestRef = useRef<number | null>(null);
   const targetPosition = useRef({ x: 0, y: 0 });
-  const menuCloseTimer = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     requestAnimationFrame(() => setMounted(true));
@@ -50,25 +49,11 @@ export default function View() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 500);
-    return () => clearTimeout(timer);
+    setVisible(true);
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen || isFooterVisible) {
-      if (menuCloseTimer.current) {
-        clearTimeout(menuCloseTimer.current);
-      }
-      setShouldShow(false);
-    } else {
-      menuCloseTimer.current = setTimeout(() => setShouldShow(true), 300);
-    }
-
-    return () => {
-      if (menuCloseTimer.current) {
-        clearTimeout(menuCloseTimer.current);
-      }
-    };
+    setShouldShow(!isMenuOpen && !isFooterVisible);
   }, [isMenuOpen, isFooterVisible]);
 
   useEffect(() => {
@@ -115,6 +100,18 @@ export default function View() {
         return { x: newX, y: newY };
       });
 
+      // Verifica se ainda está sobre a seção de vídeo a cada frame
+      if (targetPosition.current.x && targetPosition.current.y) {
+        const element = document.elementFromPoint(
+          targetPosition.current.x,
+          targetPosition.current.y
+        );
+        if (element) {
+          const videoSection = element.closest('[data-show-view-cursor="true"]');
+          setIsOverVideoSection(!!videoSection);
+        }
+      }
+
       requestRef.current = requestAnimationFrame(animate);
     };
 
@@ -129,7 +126,7 @@ export default function View() {
     };
   }, []);
 
-  if (!mounted || !visible || !shouldShow || isMobile || !isOverVideoSection)
+  if (!mounted || !visible || !shouldShow || isMobile)
     return null;
 
   const showView = shouldShow && !isNearMenuButton && isOverVideoSection;

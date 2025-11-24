@@ -41,7 +41,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={soteriaDiatype.variable}>
-      <body className={`font-(family-name:--font-soteria) antialiased`}>
+      <body className={`font-(family-name:--font-soteria) antialiased`} suppressHydrationWarning>
         <VideoProvider>
           <DividersProvider>
             <FooterProvider>

@@ -485,7 +485,7 @@ export const CASES = [
     keyMoments: {
       title: "Key-Moments",
       coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-05.png ",
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-05.png",
       text: "Diagnóstico de fragmentação<br />Mapeamento das quebras na jornada entre Marketing, Comercial, CS e Financeiro.<br /><br />Padronização no CRM<br />Validações, checklists, aprovações e auditoria completa entre áreas.<br /><br />Automação por estágio<br />Cadências por estágio e roteamento automático para primeiro contato mais rápido.<br /><br />Lead-to-Cash integrado<br />Salesforce + Omie/Hotmart/Vindi com conciliação automática.<br /><br />Visão executiva em tempo real<br />Painéis de conversão, pipeline e indicadores financeiros para previsibilidade.Salesforce + Omie/Hotmart/Vindi com conciliação automática.<br /><br />Visão executiva em tempo real<br />Painéis de conversão, pipeline e indicadores financeiros para previsibilidade.",
     },
   },

@@ -6,7 +6,8 @@ import AnimatedMenu from "@/components/Menu";
 import { MenuProvider } from "@/contexts/MenuContext";
 import FullpageScroller from "@/components/FullpageScroller";
 import CasesShell from "@/components/CasesShell";
-import { useState } from "react";
+import { useFooter } from "@/contexts/FooterContext";
+import { useState, useEffect } from "react";
 import EspecialistPreview from "@/components/About/Sections/Especialists/EspecialistPreview";
 
 import dynamic from "next/dynamic";
@@ -106,14 +107,27 @@ const techInformations = {
   title: "Tecnologias",
 };
 
-export default function AboutPage() {
+export default function ContactPage() {
   const [active, setActive] = useState(0);
+  const { setShowBackToTop, setScrollToTopHandler } = useFooter();
+
+  const totalSlides = 3; // InitialPreview, ContactUs, Footer
+
+  useEffect(() => {
+    setScrollToTopHandler(() => setActive(0));
+    return () => setScrollToTopHandler(null);
+  }, [setScrollToTopHandler]);
+
+  useEffect(() => {
+    const isLastSlide = active === totalSlides - 1;
+    setShowBackToTop(isLastSlide);
+  }, [active, setShowBackToTop]);
 
   return (
     <MenuProvider>
       <AnimatedMenu />
       <CasesShell activeIndex={active}>
-        <FullpageScroller onIndexChange={setActive}>
+        <FullpageScroller activeIndex={active} onIndexChange={setActive}>
           <InitialPreview
             key={initialContact.uid}
             title={initialContact.title}
@@ -128,7 +142,7 @@ export default function AboutPage() {
             cover={contactUs.cover}
             uid={contactUs.uid}
           />
-          {/* 
+          {/*
           <WorkWithUs
             key={workWithUs.uid}
             title={workWithUs.title}

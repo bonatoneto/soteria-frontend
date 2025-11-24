@@ -66,7 +66,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
 
   return (
     <section
-      className="w-full h-dvh relative z-999999999 snap"
+      className="w-full h-dvh relative snap"
       data-show-view-cursor="true"
       data-hide-dividers="true"
     >
@@ -77,9 +77,11 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
       >
         <video
           ref={videoRef}
-          src={videoPath}
+          src={`${videoPath}#t=0.001`}
           loop
           controls
+          preload="auto"
+          playsInline
           className="w-full h-full object-cover"
         />
 

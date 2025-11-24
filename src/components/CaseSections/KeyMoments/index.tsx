@@ -38,7 +38,7 @@ export default function KeyMoments({ title, text, coverImage }: SectionProps) {
           height={1080}
           src={coverImage}
           alt={title}
-          className="object-cover h-full w-full"
+          className="object-cover h-full w-full opacity-60"
           unoptimized
           priority
         />

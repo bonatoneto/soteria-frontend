@@ -43,7 +43,7 @@ export default function ProblemSection({
             height={985}
             src={coverImage}
             alt={title}
-            className="object-cover h-full w-full"
+            className="object-cover h-full w-full opacity-60"
             unoptimized
             priority
           />

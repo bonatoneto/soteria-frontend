@@ -105,7 +105,7 @@ export default function Testimonials() {
                 className="relative z-50"
               >
                 <Image
-                  className="cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
+                  className="text-basic-off-white cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-left.svg"
                   alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
                   height={80}
@@ -118,7 +118,7 @@ export default function Testimonials() {
                 className="relative z-50"
               >
                 <Image
-                  className="cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
+                  className="text-basic-off-white cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
                   src="/assets/icons/arrow-right.svg"
                   alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
                   height={80}

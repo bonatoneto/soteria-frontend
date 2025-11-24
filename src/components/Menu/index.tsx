@@ -231,7 +231,10 @@ export default function AnimatedMenu() {
             ${showBackToTop ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}
           `}
         >
-          <Image src={MenuButton} width={48} height={48} alt="menu" />
+          <div className="relative">
+            <div className="absolute -inset-3 bg-black/20 rounded-full blur-md" />
+            <Image src={MenuButton} width={48} height={48} alt="menu" className="relative invert" />
+          </div>
         </div>
       )}
 

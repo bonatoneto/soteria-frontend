@@ -62,7 +62,7 @@ export default function Home() {
         <AnimatedMenu />
 
         <main className="font-primary">
-          <CasesShell activeIndex={active}>
+          <CasesShell activeIndex={0}>
             <FullpageScroller activeIndex={active} onIndexChange={setActive}>
               {/* SLIDE 1 – HERO */}
               <Section variant="primary">

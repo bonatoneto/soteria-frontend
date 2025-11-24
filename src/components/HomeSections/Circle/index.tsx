@@ -279,7 +279,7 @@ export default function Circle() {
 
   // 🔄 CRIA STROKEDASHARRAY COM GAPS nos marcadores
   const strokeDashArray = useTransform(smoothProgress, (progress) => {
-    const gapSize = 2.1;
+    const gapSize = 1;
     const totalLength = circumference;
 
     const activeMarkers = [];

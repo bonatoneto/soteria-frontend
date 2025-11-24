@@ -129,20 +129,24 @@ export default function ContactPage() {
       <AnimatedMenu />
       <CasesShell activeIndex={active}>
         <FullpageScroller activeIndex={active} onIndexChange={setActive}>
-          <InitialPreview
-            key={initialContact.uid}
-            title={initialContact.title}
-            text={""}
-            cover={initialContact.cover}
-            uid={initialContact.uid}
-          />
-          <ContactUs
-            key={contactUs.uid}
-            title={contactUs.title}
-            text={""}
-            cover={contactUs.cover}
-            uid={contactUs.uid}
-          />
+          <Section variant="primary">
+            <InitialPreview
+              key={initialContact.uid}
+              title={initialContact.title}
+              text={""}
+              cover={initialContact.cover}
+              uid={initialContact.uid}
+            />
+          </Section>
+          <Section variant="secondary">
+            <ContactUs
+              key={contactUs.uid}
+              title={contactUs.title}
+              text={""}
+              cover={contactUs.cover}
+              uid={contactUs.uid}
+            />
+          </Section>
           {/*
           <WorkWithUs
             key={workWithUs.uid}

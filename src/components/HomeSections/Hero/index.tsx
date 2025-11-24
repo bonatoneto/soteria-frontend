@@ -8,10 +8,10 @@ export default function Hero() {
       cols={12}
       rows={2}
       invert
-      coverOpacity={0.3}
+      coverOpacity={1}
     >
       <GridItem className="flex items-center col-span-9 lg:col-span-4 lg:col-start-3 mt-10">
-        <div className="text-[clamp(0.75rem,1vw,1.125rem)] leading-relaxed">
+        <div className="text-[clamp(0.75rem,1vw,1.125rem)] leading-[120%]">
           <p className="m-0">
             Somos uma consultoria boutique de transformação de
           </p>

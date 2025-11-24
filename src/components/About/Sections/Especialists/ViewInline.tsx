@@ -1,17 +1,23 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useFooter } from "@/contexts/FooterContext";
 import { useMenu } from "@/contexts/MenuContext";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface ViewInlineProps {
   children: React.ReactNode;
   className?: string;
+  label?: string;
 }
 
-export default function ViewInline({ children, className = "" }: ViewInlineProps) {
+export default function ViewInline({
+  children,
+  className = "",
+  label = "",
+}: ViewInlineProps) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -20,14 +26,6 @@ export default function ViewInline({ children, className = "" }: ViewInlineProps
   const [isMobile, setIsMobile] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const { isMenuOpen } = useMenu();
-
-  let isFooterVisible = false;
-  try {
-    const footerContext = useFooter();
-    isFooterVisible = footerContext.isFooterVisible;
-  } catch {
-    // FooterContext não está disponível
-  }
 
   const requestRef = useRef<number | null>(null);
   const targetPosition = useRef({ x: 0, y: 0 });
@@ -39,15 +37,16 @@ export default function ViewInline({ children, className = "" }: ViewInlineProps
 
   useEffect(() => {
     const checkMobile = () => {
-      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
       const isSmallScreen = window.innerWidth < 768;
       setIsMobile(isTouchDevice || isSmallScreen);
     };
 
     checkMobile();
-    window.addEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
 
-    return () => window.removeEventListener('resize', checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   useEffect(() => {
@@ -56,7 +55,7 @@ export default function ViewInline({ children, className = "" }: ViewInlineProps
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen || isFooterVisible) {
+    if (isMenuOpen) {
       if (menuCloseTimer.current) {
         clearTimeout(menuCloseTimer.current);
       }
@@ -70,7 +69,7 @@ export default function ViewInline({ children, className = "" }: ViewInlineProps
         clearTimeout(menuCloseTimer.current);
       }
     };
-  }, [isMenuOpen, isFooterVisible]);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -126,42 +125,55 @@ export default function ViewInline({ children, className = "" }: ViewInlineProps
     };
   }, []);
 
-  const showView = mounted && visible && shouldShow && !isNearMenuButton && !isMobile && isHovering;
+  const showView =
+    mounted &&
+    visible &&
+    shouldShow &&
+    !isNearMenuButton &&
+    !isMobile &&
+    isHovering;
+
+  const tooltipContent = (
+    <AnimatePresence>
+      {showView && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          className="pointer-events-none flex items-center justify-center bg-[#C6C4C4]"
+          style={{
+            position: "fixed",
+            left: `${position.x}px`,
+            top: `${position.y}px`,
+            transform: "translate(0, -100%)",
+            zIndex: 40,
+          }}
+        >
+          <div className="px-4 py-4 text-base text-black">{label}</div>
+          <div className="p-5 bg-black flex items-center justify-center">
+            <Image
+              src="/assets/icons/double-arrow.svg"
+              alt="Double Arrow"
+              width={20}
+              height={20}
+            />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
   return (
-    <div
-      className={className}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      {children}
-      <AnimatePresence>
-        {showView && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed pointer-events-none flex items-center justify-center bg-[#C6C4C4]"
-            style={{
-              left: `${position.x}px`,
-              top: `${position.y}px`,
-              transform: "translate(0, -100%)",
-              zIndex: 998,
-            }}
-          >
-            <div className="px-4 py-4 text-base text-black">View</div>
-            <div className="p-5 bg-black flex items-center justify-center">
-              <Image
-                src="/assets/icons/double-arrow.svg"
-                alt="Double Arrow"
-                width={20}
-                height={20}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <>
+      <div
+        className={className}
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+      >
+        {children}
+      </div>
+      {mounted && typeof document !== "undefined" && createPortal(tooltipContent, document.body)}
+    </>
   );
 }

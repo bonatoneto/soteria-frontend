@@ -272,13 +272,13 @@ export default function ContactUs({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-2 bg-[#C6C4C4] text-black text-xs lg:text-2xl hover:bg-white transition-colors disabled:opacity-50"
+                className="flex justify-between gap-2 pl-2 items-center bg-[#C6C4C4] text-black text-xs lg:text-2xl hover:bg-neutral-100 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? "Enviando..." : "Enviar"}
+                <div className="md:w-12 h-6 w-6 md:h-12 bg-[#464646] flex items-center justify-center">
+                  <ArrowUpRight color="#C6C4C4" />
+                </div>
               </button>
-              <div className="md:w-12 h-6 w-6 md:h-12 bg-[#464646] flex items-center justify-center">
-                <ArrowUpRight color="#C6C4C4" />
-              </div>
             </motion.div>
 
             {/* Política de Privacidade */}

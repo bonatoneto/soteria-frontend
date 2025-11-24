@@ -268,8 +268,8 @@ export const CASES = [
     },
   },
   {
-    uid: "Angelus",
-    category: "Serviços financeiros",
+    uid: "angelus",
+    category: "Assistência familiar",
     about: {
       title: "Angelus",
       description:
@@ -285,13 +285,13 @@ export const CASES = [
       title: "O problema: dispersão de dados limitava o potencial",
       text: "Após mais de duas décadas de operação, o Grupo Angelus havia acumulado um amplo conhecimento sobre seus clientes, mas esses dados estavam dispersos em múltiplos sistemas não integrados. Vendas e atendimento atuavam em silos, perdendo oportunidades de cross-sell e up-sell. A fragmentação também impedia análises preditivas e segmentação avançada, essenciais para competir num mercado de assistência familiar cada vez mais sofisticado.<br /><br />Pesquisas da Salesforce mostram que empresas com CRM integrado podem aumentar a produtividade de vendas em até 41% — uma oportunidade que o Grupo Angelus estava deixando na mesa.",
       coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+02.png ",
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+02.png",
     },
     solution: {
       title: "A solução: ecossistema integrado e mentoria executiva",
       text: "Nossa abordagem combinou transformação tecnológica com desenvolvimento organizacional. Começamos com um diagnóstico dos processos existentes e mapeamento de todos os pontos de contato com clientes.<br /><br />A implementação do ecossistema Salesforce foi acompanhada de uma mentoria executiva, garantindo que a mudança cultural acontecesse simultaneamente à tecnológica. Customizamos soluções específicas para as necessidades do Grupo Angelus, mantendo a integração com sistemas legados críticos.<br /><br />A conexão com parceiros via APIs permitiu centralizar os dados de NPS e tracking em um único repositório, garantindo uma visão consistente e confiável sobre a experiência do cliente.",
       coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+03.png ",
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+03.png",
     },
     result: {
       title: "O resultado: produtividade e inteligência estratégica",

@@ -145,7 +145,9 @@ function CasesContent({
         boxSizing: "border-box",
       }}
     >
-      <div
+      <Section
+        variant="primary"
+        className="snap"
         style={{
           height: "100vh",
           width: "100%",
@@ -169,7 +171,7 @@ function CasesContent({
             />
           ))}
         </OpacityTransitionCases>
-      </div>
+      </Section>
 
       {showFooter && (
         <div

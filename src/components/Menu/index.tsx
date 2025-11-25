@@ -301,7 +301,6 @@ export default function AnimatedMenu() {
             <AnimatedSvgLogo
               className="w-full relative"
               delay={1000}
-              staggerDelay={250}
               color="black"
               isActive={isActive}
               animateOnView={false}

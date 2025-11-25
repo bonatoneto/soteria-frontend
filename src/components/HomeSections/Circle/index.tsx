@@ -13,7 +13,7 @@ import GridContainer, { GridItem } from "@/components/GridContainer";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
-export default function Circle() {
+export default function Circle({ isActive = false }: { isActive?: boolean }) {
   const progressMotionValue = useMotionValue(0);
   const smoothProgress = useSpring(progressMotionValue, {
     stiffness: 100,
@@ -98,12 +98,14 @@ export default function Circle() {
 
   // 🌐 Fala com o FullpageScroller: bloquear / desbloquear globalmente
   useEffect(() => {
+    if (!isActive) return;
+
     window.dispatchEvent(
       new Event(
         canLeaveSection ? "fullpage:unblock-scroll" : "fullpage:block-scroll"
       )
     );
-  }, [canLeaveSection]);
+  }, [canLeaveSection, isActive]);
 
   // Se atingir o final enquanto ainda está tocando, exige soltar o dedo antes de liberar o fullpage
   useEffect(() => {
@@ -392,6 +394,36 @@ export default function Circle() {
     (progress) => `${Math.round(progress * 100)}%`
   );
 
+  // 🔄 CONTROLE DE TAMANHO RESPONSIVO
+  const [baseSize, setBaseSize] = useState(18); // Default mobile size in rem
+
+  useEffect(() => {
+    const updateSize = () => {
+      const width = window.innerWidth;
+      if (width < 640) {
+        setBaseSize(13);
+      } else if (width < 768) {
+        setBaseSize(18);
+      } else if (width < 1024) {
+        setBaseSize(20);
+      } else if (width < 1280) {
+        setBaseSize(22);
+      } else {
+        setBaseSize(24);
+      }
+    };
+
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  const circleSize = useTransform(smoothProgress, (p) => {
+    const growthFactor = 42 / 36; // Target growth ratio (approx 1.166)
+    const currentSize = baseSize + (baseSize * (growthFactor - 1)) * p;
+    return `${currentSize}rem`;
+  });
+
   return (
     <div
       className="h-full w-full overflow-hidden"
@@ -418,13 +450,10 @@ export default function Circle() {
             <AnimatePresence key={`circle-${componentKey}`}>
               <motion.div className="flex items-center justify-center">
                 <div className="relative">
-                  <svg
+                  <motion.svg
                     viewBox="0 0 100 100"
-                    className="h-[18rem] w-[18rem]
-           sm:h-[24rem] sm:w-[24rem]
-           md:h-[35rem] md:w-[25rem]
-           lg:h-[27rem] lg:w-[27rem]
-           xl:h-[42rem] xl:w-[42rem]"
+                    style={{ width: circleSize, height: circleSize }}
+                    className="transition-all duration-75 ease-linear"
                   >
                     {/* CÍRCULO BASE CINZA */}
                     <circle
@@ -442,7 +471,7 @@ export default function Circle() {
                       cy={cy}
                       r={radius}
                       fill="none"
-                      stroke="#737373"
+                      stroke="#c6c4c4"
                       strokeWidth="0.25"
                       style={{
                         transformOrigin: "50% 50%",
@@ -505,7 +534,7 @@ export default function Circle() {
                         />
                       )}
                     </AnimatePresence>
-                  </svg>
+                  </motion.svg>
 
                   {/* TEXTO "CLIENTE" NO CENTRO */}
                   <div className="absolute inset-0 bottom-10 flex items-center justify-center">

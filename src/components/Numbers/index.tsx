@@ -31,6 +31,7 @@ type NumbersProps = {
   };
   variant: "primary" | "secondary";
   titleGray?: boolean;
+  isActive?: boolean;
 };
 
 export default function Numbers({
@@ -38,6 +39,7 @@ export default function Numbers({
   numbers = [],
   coverImage,
   titleGray,
+  isActive = false,
 }: NumbersProps) {
   return (
     <GridContainer cols={10} rows={2} textMiddle={false}>
@@ -72,7 +74,8 @@ export default function Numbers({
                 className={`text-lg-title leading-[95%] ${
                   titleGray ? "text-[#737373]" : ""
                 }`}
-                delay={index * 1000}
+                delay={index * 200}
+                isActive={isActive}
               />
               <p
                 className={`w-47 text-[0.938vw] leading-[120%] h-24 ml-10 ${
@@ -102,7 +105,8 @@ export default function Numbers({
                   className={`text-[clamp(2.5rem,8vw,4rem)] leading-[clamp(2.5rem,8vw,4rem)] ${
                     titleGray ? "text-[#737373]" : ""
                   }`}
-                  delay={index * 1000}
+                  delay={index * 200}
+                  isActive={isActive}
                 />
                 <p
                   className={`text-[0.938vw] leading-[120%] text-center ${

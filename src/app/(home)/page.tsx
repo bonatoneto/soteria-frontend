@@ -26,6 +26,7 @@ import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
 import Numbers from "@/components/Numbers";
 import Circle from "@/components/HomeSections/Circle";
+import DividersShell from "@/components/HomeSections/DividersShell";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -67,13 +68,13 @@ export default function Home() {
 
   return (
     <>
-      <Preloader key={preloaderKey} />
+      {/* <Preloader /> */}
 
       <MenuProvider>
         <AnimatedMenu />
 
         <main className="font-primary">
-          <CasesShell activeIndex={0}>
+          <DividersShell activeIndex={active} isHidden={active === 1}>
             <FullpageScroller
               activeIndex={active}
               onIndexChange={setActive}
@@ -156,6 +157,7 @@ export default function Home() {
                       marginLeft: "ml-7",
                     },
                   ]}
+                  isActive={active === 5}
                 />
               </Section>
 
@@ -170,7 +172,10 @@ export default function Home() {
               </Section>
 
               <Section variant="secondary">
-                <Circle />
+                <Circle
+                  key={active === 8 ? "active" : "inactive"}
+                  isActive={active === 8}
+                />
               </Section>
 
               {/* SLIDE 8 – TESTEMUNHOS */}
@@ -183,7 +188,7 @@ export default function Home() {
                 <Footer showBackToTop={true} />
               </Section>
             </FullpageScroller>
-          </CasesShell>
+          </DividersShell>
         </main>
       </MenuProvider>
     </>

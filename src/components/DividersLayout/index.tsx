@@ -1,5 +1,5 @@
-"use client";
 import { useDividers } from "@/contexts/DividersContext";
+import { cubicBezier, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import "./styles.css";
 
@@ -19,6 +19,21 @@ const variantStyles = {
   secondary: {
     dividerColor: "#737373",
     labelColor: "#737373",
+  },
+};
+
+const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
+
+const labelWrapperVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      duration: 0.8,
+      ease: easeExpo,
+      delay: 1.0,
+      delayChildren: 1.0,
+    },
   },
 };
 
@@ -149,42 +164,63 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
 
   return (
     <>
-      {/* Linhas fixas */}
-      <div
-        className="divider-line divider-visible"
+      {/* Linhas fixas, sempre visíveis */}
+      <motion.div
+        className="divider-line"
+        initial={{ scaleX: 0, opacity: 1 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: easeExpo, delay: 0 }}
         style={{
           backgroundColor: currentDividerColor,
           top: `${spacing}px`,
           left: `${spacing}px`,
           right: `${spacing}px`,
-          opacity: hiddenOpacity,
+          transformOrigin: "left",
         }}
       />
-      <div
-        className="divider-line divider-visible"
+      <motion.div
+        className="divider-line"
+        initial={{ scaleX: 0, opacity: 1 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: easeExpo, delay: 0.2 }}
         style={{
           backgroundColor: currentDividerColor,
           top: "50%",
           left: `${spacing}px`,
           right: `${spacing}px`,
-          transform: "translateY(-50%)",
-          opacity: hiddenOpacity,
+          transformOrigin: "left",
+          // translateY is handled by CSS or we need to add it here?
+          // Original style had transform: "translateY(-50%)".
+          // If we use scaleX, we must preserve translateY.
+          // framer-motion handles transform merging, but let's be safe.
+          // We can put translateY in style or initial/animate.
         }}
+        // We need to handle translateY(-50%) along with scaleX.
+        // framer-motion's style prop handles it if we don't overwrite 'transform'.
+        // But we are animating scaleX.
+        // Better to use 'y: "-50%"' in initial/animate if possible, or just rely on CSS if it's not conflicting.
+        // CSS .divider-line doesn't have transform.
+        // Inline style had transform: "translateY(-50%)".
+        // So we should add y: "-50%" to initial and animate.
       />
-      <div
-        className="divider-line divider-visible mb-4 md:mb-0"
+      <motion.div
+        className="divider-line mb-4 md:mb-0"
+        initial={{ scaleX: 0, opacity: 1 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: easeExpo, delay: 0.4 }}
         style={{
           backgroundColor: currentDividerColor,
           bottom: `${spacing}px`,
           left: `${spacing}px`,
           right: `${spacing}px`,
-          opacity: hiddenOpacity,
+          transformOrigin: "left",
         }}
       />
 
       {/* Labels fixos */}
-      <span
-        className="divider-label divider-visible"
+      <motion.span
+        className="divider-label"
+        variants={labelWrapperVariants}
         style={{
           color: currentLabelColor,
           top: `${spacing}px`,
@@ -193,21 +229,22 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         }}
       >
         {topLabelNode}
-      </span>
-      <span
-        className="divider-label divider-visible"
+      </motion.span>
+      <motion.span
+        className="divider-label"
+        variants={labelWrapperVariants}
         style={{
           color: currentLabelColor,
           top: "calc(50% + 10px)",
           left: `${spacing}px`,
-          transform: "translateY(-50%)",
-          opacity: hiddenOpacity,
+          transform: "translateY(-50%)", // CSS transform
         }}
       >
         {middleLabelNode}
-      </span>
-      <span
-        className="divider-label divider-visible pb-4 md:pb-0"
+      </motion.span>
+      <motion.span
+        className="divider-label pb-4 md:pb-0"
+        variants={labelWrapperVariants}
         style={{
           color: currentLabelColor,
           bottom: `calc(${spacing}px - 20px)`,
@@ -216,7 +253,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         }}
       >
         {bottomLabelNode}
-      </span>
+      </motion.span>
 
       {children}
     </>

@@ -15,41 +15,41 @@ const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
 const textVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 80 : -80,
+    y: direction > 0 ? 80 : -80,
     opacity: 0,
     filter: "blur(6px)",
     position: "absolute" as const,
   }),
   center: {
-    x: 0,
+    y: 0,
     opacity: 1,
     filter: "blur(0px)",
     position: "relative" as const,
-    transition: { duration: 0.7, ease: easeExpo },
+    transition: { duration: 0.4, ease: easeExpo },
   },
   exit: (direction: number) => ({
-    x: direction > 0 ? -80 : 80,
+    y: direction > 0 ? -80 : 80,
     opacity: 0,
     filter: "blur(6px)",
     position: "absolute" as const,
-    transition: { duration: 0.7, ease: easeExpo },
+    transition: { duration: 0.4, ease: easeExpo },
   }),
 };
 
 const slideVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? "100%" : "-100%",
+    y: direction > 0 ? "100%" : "-100%",
     opacity: 0,
   }),
   center: {
-    x: "0%",
+    y: "0%",
     opacity: 1,
-    transition: { duration: 0.7, ease: easeExpo },
+    transition: { duration: 0.4, ease: easeExpo },
   },
   exit: (direction: number) => ({
-    x: direction > 0 ? "-100%" : "100%",
+    y: direction > 0 ? "-100%" : "100%",
     opacity: 0,
-    transition: { duration: 0.7, ease: easeExpo },
+    transition: { duration: 0.4, ease: easeExpo },
   }),
 };
 
@@ -88,7 +88,7 @@ export default function ClientsHorizontal({
 
       setTimeout(() => {
         animatingRef.current = false;
-      }, 750);
+      }, 450);
     },
     [clamp, index]
   );
@@ -169,10 +169,8 @@ export default function ClientsHorizontal({
       const absY = Math.abs(deltaY);
 
       if (swipeIntent.current === "none") {
-        const prefersVertical = isMobile && absY > absX && absY > 20;
-        const prefersHorizontal = !isMobile && absX > absY && absX > 20;
+        const prefersVertical = absY > absX && absY > 20;
         if (prefersVertical) swipeIntent.current = "vertical";
-        if (prefersHorizontal) swipeIntent.current = "horizontal";
       }
 
       if (swipeIntent.current !== "none") {
@@ -201,13 +199,12 @@ export default function ClientsHorizontal({
       const absX = Math.abs(deltaX);
       const absY = Math.abs(deltaY);
 
-      const verticalSwipe = isMobile && absY > absX && absY > 50;
-      const horizontalSwipe = !isMobile && absX > absY && absX > 50;
+      const verticalSwipe = absY > absX && absY > 50;
 
-      if (verticalSwipe || horizontalSwipe) {
+      if (verticalSwipe) {
         const canGoNext = index < lastIndex;
         const canGoPrev = index > 0;
-        const forward = verticalSwipe ? deltaY > 0 : deltaX > 0;
+        const forward = deltaY > 0;
         const shouldNavigate =
           (forward && canGoNext) || (!forward && canGoPrev);
 
@@ -236,6 +233,12 @@ export default function ClientsHorizontal({
   }, [index, lastIndex, isActive]);
 
   const current = clients[index] ?? clients[0];
+
+  const isFirstClientDescription = index === 0;
+  const isGazin = current?.uid === "gazin";
+
+  const isSecondClientDescription = index === 1;
+  const isAngelus = current?.uid === "angelus";
 
   return (
     <div
@@ -275,7 +278,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-lg-title leading-[95%] relative"
+                    className={`text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)] ${isGazin ? "-ml-[0.4rem]" : ""}`}
                   >
                     {current?.title}
                   </motion.h3>
@@ -316,17 +319,94 @@ export default function ClientsHorizontal({
             >
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
-                  <motion.p
-                    key={(current?.uid ?? "") + "-desc"}
-                    variants={textVariants}
-                    custom={direction}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="text-[0.938vw] leading-[120%] mb-10"
-                  >
-                    {current?.description}
-                  </motion.p>
+                  {isFirstClientDescription && isGazin ? (
+                    <motion.div
+                      key={(current?.uid ?? "") + "-desc-gazin-9lines"}
+                      variants={textVariants}
+                      custom={direction}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed mb-10"
+                    >
+                      <p className="m-0">
+                        A Gazin enfrentava um problema crítico: carrinhos
+                      </p>
+                      <p className="m-0">
+                        abandonados estavam custando milhões em receita
+                      </p>
+                      <p className="m-0">
+                        perdida. Como uma das maiores redes varejistas do
+                      </p>
+                      <p className="m-0">
+                        Brasil, a empresa precisava de uma solução que
+                      </p>
+                      <p className="m-0">
+                        funcionasse na velocidade do varejo moderno. Em
+                      </p>
+                      <p className="m-0">
+                        20 dias, implementamos uma jornada automatizada
+                      </p>
+                      <p className="m-0">
+                        via WhatsApp integrada ao Salesforce Marketing
+                      </p>
+                      <p className="m-0">
+                        Cloud que resultou em +23,7% de crescimento nas
+                      </p>
+                      <p className="m-0">vendas da Black Friday 2024.</p>
+                    </motion.div>
+                  ) : isSecondClientDescription && isAngelus ? (
+                    <motion.div
+                      key={(current?.uid ?? "") + "-desc-angelus-10lines"}
+                      variants={textVariants}
+                      custom={direction}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
+                    >
+                      <p className="m-0">
+                        O Grupo Angelus, referência em assistência familiar
+                      </p>
+                      <p className="m-0">
+                        no Sul do Brasil, operava com dados fragmentados
+                      </p>
+                      <p className="m-0">
+                        entre vendas e atendimento, impactando
+                      </p>
+                      <p className="m-0">
+                        diretamente na tomada de decisões estratégicas e
+                      </p>
+                      <p className="m-0">
+                        limitando o potencial do time comercial.
+                      </p>
+                      <p className="m-0">
+                        Conduzimos um projeto de transformação digital
+                      </p>
+                      <p className="m-0">
+                        que resultou em um aumento de 77% na
+                      </p>
+                      <p className="m-0">
+                        produtividade dos consultores e na geração de
+                      </p>
+                      <p className="m-0">
+                        inteligência estratégica em todo o ciclo
+                      </p>
+                      <p className="m-0">de relacionamento. </p>
+                    </motion.div>
+                  ) : (
+                    <motion.p
+                      key={(current?.uid ?? "") + "-desc"}
+                      variants={textVariants}
+                      custom={direction}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      className="text-[0.938vw] leading-[120%] mb-10"
+                    >
+                      {current?.description}
+                    </motion.p>
+                  )}
                 </AnimatePresence>
               </div>
             </GridItem>

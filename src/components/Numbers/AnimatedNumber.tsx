@@ -9,15 +9,15 @@ interface AnimatedNumberProps {
   delay?: number;
 }
 
-const ANIMATION_DURATION = 2;
+const ANIMATION_DURATION = 1;
 const ANIMATION_EASE = "power2.inOut";
 
 export default function AnimatedNumber({
   value,
   className = "",
   delay = 0,
-}: AnimatedNumberProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  isActive = false,
+}: AnimatedNumberProps & { isActive?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const numbersRef = useRef<HTMLDivElement>(null);
 
@@ -28,29 +28,6 @@ export default function AnimatedNumber({
 
   // Gera array de 0 até o valor final
   const numbers = Array.from({ length: numericValue + 1 }, (_, i) => i);
-
-  // Observer para detectar quando o componente está visível
-  useEffect(() => {
-    const currentContainer = containerRef.current;
-    if (!currentContainer) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      {
-        threshold: 0.01, // 👈 Threshold menor para mobile
-        rootMargin: "50px", // 👈 Margem extra para detectar antes
-      }
-    );
-
-    observer.observe(currentContainer);
-
-    return () => observer.disconnect();
-  }, []);
 
   // Normaliza a altura de todos os números
   const normalizeHeights = useCallback(() => {
@@ -63,7 +40,13 @@ export default function AnimatedNumber({
 
   // Animação dos números
   useEffect(() => {
-    if (!isVisible || !numbersRef.current) return;
+    if (!numbersRef.current) return;
+
+    if (!isActive) {
+      // Reset position immediately when not active
+      gsap.set(numbersRef.current, { y: 0 });
+      return;
+    }
 
     const timer = setTimeout(() => {
       if (!numbersRef.current) return;
@@ -88,7 +71,7 @@ export default function AnimatedNumber({
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [isVisible, numericValue, delay, normalizeHeights]);
+  }, [isActive, numericValue, delay, normalizeHeights]);
 
   return (
     <div

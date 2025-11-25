@@ -32,6 +32,7 @@ type CasesShellProps = {
   middleLabel?: React.ReactNode;
   bottomLabel?: React.ReactNode;
   children: React.ReactNode;
+  isHidden?: boolean;
 };
 
 export default function CasesShell({
@@ -41,7 +42,6 @@ export default function CasesShell({
   bottomLabel: bottomLabelProp,
   isHidden,
   children,
-
 }: CasesShellProps) {
   // Usa as props customizadas ou fallback para os valores baseados no activeIndex
   const topLabel =
@@ -88,7 +88,7 @@ export default function CasesShell({
                 </motion.span>
               }
               isHidden={isHidden}
-              >
+            >
               <div className="h-dvh w-screen" />
             </DividersLayout>
           </div>

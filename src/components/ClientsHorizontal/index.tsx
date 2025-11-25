@@ -289,7 +289,7 @@ export default function ClientsHorizontal({
             </GridItem>
 
             <GridItem
-              className="mb-2.5 items-center justify-end
+              className="mb-3.5 items-center justify-end
       col-start-10 row-start-1 col-span-13
       md:col-start-10
       lg:col-start-10 lg:col-span-8

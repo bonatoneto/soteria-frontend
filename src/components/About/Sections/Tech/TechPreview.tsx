@@ -4,21 +4,13 @@ import GridContainer, { GridItem } from "@/components/GridContainer";
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 
-export default function TechPreview({
-  uid,
-  title,
-}: {
+type TechPreviewProps = {
   uid: string;
   title: string;
-}) {
-  const logos = [
-    { src: "/assets/logos/clickup-logo.svg", alt: "ClickUp" },
-    { src: "/assets/logos/copado-logo.svg", alt: "Copado" },
-    { src: "/assets/logos/google-logo.svg", alt: "Google" },
-    { src: "/assets/logos/microsoft-logo.svg", alt: "Microsoft" },
-    { src: "/assets/logos/salesforce-logo.svg", alt: "Salesforce" },
-  ];
+  logos: { src: string; alt: string }[];
+};
 
+export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
   return (
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
@@ -31,13 +23,13 @@ export default function TechPreview({
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col gap-4 lg:gap-8 mb-2 justify-center h-full items-center"
+          className="relative flex flex-col gap-4 lg:gap-16 mb-2 justify-center h-full items-center"
         >
           <Marquee pauseOnHover speed={40}>
             {logos.map((logo, index) => (
               <div
                 key={index}
-                className="mx-20 h-20 w-[20vh] flex items-center justify-between"
+                className="mx-20 flex items-center justify-between"
               >
                 <Image
                   width={0}
@@ -54,7 +46,7 @@ export default function TechPreview({
             {logos.map((logo, index) => (
               <div
                 key={index}
-                className="mx-20 h-20 w-[20vh] flex items-center justify-center"
+                className="mx-20 flex items-center justify-center"
               >
                 <Image
                   width={0}
@@ -67,7 +59,7 @@ export default function TechPreview({
               </div>
             ))}
           </Marquee>
-          <Marquee pauseOnHover speed={40}>
+          {/* <Marquee pauseOnHover speed={40}>
             {logos.map((logo, index) => (
               <div
                 key={index}
@@ -83,7 +75,7 @@ export default function TechPreview({
                 />
               </div>
             ))}
-          </Marquee>
+          </Marquee> */}
           {/* Sombras laterais com CSS */}
           <div className="mt-6 absolute inset-y-0 left-0 w-32 lg:w-100 bg-linear-to-r from-black to-transparent z-30 pointer-events-none" />
           <div className="mt-6 absolute inset-y-0 right-0 w-32 lg:w-100 bg-linear-to-l from-black to-transparent z-30 pointer-events-none" />

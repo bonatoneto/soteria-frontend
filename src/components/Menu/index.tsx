@@ -234,12 +234,22 @@ export default function AnimatedMenu() {
         <div
           onClick={() => setIsActive(true)}
           className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer z-1000 transition-all duration-500
-            ${showBackToTop ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}
+            ${
+              showBackToTop
+                ? "opacity-0 pointer-events-none"
+                : "opacity-100 pointer-events-auto"
+            }
           `}
+          style={{ mixBlendMode: "plus-lighter" }}
         >
           <div className="relative">
-            <div className="absolute -inset-3 bg-black/20 rounded-full blur-md" />
-            <Image src={MenuButton} width={48} height={48} alt="menu" className="relative invert" />
+            <Image
+              src={MenuButton}
+              width={48}
+              height={48}
+              alt="menu"
+              className="relative invert"
+            />
           </div>
         </div>
       )}

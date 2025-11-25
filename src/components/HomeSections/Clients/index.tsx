@@ -1,3 +1,4 @@
+import TechPreview from "@/components/About/Sections/Tech/TechPreview";
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import MarqueeImages from "@/components/Marquee";
 
@@ -30,7 +31,7 @@ export default function Clients() {
         colEnd={7}
         className="flex items-center self-center"
       >
-        <MarqueeImages images={clientLogos} speed={20} />
+        <TechPreview logos={clientLogos.map((src) => ({ src, alt: "Cliente" }))} title="Clientes" uid="clientes"/>
       </GridItem>
     </GridContainer>
   );

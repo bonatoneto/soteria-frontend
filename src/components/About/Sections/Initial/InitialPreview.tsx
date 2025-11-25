@@ -59,7 +59,7 @@ export default function InitialPreview({
 
         <motion.p
           variants={itemFadeUp}
-          className="text-xs md:text-lg leading-sm-text mb-8 col-start-1 col-end-12 lg:col-start-7 2xl:col-start-9 row-start-2 row-end-3 place-self-center"
+          className="text-rp-text leading-rp-text mb-10 col-start-1 col-end-12 lg:col-start-7 2xl:col-start-9 row-start-2 row-end-3 place-self-center"
           dangerouslySetInnerHTML={{ __html: text }}
         />
       </motion.div>

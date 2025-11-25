@@ -172,7 +172,16 @@ function AboutPageContent() {
         texts_three={[
           SERVICE_MORE_INFORMATIONS.text_seven,
           SERVICE_MORE_INFORMATIONS.text_eight,
-          "",
+          SERVICE_MORE_INFORMATIONS.text_nine,
+        ]}
+        text_four={[
+          SERVICE_MORE_INFORMATIONS.text_ten,
+          SERVICE_MORE_INFORMATIONS.text_eleven,
+          SERVICE_MORE_INFORMATIONS.text_twelve,
+        ]}
+        text_five={[
+          SERVICE_MORE_INFORMATIONS.text_thirteen,
+          SERVICE_MORE_INFORMATIONS.text_fourteen,
         ]}
       />
     ),
@@ -180,6 +189,13 @@ function AboutPageContent() {
       key={TECH_INFORMATIONS.uid}
       title={TECH_INFORMATIONS.title}
       uid={TECH_INFORMATIONS.uid}
+      logos={[
+        { src: "/assets/logos/clickup-logo.svg", alt: "ClickUp" },
+        { src: "/assets/logos/copado-logo.svg", alt: "Copado" },
+        { src: "/assets/logos/google-logo.svg", alt: "Google" },
+        { src: "/assets/logos/microsoft-logo.svg", alt: "Microsoft" },
+        { src: "/assets/logos/salesforce-logo.svg", alt: "Salesforce" },
+      ]}
     />,
     <Section as="footer" key="footer" variant="secondary">
       <Footer />,

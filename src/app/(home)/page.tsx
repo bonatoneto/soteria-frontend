@@ -27,6 +27,7 @@ import FullpageScroller from "@/components/FullpageScroller";
 import Numbers from "@/components/Numbers";
 import Circle from "@/components/HomeSections/Circle";
 import DividersShell from "@/components/HomeSections/DividersShell";
+import TechPreview from "@/components/About/Sections/Tech/TechPreview";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -95,7 +96,60 @@ export default function Home() {
 
               {/* SLIDE 4 – Clientes */}
               <Section variant="secondary">
-                <Clients />
+                <TechPreview
+                  logos={[
+                    {
+                      src: "/assets/clients_logos/v4_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/reviver_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/redebrasil_logo 1.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/keune_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/gazin_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/fibrafort_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/chinagate_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/Campo incorporadora_Logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/bm2_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/apet_logo.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/ANGELUS_LOGO.png",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/Aliter_logo.png",
+                      alt: "Cliente",
+                    },
+                  ]}
+                  title="Clientes"
+                  uid="clientes"
+                />
               </Section>
 
               <Section variant="primary">

@@ -26,7 +26,6 @@ export default function CasePreview({
               cols={12}
               rows={2}
               textMiddle={false}
-              coverOpacity={0.6}
               coverType="image"
             >
               <GridItem rowStart={1} colSpan={7} colStart={1}>

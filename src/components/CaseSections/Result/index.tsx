@@ -14,20 +14,21 @@ export default function ResultSection({
         colSpan={12}
         colStart={1}
         colEnd={12}
-        className="lg:col-span-4! lg:col-start-1! lg:col-end-5!"
+        className="lg:col-span-6! lg:col-end-7! md:h-full md:items-center md:flex relative"
       >
-        <h2 className="text-4xl md:text-lg-text leading-lg-text relative z-40">
-          {title}
-        </h2>
+        <h2
+          className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40"
+          dangerouslySetInnerHTML={{ __html: title }}
+        ></h2>
       </GridItem>
       <GridItem
         rowStart={2}
         colSpan={12}
         colStart={1}
-        className="flex h-full items-center xl:col-span-3! xl:col-start-8!"
+        className="flex h-full items-center xl:col-span-4! mr-16 xl:col-start-6!"
       >
         <p
-          className="text-sm-text leading-sm-text mb-8"
+          className="text-rp-text leading-rp-text mb-8"
           dangerouslySetInnerHTML={{ __html: text || "" }}
         ></p>
       </GridItem>
@@ -36,14 +37,14 @@ export default function ResultSection({
         rowEnd={1}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-7! lg:col-end-13! lg:mb-8 -mr-4 md:-mr-12"
+        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-6! lg:col-end-13! lg:mb-12 -mr-4 md:-mr-12"
       >
         <Image
           width={648}
           height={985}
           src={coverImage}
           alt={title}
-          className="object-cover h-full w-full opacity-60"
+          className="object-cover h-full w-full opacity-60 lg:opacity-100"
           unoptimized
           priority
         />

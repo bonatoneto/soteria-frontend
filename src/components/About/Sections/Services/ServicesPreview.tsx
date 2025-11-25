@@ -1,7 +1,7 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
 import Image from "next/image";
-import { MouseEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -37,6 +37,8 @@ export type ServicesPreviewProps = {
   texts_one: [string, string, string];
   texts_two: [string, string, string];
   texts_three: [string, string, string];
+  text_four: [string, string, string];
+  text_five?: [string, string];
 };
 
 export default function ServicesPreview({
@@ -45,6 +47,8 @@ export default function ServicesPreview({
   texts_one,
   texts_three,
   texts_two,
+  text_four,
+  text_five,
 }: ServicesPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -52,7 +56,12 @@ export default function ServicesPreview({
   const [dir, setDir] = useState<1 | -1>(1);
   const isTransitioningRef = useRef(false);
 
-  const pages = [texts_one, texts_two, texts_three];
+  const pages = [texts_one, texts_two, texts_three, text_four, text_five ?? []];
+
+  // Processar textos para dividir por quebra de linha em parágrafos separados
+  const processedPages = pages.map((page) =>
+    page.map((text) => text.split("\n").filter((p) => p.trim()))
+  );
 
   const handleNavigate = (direction: 1 | -1) => {
     if (isTransitioningRef.current) return;
@@ -174,83 +183,99 @@ export default function ServicesPreview({
         </GridItem>
 
         {/* Carousel inline: linha 2, usando GridItem para cada coluna */}
-        <GridItem
-          colStart={2}
-          colSpan={1}
-          rowStart={2}
-          className="relative h-full flex items-center xl:col-start-1! 2xl:col-start-2!"
-        >
-          <div
-            ref={carouselRef}
-            className="h-full flex max-h-52"
+        {processedPages[carouselIndex][0] && (
+          <GridItem
+            colStart={2}
+            colSpan={1}
+            rowStart={2}
+            className="relative h-full flex items-center xl:col-start-1! 2xl:col-start-2!"
           >
-            <AnimatePresence custom={dir} mode="wait">
-              <motion.div
-                key={carouselIndex}
-                custom={dir}
-                variants={slide}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-              >
-                <p
-                  className="text-basic-gray-02 whitespace-pre-line text-lg xl:pl-0 leading-[150%]"
-                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][0] }}
-                ></p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </GridItem>
-
-        <GridItem
-          colStart={4}
-          colSpan={4}
-          rowStart={2}
-          className="relative h-full flex items-center xl:col-start-2! xl:col-span-2! 2xl:col-start-3!"
-        >
-          <div className="h-full flex max-h-52">
-            <AnimatePresence custom={dir} mode="wait">
-              <motion.div
-                key={carouselIndex}
-                custom={dir}
-                variants={slide}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-              >
-                <p
-                  className="text-basic-gray-02 pl-8 whitespace-pre-line text-lg leading-[150%]"
-                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][1] }}
-                ></p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </GridItem>
-
-        <GridItem
-          colStart={9}
-          colSpan={4}
-          rowStart={2}
-          className="relative h-full flex items-center xl:col-start-5! xl:col-span-2!"
-        >
-          <div className="h-full flex max-h-52">
-            <AnimatePresence custom={dir} mode="wait">
-              <motion.div
-                key={carouselIndex}
-                custom={dir}
-                variants={slide}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-              >
-                <p
-                  className="text-basic-gray-02 whitespace-pre-line text-lg pl-8 leading-[150%]"
-                  dangerouslySetInnerHTML={{ __html: pages[carouselIndex][2] }}
-                ></p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </GridItem>
+            <div ref={carouselRef} className="h-full flex max-h-52">
+              <AnimatePresence custom={dir} mode="wait">
+                <motion.div
+                  key={carouselIndex}
+                  custom={dir}
+                  variants={slide}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                >
+                  <div className="space-y-2">
+                    {processedPages[carouselIndex][0].map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="text-basic-gray-02 text-rp-text xl:pl-0 leading-rp-text"
+                        dangerouslySetInnerHTML={{ __html: paragraph }}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </GridItem>
+        )}
+        {processedPages[carouselIndex][1] && (
+          <GridItem
+            colStart={4}
+            colSpan={4}
+            rowStart={2}
+            className="relative h-full flex items-center xl:col-start-2! xl:col-span-2! 2xl:col-start-3!"
+          >
+            <div className="h-full flex max-h-52">
+              <AnimatePresence custom={dir} mode="wait">
+                <motion.div
+                  key={carouselIndex}
+                  custom={dir}
+                  variants={slide}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                >
+                  <div className="space-y-2">
+                    {processedPages[carouselIndex][1].map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="text-basic-gray-02 pl-8 text-rp-text -indent-4.5 leading-rp-text pr-12"
+                        dangerouslySetInnerHTML={{ __html: paragraph }}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </GridItem>
+        )}
+        {processedPages[carouselIndex][2] && (
+          <GridItem
+            colStart={9}
+            colSpan={4}
+            rowStart={2}
+            className="relative h-full flex items-center xl:col-start-5! xl:col-span-2!"
+          >
+            <div className="h-full flex max-h-52">
+              <AnimatePresence custom={dir} mode="wait">
+                <motion.div
+                  key={carouselIndex}
+                  custom={dir}
+                  variants={slide}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                >
+                  <div className="space-y-2">
+                    {processedPages[carouselIndex][2].map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="text-basic-gray-02 text-rp-text -indent-4.5 pl-8 leading-rp-text pr-12"
+                        dangerouslySetInnerHTML={{ __html: paragraph }}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </GridItem>
+        )}
 
         {/* Botões de navegação do carousel */}
         <motion.div

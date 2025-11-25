@@ -1,14 +1,10 @@
+import { text } from "stream/consumers";
+
 export const ABOUT_INFORMATIONS = {
   uid: "gazin",
   title: "Quem somos",
   description: `
-    Somos ex-executivos que lideraram transformações em empresas dos mais variados tamanhos e setores.
-    <br /><br />
-    Já estivemos na cadeira do cliente. Já sentimos a pressão de transformar culturas inteiras, de integrar sistemas complexos, de entregar resultados impossíveis em prazos críticos.
-    <br /><br />
-    Já participamos de todas as fases empresariais, desde inícios de operação e turnarounds até M&A e liquidação.
-    <br /><br />
-    Essa bagagem nos dá algo que nenhum framework pode ensinar: a capacidade de enxergar além dos sinais e identificar as causas reais que impedem sua empresa de evoluir.
+    Somos ex-executivos que lideraram transformações em empresas dos mais variados tamanhos e setores.<br /><br />Já estivemos na cadeira do cliente. Conhecemos a pressão de transformar culturas inteiras, de integrar sistemas complexos, de entregar resultados impossíveis em prazos críticos.<br /><br />Já participamos de todas as fases empresariais — desde inícios de operações e turnarounds até M&As e liquidações.<br /><br />Essa bagagem nos dá algo que nenhum framework pode ensinar: a capacidade de enxergar além dos sinais e identificar as causas reais que impedem sua empresa de evoluir.
   `,
   cover: "/assets/images/bg-drivers.png",
 };
@@ -18,14 +14,14 @@ export const ESPECIALISTS = [
     uid: "mauricio_bernardes",
     title: "Maurício Bernardes",
     description: `
-      Arquiteto de transformações empresariais com mais de 25 anos de experiência executiva, navega com precisão na interseção entre estratégia e execução. Como Managing Partner e CEO da Soteria, lidera iniciativas de reestruturação organizacional e profissionalização de empresas familiares, transformando ambiguidades em planos de ação concretos.
+      Arquiteto de transformações empresariais com mais de 25 anos de experiência executiva na interseção entre estratégia e execução. Como Managing Partner e CEO da Soteria, lidera reestruturações organizacionais e profissionalização de empresas familiares, transformando ambiguidades em planos concretos.
 
-      Sua abordagem combina visão sistêmica e execução disciplinada, gerando resultados tangíveis em setores como seguros, saúde, varejo e serviços financeiros. Conselheiro direto de CEOs e acionistas, é reconhecido por sua capacidade de alinhar objetivos de longo prazo com entregas consistentes, sempre priorizando pessoas e cultura organizacional.
+      Combina visão sistêmica e execução disciplinada, gerando resultados tangíveis em setores como seguros, saúde, varejo e serviços financeiros. Conselheiro de CEOs e acionistas, é alinha objetivos de longo prazo com entregas consistentes, sempre priorizando pessoas e cultura.
 
-      Com formação internacional em Liberal Studies pela Bethel University (EUA) — com ênfase em filosofia, psicologia, antropologia, ciências políticas e economia — e mestrado pela mesma instituição, complementa sua expertise com formações em áreas técnicas de governança e planejamento estratégico. Seu principal compromisso está em criar valor real e sustentável para os negócios, conduzindo-os através de momentos críticos com clareza, estrutura, propósito e foco em resultados.
+      Formado em Liberal Studies pela Bethel University (EUA) — com ênfase em filosofia, psicologia, antropologia, ciências políticas e economia — com mestrado pela mesma instituição, complementa sua expertise com formações em governança e planejamento estratégico. Seu compromisso está em criar valor real e sustentável, conduzindo negócios com clareza, estrutura, propósito e foco em resultados.
       `,
     linkLinkedin: "https://www.linkedin.com/in/bernardesm/",
-    cover: "/assets/images/mauricio.png",
+    cover: "/assets/images/mauricio-resize.png",
   },
   {
     uid: "lucas_saad",
@@ -33,24 +29,24 @@ export const ESPECIALISTS = [
     description: `
       Estrategista de ruptura com mais de 20 anos construindo negócios e marcas que desafiam mercados. Como Managing Director, Strategy & Partner da Soteria, lidera a criação de novos modelos de negócio e a construção de organizações adaptáveis e resilientes.
 
-      Sua abordagem integra diagnóstico cirúrgico, estratégias de inovação, branding, design, experiência e implementação end-to-end, acelerando o crescimento real em diversos setores como tecnologia, bens de consumo, saúde, energia, agronegócio, mobilidade e serviços — desde marcas emergentes a líderes globais como Dow AgroSciences e Brookfield Renewable Energy. Acumula 16 prêmios nacionais e internacionais (incluindo 2x iF Design Awards — Alemanha), presença em mais de 50 publicações especializadas e palestras no Brasil e exterior.
+      Integra diagnóstico cirúrgico, estratégias de inovação, branding, design, experiência e implementação end-to-end, acelerando o crescimento real em setores como tecnologia, bens de consumo, saúde, energia, agronegócio, mobilidade e serviços — de marcas emergentes a líderes globais como Dow AgroSciences e Brookfield Renewable Energy. Acumula 16 prêmios nacionais e internacionais (incluindo 2x iF Design Awards), presença em mais de 50 publicações especializadas e palestras no Brasil e exterior.
 
-      Graduado em Design, pós-graduado em Branding com extensão de seu MBA pela Brunel University (Londres) e especialização em Gestão para Organizações do Futuro (TEAL) pela CESAR School, combina rigor metodológico com originalidade criativa. Transforma ambiguidades em estratégias precisas — medido por resultados tangíveis, não por discursos.
+      Graduado em Design, pós-graduado em Branding com extensão de seu MBA pela Brunel University (Londres) e especialização em Gestão para Organizações do Futuro pela CESAR School, combina rigor metodológico com originalidade criativa.
     `,
     linkLinkedin: "https://www.linkedin.com/in/lucassaad/",
-    cover: "/assets/images/lucas_saad.png",
+    cover: "/assets/images/saad-resize.png",
   },
   {
     uid: "andre_aguiar",
     title: "André Aguiar",
     description: `
-      Managing Director, Technology & Partner da Soteria, há mais de 20 anos transformando complexidades tecnológicas em vantagens competitivas tangíveis. Lidera transformações digitais que conectam estratégia empresarial e excelência técnica, convertendo desafios em impacto econômico real e escalável.
+      Managing Director, Technology & Partner da Soteria, há mais de 20 anos transformando complexidades tecnológicas em vantagens competitivas. Lidera transformações digitais que conectam estratégia empresarial e excelência técnica, convertendo desafios em impacto econômico escalável.
 
-      Executivo com profunda visão de tecnologia aplicada a negócios, prioriza valor ao cliente e retorno sobre investimento. Especialista em ambientes de alta complexidade, integra múltiplas soluções — Salesforce, Inteligência Artificial, Big Data — através de visão sistêmica que garante aderência operacional em cada projeto. Conselheiro de CTOs e CEOs, é reconhecido por alinhar roadmaps técnicos com objetivos estratégicos, traduzindo inovação em crescimento comprovado.
+      Com profunda visão de tecnologia aplicada a negócios, prioriza valor ao cliente e retorno sobre investimento. Especialista em ambientes de alta complexidade, integra múltiplas soluções — como Salesforce, Inteligência Artificial, Big Data — com visão sistêmica que garante aderência operacional. Conselheiro de CTOs e CEOs, alinha roadmaps técnicos com objetivos estratégicos, traduzindo inovação em crescimento comprovado.
 
-      Combina domínio de metodologias avançadas com certificações em plataformas críticas, construindo jornadas digitais focadas em valor. Não implementa tecnologia por tecnologia — transforma dados em decisões, sistemas em vantagem competitiva, complexidade em clareza.
+      Combina metodologias avançadas com certificações em plataformas críticas, construindo jornadas digitais focadas em valor. Não implementa tecnologia por tecnologia — transforma dados em decisões, sistemas em vantagem competitiva e   complexidade em clareza.
       `,
-    cover: "/assets/images/andre.png",
+    cover: "/assets/images/andre-resize.png",
   },
   {
     uid: "max_vasconcelos",
@@ -62,7 +58,7 @@ export const ESPECIALISTS = [
 
       Domina metodologias como OKRs e Balanced Scorecard, aplicando-as com rigor para criar soluções de alto impacto e valor mensurável. Transforma ambiguidades em planos de ação — medidos, auditáveis e replicáveis.
       `,
-    cover: "/assets/images/max_vasconcelos.png",
+    cover: "/assets/images/max-resize.png",
   },
 ];
 
@@ -94,8 +90,7 @@ export const SERVICE_INFORMATIONS = {
   uid: "services",
   title: "Serviços",
   description: `
-  Nosso framework organizacional foi desenvolvido para
-  alinhar estratégia, processos e pessoas em torno de objetivos comuns, garantindo eficiência, inovação e crescimento sustentável. Ele se estrutura em quatro pilares principais:
+    Nossa metodologia alinha estratégia, cultura e tecnologia com um único objetivo: conectar negócios e pessoas, construindo relacionamentos que redefinem o futuro das organizações.
   `,
   cover: "/assets/images/services-bg.png",
 };
@@ -106,20 +101,54 @@ export const SERVICE_MORE_INFORMATIONS = {
 
   cover: "/assets/images/hands-image.png",
 
-  text_one: "Diagnóstico",
-  text_two:
-    "Customer-Company<br />Relationship Mapping<br />Anecdote Circles<br />Business Model Fit Analysis<br />Future Backwards<br />Customer Journey Mapping<br />Service Blueprint",
-  text_three:
-    "Ritual Dissent<br />Jobs to be Done Analysis<br />Relationship Friction Index<br />Safe-To-Fail Probes Index<br />Strateegia – Estrutura de Colaboração Estratégica",
+  text_one: "estratégia",
+  text_two: `Discovery
 
-  text_four: "Transformação",
-  text_five:
-    "Solution Roadmap<br />Four Points Contextual<br />Method Impact Mapping<br />Pre-mortem Analysis<br />Planejamento Estratégico<br />Design Organizacional",
-  text_six:
-    "Cultura Organizacional<br />Gestão de Execução do Planejamento<br />Tecnologia – Arquitetura",
+— Imersão in company
 
-  text_seven: "Mensuração",
-  text_eight: "Customer Feedback Loop MassSense North Star Metric",
+— Inteligência de mercado e foresight estratégico
+
+— Inteligência competitiva e benchmarking
+
+— Pesquisas de stakeholders
+
+— Diagnóstico estratégico e mapeamento de oportunidades`,
+  text_three: "",
+
+  text_four: "estratégia",
+  text_five: `Strategy & Innovation
+— Inovação e design de modelo de negócios
+— Posicionamento e plataforma de marca
+— Arquitetura de marca e estratégia de portfólio
+— Produtos e serviços (design de conceito)
+— Diretrizes estratégicas`,
+  text_six: ``,
+
+  text_seven: "estratégia",
+  text_eight: `Verbal Identity
+— Naming e tagline
+— Tom de voz e mensagens-chave
+— Narrativa da marca e manifesto`,
+  text_nine: `Visual Identity
+— Logo e sistema de identidade visual
+— Motion identity
+— Toolkit e diretrizes de marca`,
+  text_ten: "estratégia",
+  text_eleven: `Experience & Activation
+— Website
+— Apps
+— Embalagem
+— Editorial
+— Sinalização e ambientação`,
+  text_twelve: `Experience Design (CX)
+— Mapeamento e otimização da jornada do usuário
+— Ecossistemas e diretrizes de experiência`,
+  text_thirteen: "estratégia",
+  text_fourteen: `Measurement & Evolution
+— Implementação e rollout
+— Mensuração de performance da marca
+— Evolução da marca
+— Consultoria contínua`
 };
 
 export const TECH_INFORMATIONS = {

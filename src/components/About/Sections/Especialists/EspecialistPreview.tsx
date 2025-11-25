@@ -1,8 +1,8 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
 import { cubicBezier, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ViewInline from "./ViewInline";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -109,12 +109,26 @@ export default function EspecialistPreview({
 
     const containerHeight = container.clientHeight;
     const textHeight = textEl.offsetHeight;
-    const maxTranslate = Math.max(0, textHeight - containerHeight);
 
-    // Vai direto até o final do texto
-    setTranslateY(maxTranslate);
-    setIsAtEnd(true);
-  }, []);
+    // Se já está no final, não faz nada
+    if (isAtEnd) return;
+
+    // Calcula quanto ainda falta mostrar
+    const remainingHeight = textHeight - containerHeight - translateY;
+
+    // Move apenas o necessário para mostrar o conteúdo restante
+    // Limita ao máximo que pode subir
+    const newTranslate = Math.min(
+      translateY + remainingHeight,
+      textHeight - containerHeight
+    );
+
+    setTranslateY(newTranslate);
+
+    // Verifica se chegou ao final
+    const isNowAtEnd = newTranslate >= (textHeight - containerHeight - 5);
+    setIsAtEnd(isNowAtEnd);
+  }, [translateY, isAtEnd]);
 
   const handleReadLess = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -137,18 +151,18 @@ export default function EspecialistPreview({
       <GridItem
         colStart={1}
         colEnd={12}
-        className="mb-6 pt-6 md:pt-0 flex h-full items-center relative 2xl:col-start-3! lg:col-end-7!"
+        className="mb-6 pt-6 md:pt-0 flex h-full items-start md:items-center relative 2xl:col-start-3! lg:col-end-7!"
       >
-        <div className="relative w-full h-[80%] flex flex-col">
+        <div className="relative w-full h-[85%] md:h-full flex flex-col">
           <motion.div
             ref={textContainerRef}
             variants={itemFadeUp}
-            className="relative text-[#737373] flex-1 overflow-hidden will-change-transform"
+            className="relative text-[#737373] flex overflow-hidden mt-6 will-change-transform items-start md:items-center h-full"
             style={{ transform: "translateZ(0)" }}
           >
             <p
               ref={textRef}
-              className="relative whitespace-pre-line wrap-break-word text-xs md:text-base leading-[120%] transition-transform duration-500 ease-out overflow-hidden"
+              className="whitespace-pre-line wrap-break-word text-xs md:text-rp-text leading-rp-text transition-transform duration-500 ease-out overflow-hidden!"
               style={{ transform: `translateY(-${translateY}px)` }}
               dangerouslySetInnerHTML={{ __html: text }}
             ></p>
@@ -176,19 +190,20 @@ export default function EspecialistPreview({
       </GridItem>
       <ViewInline
         label="Linkedin"
-        className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3! lg:mb-16 -mr-4 md:-mr-12"
+        className="col-span-13 col-start-1 row-start-1 row-end-2 relative h-full lg:col-start-8! lg:row-end-3! -mr-4 md:-mr-12 overflow-hidden"
       >
         <motion.div variants={itemFadeUp} className="h-full w-full">
           <Link
             href={linkLinkedin || ""}
             target="_blank"
             rel="noopener noreferrer"
+            className="min-w-full min-h-full"
           >
             <Image
               src={cover}
               alt={title}
               fill
-              className="object-cover object-top"
+              className="object-cover min-h-full min-w-full pb-0 lg:pb-18"
               priority
             />
           </Link>

@@ -32,10 +32,10 @@ export default function AboutSection({
         rowStart={2}
         colStart={1}
         colEnd={22}
-        className="flex h-full items-center mb-4 md:col-end-13! xl:col-end-18!"
+        className="flex h-full items-center mb-4 md:col-end-13! xl:col-end-16!"
       >
         <p
-          className="text-xs leading-[125%] md:text-lg-text md:leading-[100%] md:col-end-11!"
+          className="text-xs leading-[125%] md:text-[3.75vw] md:leading-[100%] md:col-end-11! mb-4 relative right-1.5"
           dangerouslySetInnerHTML={{ __html: description || "" }}
         ></p>
       </GridItem>
@@ -43,11 +43,11 @@ export default function AboutSection({
         rowStart={2}
         colStart={16}
         colEnd={24}
-        className="hidden md:flex h-full xl:col-start-18!"
+        className="hidden md:flex h-full xl:col-start-19! ml-4"
       >
         <div className="flex gap-6">
-          <span className="text-lg leading-5 mt-6 whitespace-nowrap">
-            O que fizemos
+          <span className="text-lg leading-5 mt-6 whitespace-nowrap relative right-4">
+            o que fizemos
           </span>
           <ul className="text-lg leading-5 mt-6">
             {whatWeDid.map((item, index) => (

@@ -10,7 +10,7 @@ export default function WhatWeDidSection({
     <GridContainer textMiddle={false}>
       <GridItem rowStart={1} colSpan={4} colStart={1} className="">
         <h2 className="text-6xl leading-[100%] md:text-[14.8vh] md:leading-[95%]">
-          O que fizemos?
+          0 que fizemos?
         </h2>
       </GridItem>
       <GridItem

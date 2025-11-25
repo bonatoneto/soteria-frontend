@@ -71,7 +71,7 @@ export default function Footer({
             </h3>
             <div>
               <Link
-                className="flex items-center gap-4 py-2 text-[0.938vw]"
+                className="flex items-center gap-4 py-2 text-rp-text"
                 href="/contact#form"
                 onClick={handleContactClick}
               >
@@ -94,8 +94,8 @@ export default function Footer({
           colStart={8}
           className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
         >
-          <div className="flex gap-5 lg:gap-36 max-h-[400px]">
-            <div className="flex flex-col gap-26 text-[0.938vw] justify-between">
+          <div className="flex gap-5 lg:gap-36 max-h-[460px]">
+            <div className="flex flex-col gap-26 text-rp-text leading-rp-text justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-2">
@@ -140,7 +140,7 @@ export default function Footer({
                 política de privacidade
               </a>
             </div>
-            <div className="flex flex-col gap-6 text-[0.938vw] justify-between">
+            <div className="flex flex-col gap-6 text-rp-text leading-rp-text justify-between">
               <div className="flex flex-col gap-8">
                 <span className="uppercase">Social</span>
                 <ul className="flex flex-col gap-2">
@@ -180,7 +180,7 @@ export default function Footer({
           className="md:hidden flex items-start h-full mt-24 xl:col-start-9! max-h-[400px]"
         >
           <div className="flex gap-4 max-h-[400px]">
-            <div className="flex flex-col gap-6 text-xs justify-between">
+            <div className="flex flex-col gap-6 text-rp-text leading-rp-text justify-between">
               <div className="flex flex-col gap-4">
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-0">
@@ -263,7 +263,7 @@ export default function Footer({
           colSpan={12}
           colStart={1}
           colEnd={12}
-          className="relative pointer-events-none flex items-end justify-center self-end"
+          className="relative pointer-events-none flex items-end justify-center self-end md:self-auto"
         >
           <AnimatedSvgLogo
             className="w-full relative mb-12"

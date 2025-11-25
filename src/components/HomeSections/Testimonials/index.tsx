@@ -83,9 +83,9 @@ export default function Testimonials() {
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                   className="flex flex-col gap-6"
                 >
-                  <p className="text-[0.938vw] leading-[120%] text-[#737373] drop-shadow-lg" dangerouslySetInnerHTML={{ __html: currentTestimonial.text}}>
+                  <p className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg" dangerouslySetInnerHTML={{ __html: currentTestimonial.text}}>
                   </p>
-                  <h4 className="text-[0.938vw] leading-[120%] text-[#737373] drop-shadow-lg">
+                  <h4 className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg">
                     {currentTestimonial.author}, {currentTestimonial.role}
                   </h4>
                 </motion.div>

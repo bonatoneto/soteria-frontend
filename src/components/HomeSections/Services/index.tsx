@@ -128,7 +128,6 @@ export default function Services() {
 
       // scroll pra baixo → avançar fases do círculo
       if (dir > 0) {
-        // 🔥 NOVO: verifica se está em cooldown de transição
         if (phaseTransitioningRef.current) return;
 
         if (circlePhase === 0) {
@@ -207,7 +206,7 @@ export default function Services() {
             coverOpacity={1}
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>
-              <h3 className="text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)]">
+              <h3 className="text-lg-title leading-lg-title">
                 Serviços
               </h3>
             </GridItem>
@@ -217,7 +216,7 @@ export default function Services() {
                   lg:col-start-7 lg:col-span-8
                   xl:col-start-9 xl:col-span-3"
             >
-              <p className="text-[clamp(0.75rem,1vw,1.125rem)]">
+              <p className="text-rp-text leading-rp-text">
                 Em um mundo de rápidas mudanças, existimos como um ecossistema vivo que se adapta constantemente para reinventar negócios e transformar futuros em realidade.
               </p>
             </GridItem>

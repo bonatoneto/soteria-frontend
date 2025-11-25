@@ -10,25 +10,10 @@ export default function Hero() {
       invert
       coverOpacity={1}
     >
-      <GridItem className="flex items-center col-span-9 lg:col-span-4 lg:col-start-3 mt-10">
-        <div className="text-[0.938vw] leading-[120%]">
-          <p className="m-0">
-            Somos uma consultoria boutique de transformação de
-          </p>
-          <p className="m-0">
-            negócios que combina profundidade estratégica, visão
-          </p>
-          <p className="m-0">
-            sistêmica, tecnologia, pessoas e ciência de dados para
-          </p>
-          <p className="m-0">
-            transformar a experiência entre as marcas e seus clientes,
-          </p>
-          <p className="m-0">
-            criando conexões autênticas e orquestrando a transição
-          </p>
-          <p className="m-0">destas organizações para o futuro.</p>
-        </div>
+      <GridItem className="flex items-center col-span-9 lg:col-span-3 lg:col-start-3 mt-10">
+        <p className="text-rp-text leading-[120%] m-0">
+          Somos uma consultoria boutique de transformação de negócios que combina profundidade estratégica, visão sistêmica, tecnologia, pessoas e ciência de dados para transformar a experiência entre as marcas e seus clientes, criando conexões autênticas e orquestrando a transição destas organizações para o futuro.
+        </p>
       </GridItem>
     </GridContainer>
   );

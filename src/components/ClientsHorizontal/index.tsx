@@ -278,7 +278,9 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className={`text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,10rem)] ${isGazin ? "-ml-[0.4rem]" : ""}`}
+                    className={`text-lg-title leading-lg-title ${
+                      isGazin ? "-ml-[0.4rem]" : ""
+                    }`}
                   >
                     {current?.title}
                   </motion.h3>
@@ -302,7 +304,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-[0.938vw] leading-[120%]"
+                    className="text-rp-text leading-[120%]"
                   >
                     {current?.segment}
                   </motion.h3>
@@ -327,7 +329,7 @@ export default function ClientsHorizontal({
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[clamp(0.75rem,0.985vw,1.125rem)] leading-relaxed mb-10"
+                      className="text-rp-text leading-[120%] mb-10"
                     >
                       <p className="m-0">
                         A Gazin enfrentava um problema crítico: carrinhos

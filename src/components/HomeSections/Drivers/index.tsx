@@ -4,9 +4,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, cubicBezier } from "framer-motion";
-import GridContainer, {
-  GridItem,
-} from "@/components/GridContainer";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Drive from "@/components/Drive";
 import Section from "@/components/Section";
 
@@ -84,7 +82,8 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 768px)");
-    const handleChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    const handleChange = (event: MediaQueryListEvent) =>
+      setIsMobile(event.matches);
 
     setIsMobile(mediaQuery.matches);
     mediaQuery.addEventListener("change", handleChange);
@@ -159,8 +158,10 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
       const deltaX = touchStartX.current - touchEndX;
       const deltaY = touchStartY.current - touchEndY;
 
-      const isVerticalSwipe = Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 50;
-      const isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50;
+      const isVerticalSwipe =
+        Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 50;
+      const isHorizontalSwipe =
+        Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50;
       const shouldHandleVertical = isMobile && isVerticalSwipe;
       const shouldHandleHorizontal = !isMobile && isHorizontalSwipe;
 
@@ -225,7 +226,7 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                 coverOpacity={1}
               >
                 <GridItem rowStart={1} colStart={1} colSpan={2}>
-                  <h3 className="text-lg-title leading-[95%] right-3 relative">
+                  <h3 className="text-lg-title leading-lg-title right-3 relative">
                     Drivers
                   </h3>
                 </GridItem>
@@ -233,11 +234,10 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                 <GridItem
                   className="
                     h-full flex items-center
-                    col-start-1 row-start-2 col-span-8
-                    lg:col-start-7 lg:col-span-8
-                    xl:col-start-9 xl:col-span-3 mr-20"
+                    col-start-1 row-start-2 col-span-7
+                    xl:col-start-9 xl:col-span-3 md:mr-20"
                 >
-                  <p className="text-[0.938vw] leading-[120%] mb-12">
+                  <p className="text-rp-text leading-[120%] mb-12">
                     Os drivers traduzem nossos valores e ações, expressando como
                     fazemos o que fazemos.
                   </p>
@@ -245,9 +245,9 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
               </GridContainer>
             </Section>
           ) : (
-              <Section variant="secondary">
-                <Drive title={driveSlide!.title} text={driveSlide!.text} />
-              </Section>
+            <Section variant="secondary">
+              <Drive title={driveSlide!.title} text={driveSlide!.text} />
+            </Section>
           )}
         </motion.div>
       </AnimatePresence>

@@ -16,11 +16,10 @@ export default function ManifestSection() {
     <GridContainer cols={12}>
       <GridItem
         className="
-          mb-1 col-start-1 row-start-2 col-span-8
-          md:col-start-1 md:mb-5
-          lg:mb-14 lg:col-start-5 lg:col-span-4
-          xl:mb-11 xl:col-start-9
-          3xl:col-start-9 3xl:col-span-4
+          mb-2 col-start-1 row-start-2 col-span-11
+          sm:col-start-1 md:mb-5
+          lg:mb-14 md:col-span-4
+          xl:col-start-9
         "
       >
         <div className="max-w-full text-left">
@@ -29,7 +28,7 @@ export default function ManifestSection() {
             {paragraphs.map((text, index) => (
               <p
                 key={index}
-                className="text-[0.938vw] leading-[120%] text-[#737373]"
+                className="text-rp-text leading-[120%] text-[#737373]"
               >
                 {text}
               </p>

@@ -98,10 +98,6 @@ export default function Home() {
                 <Clients />
               </Section>
 
-              {/*
-                SLIDE 5 – CLIENTES HORIZONTAL
-                Agora este componente recebe as props automaticamente do FullpageScroller
-              */}
               <Section variant="primary">
                 <ClientsHorizontal
                   clients={MOCK_CLIENTS}
@@ -136,7 +132,7 @@ export default function Home() {
                       colSpan: 2,
                       rowStart: 2,
                       colStart: 5,
-                      marginLeft: "mr-8",
+                      marginLeft: "mr-12",
                     },
                     {
                       number: "17",

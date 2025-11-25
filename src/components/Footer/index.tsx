@@ -263,12 +263,11 @@ export default function Footer({
           colSpan={12}
           colStart={1}
           colEnd={12}
-          className="relative pointer-events-none flex items-end justify-center self-end md:self-auto"
+          className="relative pointer-events-none flex items-end justify-center self-end md:self-auto overflow-visible"
         >
           <AnimatedSvgLogo
             className="w-full relative mb-12"
-            delay={2000}
-            staggerDelay={500}
+            delay={1000}
           />
         </GridItem>
       </GridContainer>

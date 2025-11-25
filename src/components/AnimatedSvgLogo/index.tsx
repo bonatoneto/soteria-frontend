@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 interface AnimatedSvgLogoProps {
   className?: string;
   delay?: number;
-  staggerDelay?: number;
   color?: string;
   isActive?: boolean; // Para controlar animação via prop externa (ex: menu)
   animateOnView?: boolean; // Para controlar se deve animar ao entrar na viewport
@@ -15,7 +14,6 @@ interface AnimatedSvgLogoProps {
 export default function AnimatedSvgLogo({
   className = "",
   delay = 0,
-  staggerDelay = 100,
   color = "#737373",
   isActive,
   animateOnView = true,
@@ -48,6 +46,9 @@ export default function AnimatedSvgLogo({
         const [entry] = entries;
         if (entry.isIntersecting) {
           setTimeout(() => setIsVisible(true), delay);
+        } else {
+          // Reseta a animação quando sai da viewport
+          setIsVisible(false);
         }
       },
       { threshold: 0.1 }
@@ -73,7 +74,7 @@ export default function AnimatedSvgLogo({
   ];
 
   return (
-    <div ref={containerRef} className={className}>
+    <div ref={containerRef} className={className} style={{ overflow: 'visible' }}>
       <svg
         width="100%"
         height="100%"
@@ -81,18 +82,11 @@ export default function AnimatedSvgLogo({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid meet"
+        style={{ overflow: 'visible' }}
       >
         {paths.map((pathData, index) => {
-          const totalPaths = paths.length;
-          // Ao aparecer: da esquerda para direita (index crescente)
-          // Ao desaparecer: da direita para esquerda (index decrescente)
-          const reverseIndex = totalPaths - 1 - index;
-          const delayTime = isVisible
-            ? `${index * staggerDelay}ms`
-            : `${reverseIndex * 50}ms`;
-
           // Duração da transição: mais rápida ao fechar
-          const transitionDuration = isVisible ? "2s" : `${closeDuration}ms`;
+          const transitionDuration = isVisible ? "1s" : `${closeDuration}ms`;
 
           return (
             <path
@@ -101,8 +95,8 @@ export default function AnimatedSvgLogo({
               fill={color}
               style={{
                 opacity: isVisible ? 1 : 0,
-                transition: `opacity ${transitionDuration} ease-out`,
-                transitionDelay: delayTime,
+                transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                transition: `opacity ${transitionDuration} ease-out, transform ${transitionDuration} ease-out`,
               }}
             />
           );

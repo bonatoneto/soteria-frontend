@@ -1,4 +1,5 @@
 import GridContainer from "@/components/GridContainer";
+import { useDividers } from "@/contexts/DividersContext";
 import { motion } from "framer-motion";
 import { cubicBezier } from "framer-motion";
 
@@ -12,7 +13,7 @@ export const containerStagger = {
       ease: easeExpo,
       duration: 1,
       staggerChildren: 0.09,
-      delayChildren: 0.12,
+      delayChildren: 0.05,
     },
   },
 };
@@ -42,12 +43,14 @@ export default function InitialPreview({
   text,
   cover,
 }: CasePreviewProps) {
+  const { hasPlayedIntro } = useDividers();
+
   return (
     <GridContainer cover={cover} textMiddle={false} cols={12} rows={2}>
       <motion.div
         variants={containerStagger}
         initial="hidden"
-        animate="show"
+        animate={hasPlayedIntro ? "show" : "hidden"}
         className="col-span-12 row-span-2 grid grid-cols-subgrid grid-rows-subgrid"
       >
         <motion.h2

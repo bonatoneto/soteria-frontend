@@ -130,7 +130,7 @@ export default function GridContainer({
             >
               {coverType === "video" ? (
                 <video
-                  className={`absolute inset-0 object-contain w-full h-full ${
+                  className={`absolute inset-0 object-cover w-full h-full ${
                     invert ? "-scale-x-100" : ""
                   }`}
                   src={cover}
@@ -161,14 +161,14 @@ export default function GridContainer({
           // 🔹 Versão estática: comportamento antigo
           <motion.div
             className="absolute inset-0"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
             animate={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
             transition={{ duration: 1.0, ease: "easeInOut" }}
           >
             {coverType === "video" ? (
               <video
-                className={`absolute inset-0 object-contain w-full h-full ${
-                  invert ? "transform-[scaleX(-1)]" : ""
+                className={`absolute inset-0 object-cover w-full h-full ${
+                  invert ? "-scale-x-100" : ""
                 }`}
                 src={cover}
                 autoPlay

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import GridContainer, { GridItem } from "@/components/GridContainer";
+import { useDividers } from "@/contexts/DividersContext";
+import { motion, cubicBezier } from "framer-motion";
 import View from "./View";
 import Image from "next/image";
 
@@ -10,12 +12,42 @@ export type CasePreviewProps = {
   uid: string;
 };
 
+const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
+
+const containerStagger = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      ease: easeExpo,
+      duration: 1,
+      staggerChildren: 0.09,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const itemFadeUp = {
+  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      ease: easeExpo,
+      duration: 0.75,
+    },
+  },
+};
+
 export default function CasePreview({
   title,
   text,
   cover,
   uid,
 }: CasePreviewProps) {
+  const { hasPlayedIntro } = useDividers();
+
   return (
     <>
       <div className="hidden lg:block">
@@ -28,19 +60,31 @@ export default function CasePreview({
               textMiddle={false}
               coverType="image"
             >
-              <GridItem rowStart={1} colSpan={7} colStart={1}>
-                <h2 className="flex items-end text-lg-title leading-lg-title text-[#C6C4C4]">
-                  {title}
-                </h2>
-              </GridItem>
-              <GridItem
-                rowStart={2}
-                colSpan={3}
-                colStart={9}
-                className="flex h-full items-center"
+              <motion.div
+                variants={containerStagger}
+                initial="hidden"
+                animate={hasPlayedIntro ? "show" : "hidden"}
+                style={{ display: "contents" }}
               >
-                <p className="mb-12">{text}</p>
-              </GridItem>
+                <GridItem rowStart={1} colSpan={7} colStart={1}>
+                  <motion.h2
+                    variants={itemFadeUp}
+                    className="flex items-end text-lg-title leading-lg-title text-[#C6C4C4]"
+                  >
+                    {title}
+                  </motion.h2>
+                </GridItem>
+                <GridItem
+                  rowStart={2}
+                  colSpan={3}
+                  colStart={9}
+                  className="flex h-full items-center"
+                >
+                  <motion.p variants={itemFadeUp} className="mb-12">
+                    {text}
+                  </motion.p>
+                </GridItem>
+              </motion.div>
             </GridContainer>
           </div>
         </Link>
@@ -56,33 +100,46 @@ export default function CasePreview({
             coverOpacity={0.6}
             coverType="image"
           >
-            <GridItem rowStart={1} colSpan={2} colStart={1}>
-              <h2 className="flex items-end text-mb-lg-title leading-lg-title text-[#C6C4C4]">
-                {title}
-              </h2>
-            </GridItem>
-            <GridItem
-              rowStart={2}
-              colSpan={11}
-              colStart={1}
-              className="flex h-full items-center"
+            <motion.div
+              variants={containerStagger}
+              initial="hidden"
+              animate={hasPlayedIntro ? "show" : "hidden"}
+              style={{ display: "contents" }}
             >
-              <div className="flex flex-col gap-3 mb-[5%]">
-                <p className="text-xs leading-sm-text">{text}</p>
-                <Link
-                  href={`/cases/${uid}`}
-                  className="flex items-center gap-2 p-3 text-lg"
+              <GridItem rowStart={1} colSpan={2} colStart={1}>
+                <motion.h2
+                  variants={itemFadeUp}
+                  className="flex items-end text-mb-lg-title leading-lg-title text-[#C6C4C4]"
                 >
-                  Ver Case
-                  <Image
-                    src="/assets/icons/top-right-arrow.svg"
-                    alt="Top right arrow"
-                    width={12}
-                    height={12}
-                  />
-                </Link>
-              </div>
-            </GridItem>
+                  {title}
+                </motion.h2>
+              </GridItem>
+              <GridItem
+                rowStart={2}
+                colSpan={11}
+                colStart={1}
+                className="flex h-full items-center"
+              >
+                <motion.div
+                  variants={itemFadeUp}
+                  className="flex flex-col gap-3 mb-[5%]"
+                >
+                  <p className="text-xs leading-sm-text">{text}</p>
+                  <Link
+                    href={`/cases/${uid}`}
+                    className="flex items-center gap-2 p-3 text-lg"
+                  >
+                    Ver Case
+                    <Image
+                      src="/assets/icons/top-right-arrow.svg"
+                      alt="Top right arrow"
+                      width={12}
+                      height={12}
+                    />
+                  </Link>
+                </motion.div>
+              </GridItem>
+            </motion.div>
           </GridContainer>
         </div>
       </div>

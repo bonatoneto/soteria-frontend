@@ -22,28 +22,28 @@ export default function HomeTechPreview({ uid, title, logos }: TechPreviewProps)
           colStart={1}
           colEnd={7}
           rowStart={2}
-          rowEnd={3}
-          className="relative flex flex-col gap-3 justify-center md:gap-12 md:mb-4 lg:gap-10 xl:gap-7 xl:justify-center 2xl:mb-0 2xl:justify-center 2xl:gap-[7vh] h-full items-center"
+          rowEnd={2}
+          className="h-[45.2vh] md:h-[42vh] lg:h-[42vh] xl:h-[42.8vh] 2xl:h-[45.8vh] bottom-8 lg:bottom-8 2xl:bottom-11 relative flex flex-col justify-evenly md:mb-4 lg:gap-0 2xl:mb-0 items-center"
         >
           <Marquee pauseOnHover speed={40}>
             <img
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
-              className="h-16 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
           <Marquee direction="right" pauseOnHover speed={40}>
             <img
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
-              className="h-16 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
           <Marquee pauseOnHover speed={50}>
             <img
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
-              className="h-16 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
           {/* Sombras laterais com CSS */}

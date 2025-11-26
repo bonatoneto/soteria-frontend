@@ -12,7 +12,7 @@ export default function Testimonials() {
   const currentTestimonial = MOCK_TESTIMONIALS[currentIndex];
 
   const handleNext = () => {
-    setDirection(-1); // Moving forward (left animation)
+    setDirection(1); // Moving forward (left animation)
     setCurrentIndex((prev) => {
       const newIndex = (prev + 1) % MOCK_TESTIMONIALS.length;
       return newIndex;
@@ -20,7 +20,7 @@ export default function Testimonials() {
   };
 
   const handlePrevious = () => {
-    setDirection(1); // Moving backward (right animation)
+    setDirection(-1); // Moving backward (right animation)
     setCurrentIndex((prev) => {
       const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
       return newIndex;

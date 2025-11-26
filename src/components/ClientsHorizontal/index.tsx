@@ -25,31 +25,28 @@ const textVariants = {
     opacity: 1,
     filter: "blur(0px)",
     position: "relative" as const,
-    transition: { duration: 0.3, ease: easeExpo },
+    transition: { duration: 0.8, ease: easeExpo },
   },
   exit: (direction: number) => ({
     y: direction > 0 ? -80 : 80,
     opacity: 0,
     filter: "blur(6px)",
     position: "absolute" as const,
-    transition: { duration: 0.3, ease: easeExpo },
+    transition: { duration: 0.8, ease: easeExpo },
   }),
 };
 
 const slideVariants = {
   enter: (direction: number) => ({
     y: direction > 0 ? "100%" : "-100%",
-    opacity: 0,
   }),
   center: {
     y: "0%",
-    opacity: 1,
-    transition: { duration: 0.3, ease: easeExpo },
+    transition: { duration: 0.8, ease: easeExpo },
   },
   exit: (direction: number) => ({
     y: direction > 0 ? "-100%" : "100%",
-    opacity: 0,
-    transition: { duration: 0.3, ease: easeExpo },
+    transition: { duration: 0.8, ease: easeExpo },
   }),
 };
 
@@ -88,7 +85,7 @@ export default function ClientsHorizontal({
 
       setTimeout(() => {
         animatingRef.current = false;
-      }, 350);
+      }, 850);
     },
     [clamp, index]
   );
@@ -265,7 +262,7 @@ export default function ClientsHorizontal({
             coverType="image"
             cover={current?.coverImage}
             coverOpacity={1}
-            animateCover={true}
+            animateCover={false}
             coverKey={current?.uid}
           >
             <GridItem rowStart={1} colStart={1} colSpan={2}>

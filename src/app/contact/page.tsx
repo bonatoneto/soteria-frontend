@@ -174,7 +174,7 @@ export default function ContactPage() {
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <CasesShell activeIndex={active}>
+      <CasesShell activeIndex={active} topLabel="challenge" middleLabel="solution" bottomLabel="revolution">
         <FullpageScroller activeIndex={active} onIndexChange={setActive}>
           <Section variant="primary">
             <InitialPreview

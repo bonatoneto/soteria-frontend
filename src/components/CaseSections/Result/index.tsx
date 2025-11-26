@@ -14,10 +14,10 @@ export default function ResultSection({
         colSpan={12}
         colStart={1}
         colEnd={12}
-        className="lg:col-span-6! lg:col-end-7! md:h-full md:items-center md:flex relative"
+        className="lg:col-span-6! lg:col-end-7! lg:h-full lg:items-center lg:flex relative"
       >
         <h2
-          className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40"
+          className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40 lg:top-6"
           dangerouslySetInnerHTML={{ __html: title }}
         ></h2>
       </GridItem>
@@ -37,7 +37,7 @@ export default function ResultSection({
         rowEnd={1}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-6! lg:col-end-13! lg:mb-12 -mr-4 md:-mr-12"
+        className="flex h-full object-center object-cover lg:row-end-1! lg:col-start-6! lg:col-end-13! lg:mb-6 -mr-4 md:-mr-12"
       >
         <Image
           width={648}

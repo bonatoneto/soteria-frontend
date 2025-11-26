@@ -177,9 +177,9 @@ export default function Footer({
           rowStart={2}
           colSpan={1}
           colStart={1}
-          className="md:hidden flex items-start h-full mt-24 xl:col-start-9! max-h-[400px]"
+          className="md:hidden flex items-start h-full w-screen mt-24 xl:col-start-9! max-h-[400px]"
         >
-          <div className="flex gap-4 max-h-[400px]">
+          <div className="flex gap-24 justify-start w-full max-h-[400px]">
             <div className="flex flex-col gap-6 text-rp-text leading-rp-text justify-between">
               <div className="flex flex-col gap-4">
                 <span className="uppercase">Menu</span>

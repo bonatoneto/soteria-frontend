@@ -1,15 +1,15 @@
 "use client";
 
 import CasePreview from "@/components/CasesPreview/CasePreview";
+import CasesShell from "@/components/CasesShell";
 import Footer from "@/components/Footer";
 import AnimatedMenu from "@/components/Menu";
+import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
-import CasesShell from "@/components/CasesShell";
-import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
-import { CASES_PREVIEW, CASES } from "@/mock";
+import { CASES_PREVIEW } from "@/mock";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function CasesPage() {
@@ -26,7 +26,7 @@ export default function CasesPage() {
         bottomLabel: "to the future",
       };
     } else {
-      const currentCase = CASES[currentCaseIndex];
+      const currentCase = CASES_PREVIEW[currentCaseIndex];
       const category = currentCase?.category || "Area do Cliente";
 
       return {

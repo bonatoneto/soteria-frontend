@@ -14,7 +14,7 @@ export default function SolutionSection({
         colSpan={12}
         colStart={1}
         colEnd={12}
-        className="lg:col-span-6! lg:col-end-7! md:h-full md:items-center md:flex relative"
+        className="lg:col-span-6! lg:col-end-7! lg:h-full lg:items-center lg:flex relative"
       >
         <h2
           className="text-4xl md:text-lg-text leading-lg-text relative z-40 lg:top-6"

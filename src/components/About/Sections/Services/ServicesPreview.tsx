@@ -1,5 +1,6 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -285,30 +286,22 @@ export default function ServicesPreview({
           <button
             onClick={() => handleNavigate(-1)}
             disabled={globalIndex === 0}
-            className="opacity-60"
+            className={`transition-colors ${
+              globalIndex === 0 ? "text-basic-gray-01" : "text-basic-gray-02 hover:text-basic-off-white"
+            }`}
             aria-label="Página anterior"
           >
-            <Image
-              className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
-              src="/assets/icons/arrow-left.svg"
-              alt="icone de seta direcionada pra esquerda destinada a voltar página"
-              height={20}
-              width={20}
-            />
+            <ArrowLeft className="w-8 h-8" strokeWidth={1} />
           </button>
           <button
             onClick={() => handleNavigate(1)}
             disabled={globalIndex === totalSlides - 1}
-            className="opacity-60"
+            className={`transition-colors ${
+              globalIndex === totalSlides - 1 ? "text-basic-gray-01" : "text-basic-gray-02 hover:text-basic-off-white"
+            }`}
             aria-label="Próxima página"
           >
-            <Image
-              className="cursor-pointer w-8 h-8 sm:w-10 sm:h-10 lg:w-7 lg:h-7"
-              src="/assets/icons/arrow-right.svg"
-              alt="icone de seta direcionada pra direita destinada a avançar página"
-              height={20}
-              width={20}
-            />
+            <ArrowRight className="w-8 h-8" strokeWidth={1} />
           </button>
         </motion.div>
 

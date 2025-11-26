@@ -101,7 +101,7 @@ export const SERVICE_MORE_INFORMATIONS = {
 
   categories: [
     {
-      name: "estratégia",
+      name: "Estratégia",
       cover: "/assets/images/hands-image.png",
       slides: [
         {
@@ -135,7 +135,7 @@ export const SERVICE_MORE_INFORMATIONS = {
             `Visual Identity
             — Logo e sistema de identidade visual
             — Motion identity
-            — Toolkit e diretrizes de marca`,
+            — Toolkit e diretrizes<br />de marca`,
           ],
         },
         {
@@ -163,7 +163,7 @@ export const SERVICE_MORE_INFORMATIONS = {
       ],
     },
     {
-      name: "cultura",
+      name: "Cultura",
       cover: "/assets/images/hands-image.png",
       slides: [
         {
@@ -177,24 +177,32 @@ export const SERVICE_MORE_INFORMATIONS = {
             — Análise de motivações
             — Análise de sentimentos
             `,
+          ]
+        },
+        {
+          content: [
             `Transformation
             — Definição de cultura desejada
             — Roadmap de transformação
             — Alinhamento sistêmico
             — Redesenho cultural “customer centric”
             — Estratégia de comunicação integrada`,
+          ],
+        },
+        {
+          content: [
             `Measurement & Evolution
             — Métrica norteadora
             — Métricas de engajamento, brand equity e adoção digital
             — Coleta e análise contínua de feedback
             — Identificação de padrões emergentes
             — Evolução da cultura`,
-          ]
-        },
+          ],
+        }
       ],
     },
     {
-      name: "tecnologia",
+      name: "Tecnologia",
       cover: "/assets/images/hands-image.png",
       slides: [
         {
@@ -203,22 +211,29 @@ export const SERVICE_MORE_INFORMATIONS = {
             — Diagnóstico de estrutura de dados
             — Diagnóstico de CRM
             — Arquitetura de tecnologia (as is/to be)`,
+          ],
+        },
+        {
+          content: [
             `Transformation
             — Integração de sistemas
             — Automação de processos
-            — Ecossistema Salesforce (Mkt, Sales, Service, Field Service, Data 360, Digital Engagement, AgentForce)
-            AI Agents
+            — Ecossistema Salesforce (Mkt, Sales, Service, Field Service, Data 360, Digital Engagement, AgentForce)`,
+            `AI Agents
             — Predictive AI
-            — Apps
-            `,
-            `Measurement & Evolution (BI + IA)
+            — Apps`,
+          ],
+        },
+        {
+          content: [
+            `Measurement & Evolution<br />(BI + IA)
             — Data engineering
             — Data governance
             — Data analytics
             — Data visualization (dashboards de KPIs)
             — Predictive analysis`
-          ],
-        },
+          ]
+        }
       ],
     },
   ],

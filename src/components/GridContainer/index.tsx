@@ -30,6 +30,8 @@ type GridContainerProps = {
   coverOpacity?: number;
   fullWidth?: boolean;
   /** 🔹 se true, anima o cover entrando da direita com fade */
+  visible?: boolean;
+  /** 🔹 se true, anima o cover entrando da direita com fade */
   animateCover?: boolean;
   /** 🔹 chave para o AnimatePresence detectar troca de cover */
   coverKey?: string | number;
@@ -106,6 +108,7 @@ export default function GridContainer({
   fullWidth = false,
   animateCover = false,
   coverKey,
+  visible = true,
 }: GridContainerProps) {
   return (
     <div
@@ -119,15 +122,15 @@ export default function GridContainer({
           <AnimatePresence mode="wait">
             <motion.div
               key={coverKey ?? cover}
-              initial={{ x: 80, opacity: 0 }}
-              animate={{ x: 0, opacity: coverOpacity ?? 1 }}
-              exit={{ x: -80, opacity: 0 }}
+              initial={{ y: 80, opacity: 0 }}
+              animate={{ y: 0, opacity: coverOpacity ?? 1 }}
+              exit={{ y: -80, opacity: 0 }}
               transition={{ duration: 0.7, ease: "easeInOut" }}
               className="absolute inset-0"
             >
               {coverType === "video" ? (
                 <video
-                  className={`absolute inset-0 object-cover w-full h-full ${
+                  className={`absolute inset-0 object-contain w-full h-full ${
                     invert ? "-scale-x-100" : ""
                   }`}
                   src={cover}
@@ -156,14 +159,18 @@ export default function GridContainer({
           </AnimatePresence>
         ) : (
           // 🔹 Versão estática: comportamento antigo
-          <>
+          <motion.div
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
+            transition={{ duration: 1.0, ease: "easeInOut" }}
+          >
             {coverType === "video" ? (
               <video
-                className={`absolute inset-0 object-cover w-full h-full ${
+                className={`absolute inset-0 object-contain w-full h-full ${
                   invert ? "transform-[scaleX(-1)]" : ""
                 }`}
                 src={cover}
-                style={{ opacity: coverOpacity ?? 1 }}
                 autoPlay
                 loop
                 muted
@@ -173,7 +180,6 @@ export default function GridContainer({
             ) : (
               <Image
                 className="object-cover w-full h-full"
-                style={{ opacity: coverOpacity ?? 1 }}
                 src={cover}
                 alt="Background Cases"
                 fill
@@ -182,7 +188,7 @@ export default function GridContainer({
                 unoptimized
               />
             )}
-          </>
+          </motion.div>
         ))}
 
       <div className={`absolute inset-0 z-10 px-4 md:px-12 ${className}`}>

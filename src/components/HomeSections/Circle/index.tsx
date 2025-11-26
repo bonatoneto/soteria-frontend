@@ -38,15 +38,17 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
   const PROGRESS_EPSILON = 0.02;
 
   // 🔄 THRESHOLDS para marcadores
-  const DIAGNOSTIC_THRESHOLD = 0.316;
-  const TRANSFORMATION_THRESHOLD = 0.64;
-  const MEASUREMENT_THRESHOLD = 1.0;
+  const DIAGNOSTIC_THRESHOLD = 0.00; // Aparece logo no início (topo)
+  const TRANSFORMATION_THRESHOLD = 0.31; // Aparece no lado direito
+  const MEASUREMENT_THRESHOLD = 0.69; // Aparece quando completa o círculo
+  const CIRCLE_VIRTUOUS = 0.73;
 
   // 🔄 CONTROLE DE VISIBILIDADE DAS MENSAGENS
   const currentProgress = useTransform(smoothProgress, (progress) => progress);
   const [showDiagnostic, setShowDiagnostic] = useState(false);
   const [showTransformation, setShowTransformation] = useState(false);
   const [showMeasurement, setShowMeasurement] = useState(false);
+  const [showCircleVirtuous, setShowCircleVirtuous] = useState(false);
   const [canLeaveSection, setCanLeaveSection] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [componentKey, setComponentKey] = useState(0);
@@ -59,6 +61,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     setShowDiagnostic(false);
     setShowTransformation(false);
     setShowMeasurement(false);
+    setShowCircleVirtuous(false);
     setCanLeaveSection(false);
 
     setComponentKey((prev) => prev + 1);
@@ -86,8 +89,10 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
       setShowDiagnostic(progress >= DIAGNOSTIC_THRESHOLD);
       setShowTransformation(progress >= TRANSFORMATION_THRESHOLD);
       setShowMeasurement(progress >= MEASUREMENT_THRESHOLD);
+      setShowCircleVirtuous(progress >= CIRCLE_VIRTUOUS);
 
-      if (progress >= MEASUREMENT_THRESHOLD && !canLeaveSection) {
+      // Só permite sair quando o círculo completar 100%
+      if (progress >= 1.0 && !canLeaveSection) {
         setTimeout(() => {
           setCanLeaveSection(true);
         }, 700);
@@ -95,7 +100,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     });
 
     return () => unsubscribe();
-  }, [currentProgress, canLeaveSection]);
+  }, [currentProgress, canLeaveSection, DIAGNOSTIC_THRESHOLD, TRANSFORMATION_THRESHOLD, MEASUREMENT_THRESHOLD, CIRCLE_VIRTUOUS]);
 
   // 🌐 Fala com o FullpageScroller: bloquear / desbloquear globalmente
   useEffect(() => {
@@ -259,7 +264,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
   const cx = 50;
   const cy = 50;
   const radius = 49.5;
-  const baseAngleDeg = 155;
+  const baseAngleDeg = -90; // Começa no topo do círculo (12h)
   const circumference = 2 * Math.PI * radius;
 
   // 🔄 CALCULA POSIÇÕES DOS MARCADORES
@@ -279,10 +284,11 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
   const diagnosticPos = getMarkerPosition(DIAGNOSTIC_THRESHOLD);
   const transformationPos = getMarkerPosition(TRANSFORMATION_THRESHOLD);
   const measurementPos = getMarkerPosition(MEASUREMENT_THRESHOLD);
+  const circleVirtuousPos = getMarkerPosition(CIRCLE_VIRTUOUS);
 
   // 🔄 CRIA STROKEDASHARRAY COM GAPS nos marcadores
   const strokeDashArray = useTransform(smoothProgress, (progress) => {
-    const gapSize = 1;
+    const gapSize = 0.3;
     const totalLength = circumference;
 
     const activeMarkers = [];
@@ -397,10 +403,13 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
 
   // 🔄 CONTROLE DE TAMANHO RESPONSIVO
   const [baseSize, setBaseSize] = useState(18); // Default mobile size in rem
+  const [windowWidth, setWindowWidth] = useState(1920); // Default width for SSR
 
   useEffect(() => {
     const updateSize = () => {
       const width = window.innerWidth;
+      setWindowWidth(width);
+      
       if (width < 640) {
         setBaseSize(13);
       } else if (width < 768) {
@@ -409,8 +418,11 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
         setBaseSize(20);
       } else if (width < 1280) {
         setBaseSize(22);
-      } else {
+      } else if (width < 1536) {
         setBaseSize(24);
+      } else {
+        // 2xl and above
+        setBaseSize(30);
       }
     };
 
@@ -420,9 +432,21 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
   }, []);
 
   const circleSize = useTransform(smoothProgress, (p) => {
-    const growthFactor = 42 / 36; // Target growth ratio (approx 1.166)
-    const currentSize = baseSize + (baseSize * (growthFactor - 1)) * p;
-    return `${currentSize}rem`;
+    // Base growth factor
+    const baseGrowthFactor = windowWidth >= 1536 ? 1.55 : 42 / 36;
+    
+    // Calculate size with continuous growth
+    // Instead of multiplying by p at the end, we apply growth throughout
+    const baseSize_at_p = baseSize + (baseSize * (baseGrowthFactor - 1)) * p;
+    
+    // Add extra accelerated growth in the final 10%
+    if (p >= 0.9) {
+      const finalProgress = (p - 0.9) / 0.1; // 0 to 1 in the final 10%
+      const extraGrowth = baseSize * 0.3 * finalProgress; // Extra 30% of base size
+      return `${baseSize_at_p + extraGrowth}rem`;
+    }
+    
+    return `${baseSize_at_p}rem`;
   });
 
   return (
@@ -457,14 +481,14 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                     className="transition-all duration-75 ease-linear"
                   >
                     {/* CÍRCULO BASE CINZA */}
-                    <circle
+                    {/* <circle
                       cx={cx}
                       cy={cy}
                       r={radius}
                       fill="none"
                       stroke="#737373"
                       strokeWidth="0.25"
-                    />
+                    /> */}
 
                     {/* 🔄 CÍRCULO ANIMADO COM GAPS nos marcadores */}
                     <motion.circle
@@ -476,7 +500,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                       strokeWidth="0.25"
                       style={{
                         transformOrigin: "50% 50%",
-                        rotate: 155,
+                        rotate: -90, // Alinhado com baseAngleDeg
                         strokeDasharray: strokeDashArray,
                       }}
                     />
@@ -533,6 +557,37 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             delay: 0.2,
                           }}
                         />
+                      )}
+                    </AnimatePresence>
+
+                    {/* 🔹 TEXTO CURVADO "CÍRCULO VIRTUOSO" */}
+                    <defs>
+                      <path
+                        id="circlePath"
+                        d="M 5,25 A 35,35 0 0,1 28,5"
+                        fill="none"
+                      />
+                    </defs>
+                    
+                    <AnimatePresence>
+                      {showCircleVirtuous && (
+                        <motion.text
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{
+                            duration: 0.5,
+                            ease: easeExpo,
+                            delay: 0.3,
+                          }}
+                          fontSize="2.5"
+                          fill="#737373"
+                          fontWeight="normal"
+                        >
+                          <textPath href="#circlePath" startOffset="0%">
+                            Círculo Virtuoso
+                          </textPath>
+                        </motion.text>
                       )}
                     </AnimatePresence>
                   </motion.svg>

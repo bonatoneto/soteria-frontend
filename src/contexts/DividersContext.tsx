@@ -10,6 +10,8 @@ interface DividersContextType {
   middleLabel: string;
   bottomLabel: string;
   setLabels: (top: string, middle: string, bottom: string) => void;
+  hasPlayedIntro: boolean;
+  setHasPlayedIntro: (value: boolean) => void;
 }
 
 const DividersContext = createContext<DividersContextType | undefined>(
@@ -21,6 +23,8 @@ export function DividersProvider({ children }: { children: ReactNode }) {
   const [topLabel, setTopLabel] = useState("orchestrating");
   const [middleLabel, setMiddleLabel] = useState("the transition");
   const [bottomLabel, setBottomLabel] = useState("to the future");
+
+  const [hasPlayedIntro, setHasPlayedIntro] = useState(false);
 
   const setLabels = (top: string, middle: string, bottom: string) => {
     setTopLabel(top);
@@ -37,6 +41,8 @@ export function DividersProvider({ children }: { children: ReactNode }) {
         middleLabel,
         bottomLabel,
         setLabels,
+        hasPlayedIntro,
+        setHasPlayedIntro,
       }}
     >
       {children}

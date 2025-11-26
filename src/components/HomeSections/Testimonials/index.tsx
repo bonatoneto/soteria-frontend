@@ -8,9 +8,11 @@ import { useState } from "react";
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1); // 1 = next (right), -1 = previous (left)
   const currentTestimonial = MOCK_TESTIMONIALS[currentIndex];
 
   const handleNext = () => {
+    setDirection(-1); // Moving forward (left animation)
     setCurrentIndex((prev) => {
       const newIndex = (prev + 1) % MOCK_TESTIMONIALS.length;
       return newIndex;
@@ -18,6 +20,7 @@ export default function Testimonials() {
   };
 
   const handlePrevious = () => {
+    setDirection(1); // Moving backward (right animation)
     setCurrentIndex((prev) => {
       const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
       return newIndex;
@@ -74,12 +77,13 @@ export default function Testimonials() {
               xl:col-start-3 xl:col-span-4 mb-6"
           >
             <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.div
                   key={currentIndex}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
+                  custom={direction}
+                  initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: direction > 0 ? -100 : 100 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                   className="flex flex-col gap-6"
                 >
@@ -97,15 +101,15 @@ export default function Testimonials() {
             className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-10 relative z-40
     lg:col-start-7 lg:col-span-1" // ✅ No desktop volta para col 7
           >
-            <div className="flex items-center gap-4 rounded-lg p-2 sm:p-3">
+            <div className="flex items-center gap-4 rounded-lg p-2 sm:p-3 mb-4">
               <button
                 onClick={handlePrevious}
                 aria-label="Depoimento anterior"
                 className="relative z-50"
               >
                 <Image
-                  className="text-basic-off-white cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
-                  src="/assets/icons/arrow-left.svg"
+                  className="text-basic-off-white cursor-pointer w-8 h-8 sm:w-7 sm:h-7 lg:w-7 lg:h-7 xl:w-7 xl:h-7 2xl:w-7 2xl:h-7"
+                  src="/assets/icons/LeftArrow.svg"
                   alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
                   height={80}
                   width={80}
@@ -117,8 +121,8 @@ export default function Testimonials() {
                 className="relative z-50"
               >
                 <Image
-                  className="text-[#737373] cursor-pointer w-10 h-10 sm:w-10 sm:h-10 lg:w-10 lg:h-10 xl:w-10 xl:h-10 2xl:w-10 2xl:h-10"
-                  src="/assets/icons/arrow-right.svg"
+                  className="text-[#737373] cursor-pointer w-7 h-7 sm:w-7 sm:h-7 lg:w-7 lg:h-7 xl:w-7 xl:h-7 2xl:w-7 2xl:h-7"
+                  src="/assets/icons/ArrowRight.svg"
                   alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
                   height={80}
                   width={80}

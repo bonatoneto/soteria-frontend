@@ -71,7 +71,7 @@ export const MOCK_TESTIMONIALS = [
     id: 2,
     text: "O produto final da Soteria é como uma mesa limpa: sem caos, com dados organizados e processos ágeis. Isso facilita muito a vida do CEO.",
     author: "Rodrigo Gonçalves",
-    role: "Diretor Administrativo, Aliter",
+    role: "Diretor Administrativo da Aliter",
   },
   {
     id: 3,

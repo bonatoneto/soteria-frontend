@@ -82,8 +82,12 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
           controls
           preload="auto"
           playsInline
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
+        
+        {/* Gradient fade overlays for edges */}
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent pointer-events-none" />
 
         {/* Overlay + Botão Play */}
         <AnimatePresence>

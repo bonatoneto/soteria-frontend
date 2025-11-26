@@ -205,7 +205,7 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <AnimatePresence mode="wait" custom={direction}>
+      <AnimatePresence mode="popLayout" custom={direction}>
         <motion.div
           key={isIntroSlide ? "drivers-intro" : driveSlide?.uid}
           className="h-full w-full"

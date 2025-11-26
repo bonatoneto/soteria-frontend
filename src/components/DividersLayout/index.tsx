@@ -25,15 +25,11 @@ const variantStyles = {
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
 const labelWrapperVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, y: 6, filter: "blur(3px)" },
   show: {
     opacity: 1,
-    transition: {
-      duration: 0.8,
-      ease: easeExpo,
-      delay: 1.0,
-      delayChildren: 1.0,
-    },
+    y: 0,
+    filter: "blur(0px)",
   },
 };
 
@@ -45,7 +41,14 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
   isHidden = false,
 }) => {
   const [spacing, setSpacing] = useState(48);
-  const { variant, topLabel, middleLabel, bottomLabel } = useDividers();
+  const {
+    variant,
+    topLabel,
+    middleLabel,
+    bottomLabel,
+    hasPlayedIntro,
+    setHasPlayedIntro,
+  } = useDividers();
 
   const [customDividerColor, setCustomDividerColor] = useState<string | null>(
     null
@@ -61,6 +64,13 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
   const topLabelNode = topLabelProp ?? topLabel;
   const middleLabelNode = middleLabelProp ?? middleLabel;
   const bottomLabelNode = bottomLabelProp ?? bottomLabel;
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHasPlayedIntro(true);
+    }, 2600);
+    return () => clearTimeout(timer);
+  }, [setHasPlayedIntro]);
 
   useEffect(() => {
     const updateSpacing = () => {
@@ -88,8 +98,6 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
             const newDividerColor = section.getAttribute("data-divider-color");
             const newLabelColor = section.getAttribute("data-label-color");
 
-            // Só atualiza se a section tiver o atributo definido
-            // Isso evita reset para cores padrão quando section não tem o atributo
             if (section.hasAttribute("data-divider-color")) {
               setCustomDividerColor(newDividerColor || null);
             }
@@ -118,7 +126,9 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     let lastShouldHide = false;
 
     const checkHiddenSections = () => {
-      const sections = document.querySelectorAll("section[data-hide-dividers='true']");
+      const sections = document.querySelectorAll(
+        "section[data-hide-dividers='true']"
+      );
       const viewportHeight = window.innerHeight;
       const viewportCenter = viewportHeight / 2;
 
@@ -126,23 +136,20 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
 
       sections.forEach((section) => {
         const rect = section.getBoundingClientRect();
-
-        // Verifica se o centro do viewport está dentro da seção
-        const sectionContainsCenter = rect.top <= viewportCenter && rect.bottom >= viewportCenter;
+        const sectionContainsCenter =
+          rect.top <= viewportCenter && rect.bottom >= viewportCenter;
 
         if (sectionContainsCenter) {
           shouldHide = true;
         }
       });
 
-      // Só atualiza se mudou
       if (shouldHide !== lastShouldHide) {
         lastShouldHide = shouldHide;
         setShouldHideBySection(shouldHide);
       }
     };
 
-    // Verifica a cada frame para detectar mudanças de transform
     let animationId: number;
     const animate = () => {
       checkHiddenSections();
@@ -156,18 +163,16 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
     };
   }, []);
 
-  if (isHidden) {
+  if (isHidden || shouldHideBySection) {
     return <>{children}</>;
   }
-
-  const hiddenOpacity = shouldHideBySection ? 0 : 1;
 
   return (
     <>
       {/* Linhas fixas, sempre visíveis */}
       <motion.div
         className="divider-line"
-        initial={{ scaleX: 0, opacity: 1 }}
+        initial={{ scaleX: hasPlayedIntro ? 1 : 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: easeExpo, delay: 0 }}
         style={{
@@ -180,7 +185,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
       />
       <motion.div
         className="divider-line"
-        initial={{ scaleX: 0, opacity: 1 }}
+        initial={{ scaleX: hasPlayedIntro ? 1 : 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: easeExpo, delay: 0.2 }}
         style={{
@@ -189,23 +194,11 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           left: `${spacing}px`,
           right: `${spacing}px`,
           transformOrigin: "left",
-          // translateY is handled by CSS or we need to add it here?
-          // Original style had transform: "translateY(-50%)".
-          // If we use scaleX, we must preserve translateY.
-          // framer-motion handles transform merging, but let's be safe.
-          // We can put translateY in style or initial/animate.
         }}
-        // We need to handle translateY(-50%) along with scaleX.
-        // framer-motion's style prop handles it if we don't overwrite 'transform'.
-        // But we are animating scaleX.
-        // Better to use 'y: "-50%"' in initial/animate if possible, or just rely on CSS if it's not conflicting.
-        // CSS .divider-line doesn't have transform.
-        // Inline style had transform: "translateY(-50%)".
-        // So we should add y: "-50%" to initial and animate.
       />
       <motion.div
         className="divider-line mb-4 md:mb-0"
-        initial={{ scaleX: 0, opacity: 1 }}
+        initial={{ scaleX: hasPlayedIntro ? 1 : 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: easeExpo, delay: 0.4 }}
         style={{
@@ -219,38 +212,45 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
 
       {/* Labels fixos */}
       <motion.span
-        className="divider-label"
+        className="divider-label tracking-wide lowercase"
         variants={labelWrapperVariants}
+        initial={hasPlayedIntro ? "show" : "hidden"}
+        animate="show"
         style={{
           color: currentLabelColor,
           top: `${spacing}px`,
           left: `${spacing}px`,
-          opacity: hiddenOpacity,
         }}
+        transition={{ duration: 0.9, ease: easeExpo, delay: 1.0 }}
       >
         {topLabelNode}
       </motion.span>
       <motion.span
-        className="divider-label"
+        className="divider-label tracking-wide lowercase"
         variants={labelWrapperVariants}
+        initial={hasPlayedIntro ? "show" : "hidden"}
+        animate="show"
         style={{
           color: currentLabelColor,
           top: "calc(50% + 10px)",
           left: `${spacing}px`,
           transform: "translateY(-50%)", // CSS transform
         }}
+        transition={{ duration: 0.9, ease: easeExpo, delay: 1.3 }}
       >
         {middleLabelNode}
       </motion.span>
       <motion.span
-        className="divider-label pb-4 md:pb-0"
+        className="divider-label pb-4 md:pb-0 tracking-wide lowercase"
         variants={labelWrapperVariants}
+        initial={hasPlayedIntro ? "show" : "hidden"}
+        animate="show"
         style={{
           color: currentLabelColor,
           bottom: `calc(${spacing}px - 20px)`,
           left: `${spacing}px`,
-          opacity: hiddenOpacity,
         }}
+        transition={{ duration: 0.9, ease: easeExpo, delay: 1.6 }}
       >
         {bottomLabelNode}
       </motion.span>

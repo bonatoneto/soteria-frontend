@@ -62,35 +62,13 @@ export default function DividersShell({
           variants={container}
           initial="hidden"
           animate="show"
-          key={activeIndex}
         >
           {/* Se o DividersLayout aceitar className, passe explicitamente full-bleed */}
           <div className="relative h-full w-full">
             <DividersLayout
-              topLabel={
-                <motion.span
-                  variants={labelItem}
-                  className="tracking-wide lowercase"
-                >
-                  {topLabel}
-                </motion.span>
-              }
-              middleLabel={
-                <motion.span
-                  variants={labelItem}
-                  className="tracking-wide lowercase"
-                >
-                  {middleLabel}
-                </motion.span>
-              }
-              bottomLabel={
-                <motion.span
-                  variants={labelItem}
-                  className="tracking-wide lowercase"
-                >
-                  {bottomLabel}
-                </motion.span>
-              }
+              topLabel={topLabel}
+              middleLabel={middleLabel}
+              bottomLabel={bottomLabel}
               isHidden={isHidden}
               >
               {/* 3) Se seu DividersLayout ainda precisa de children para "existir",

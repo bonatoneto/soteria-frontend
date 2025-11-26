@@ -27,7 +27,7 @@ import FullpageScroller from "@/components/FullpageScroller";
 import Numbers from "@/components/Numbers";
 import Circle from "@/components/HomeSections/Circle";
 import DividersShell from "@/components/HomeSections/DividersShell";
-import TechPreview from "@/components/About/Sections/Tech/TechPreview";
+import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -96,7 +96,7 @@ export default function Home() {
 
               {/* SLIDE 4 – Clientes */}
               <Section variant="secondary">
-                <TechPreview
+                <HomeTechPreview
                   logos={[
                     {
                       src: "/assets/clients_logos/v4_logo.png",

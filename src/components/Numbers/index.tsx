@@ -50,7 +50,7 @@ export default function Numbers({
         colStart={titleContent.colStart}
       >
         <h3
-          className={`z-[9999px] text-lg-title leading-lg-title lg:whitespace-nowrap right-3 relative ${
+          className={`z-[9999px] text-lg-title leading-[95%] lg:whitespace-nowrap lg:right-3 relative ${
             titleGray ? "text-[#737373]" : ""
           }`}
         >
@@ -78,7 +78,7 @@ export default function Numbers({
                 isActive={isActive}
               />
               <p
-                className={`w-47 text-rp-text leading-rp-text h-24 ml-10 ${
+                className={`w-47 text-[0.938vw] leading-[120%] h-24 ml-10 ${
                   item.marginLeft
                 }  ${titleGray ? "text-[#737373]" : ""}`}
               >
@@ -95,11 +95,11 @@ export default function Numbers({
           colSpan={10}
           rowStart={2}
           colStart={1}
-          className="lg:hidden flex items-center h-full justify-center px-12"
+          className="lg:hidden flex items-center justify-center px-12"
         >
-          <div className="grid grid-cols-2 gap-x-12 gap-y-4 w-full max-w-2xl mb-10">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 w-full max-w-2xl mb-10">
             {numbers.map((item, index) => (
-              <div key={index} className="flex flex-col items-center gap-0">
+              <div key={index} className="flex flex-col items-center gap-4">
                 <AnimatedNumber
                   value={item.number}
                   className={`text-[clamp(2.5rem,8vw,4rem)] leading-[clamp(2.5rem,8vw,4rem)] ${
@@ -109,7 +109,7 @@ export default function Numbers({
                   isActive={isActive}
                 />
                 <p
-                  className={`text-rp-text leading-rp-text text-center ${
+                  className={`text-[0.938vw] leading-[120%] text-center ${
                     titleGray ? "text-[#737373]" : ""
                   }`}
                 >

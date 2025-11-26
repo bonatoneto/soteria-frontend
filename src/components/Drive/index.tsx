@@ -10,7 +10,7 @@ export default function Drive({ title, text }: DriveProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem rowStart={1} colSpan={12} colStart={1}>
-        <h3 className="text-lg-title leading-[95%] text-[#737373] relative right-3">
+        <h3 className="text-lg-title leading-[95%] text-[#737373] relative lg:right-3">
           {title}
         </h3>
       </GridItem>

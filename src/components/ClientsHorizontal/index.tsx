@@ -279,7 +279,7 @@ export default function ClientsHorizontal({
                     animate="center"
                     exit="exit"
                     className={`text-lg-title leading-lg-title ${
-                      isGazin ? "-ml-[0.4rem]" : ""
+                      isGazin ? "lg:-ml-[0.4rem]" : ""
                     }`}
                   >
                     {current?.title}

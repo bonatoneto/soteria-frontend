@@ -46,7 +46,7 @@ export default function Testimonials() {
       <div className="relative z-20 h-full">
         <GridContainer rows={2} cols={12} textMiddle={false}>
           <GridItem rowStart={1} colSpan={3}>
-            <h3 className="text-lg-title leading-lg-title text-[#737373] relative right-3.5">
+            <h3 className="text-lg-title leading-lg-title text-[#737373] relative lg:right-3.5">
               Depoimentos
             </h3>
           </GridItem>

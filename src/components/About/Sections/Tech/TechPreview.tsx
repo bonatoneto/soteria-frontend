@@ -11,6 +11,9 @@ type TechPreviewProps = {
 };
 
 export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
+  // Duplica os logos para garantir espaçamento consistente no loop
+  const duplicatedLogos = [...logos, ...logos];
+
   return (
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
@@ -25,11 +28,11 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           rowEnd={3}
           className="relative flex flex-col gap-4 lg:gap-16 mb-2 justify-center h-full items-center"
         >
-          <Marquee pauseOnHover speed={40}>
-            {logos.map((logo, index) => (
+          <Marquee pauseOnHover speed={40} className="flex w-screen" play={true} loop={0}>
+            {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="mx-20 flex items-center justify-between"
+                className="flex items-center justify-center mx-20"
               >
                 <Image
                   width={0}
@@ -42,11 +45,11 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
               </div>
             ))}
           </Marquee>
-          <Marquee direction="right" pauseOnHover speed={40}>
-            {logos.map((logo, index) => (
+          <Marquee direction="right" pauseOnHover speed={40} className="flex w-screen" play={true} loop={0}>
+            {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="mx-20 flex items-center justify-center"
+                className="flex items-center justify-center mx-20"
               >
                 <Image
                   width={0}
@@ -59,26 +62,8 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
               </div>
             ))}
           </Marquee>
-          {/* <Marquee pauseOnHover speed={40}>
-            {logos.map((logo, index) => (
-              <div
-                key={index}
-                className="mx-20 h-20 w-[20vh] flex items-center justify-center"
-              >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
-              </div>
-            ))}
-          </Marquee> */}
-          {/* Sombras laterais com CSS */}
-          <div className="mt-6 absolute inset-y-0 left-0 w-32 lg:w-100 bg-linear-to-r from-black to-transparent z-30 pointer-events-none" />
-          <div className="mt-6 absolute inset-y-0 right-0 w-32 lg:w-100 bg-linear-to-l from-black to-transparent z-30 pointer-events-none" />
+          <div className="mt-6 absolute inset-y-0 left-0 w-40 lg:w-240 bg-linear-to-r from-black to-transparent z-30 pointer-events-none" />
+          <div className="mt-6 absolute inset-y-0 right-0 w-40 lg:w-240 bg-linear-to-l from-black to-transparent z-30 pointer-events-none" />
         </GridItem>
       </GridContainer>
     </section>

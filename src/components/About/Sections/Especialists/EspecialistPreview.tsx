@@ -109,26 +109,12 @@ export default function EspecialistPreview({
 
     const containerHeight = container.clientHeight;
     const textHeight = textEl.offsetHeight;
+    const maxTranslate = Math.max(0, textHeight - containerHeight);
 
-    // Se já está no final, não faz nada
-    if (isAtEnd) return;
-
-    // Calcula quanto ainda falta mostrar
-    const remainingHeight = textHeight - containerHeight - translateY;
-
-    // Move apenas o necessário para mostrar o conteúdo restante
-    // Limita ao máximo que pode subir
-    const newTranslate = Math.min(
-      translateY + remainingHeight,
-      textHeight - containerHeight
-    );
-
-    setTranslateY(newTranslate);
-
-    // Verifica se chegou ao final
-    const isNowAtEnd = newTranslate >= (textHeight - containerHeight - 5);
-    setIsAtEnd(isNowAtEnd);
-  }, [translateY, isAtEnd]);
+    // Vai direto até o final do texto
+    setTranslateY(maxTranslate);
+    setIsAtEnd(true);
+  }, []);
 
   const handleReadLess = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -151,24 +137,24 @@ export default function EspecialistPreview({
       <GridItem
         colStart={1}
         colEnd={12}
-        className="mb-6 pt-6 md:pt-0 flex h-full items-start md:items-center relative 2xl:col-start-3! lg:col-end-7!"
+        className="mb-9 pt-6 md:pt-0 flex h-full items-center relative 2xl:col-start-3! lg:col-end-7!"
       >
-        <div className="relative w-full h-[85%] md:h-full flex flex-col">
+        <div className="relative w-full h-[80%] md:h-full flex flex-col">
           <motion.div
             ref={textContainerRef}
             variants={itemFadeUp}
-            className="relative text-[#737373] flex overflow-hidden mt-6 will-change-transform items-start md:items-center h-full"
+            className="relative text-[#737373] flex overflow-hidden will-change-transform flex-1 items-start md:items-center mb-8 top-4"
             style={{ transform: "translateZ(0)" }}
           >
             <p
               ref={textRef}
-              className="whitespace-pre-line wrap-break-word text-xs md:text-rp-text leading-rp-text transition-transform duration-500 ease-out overflow-hidden!"
+              className="relative whitespace-pre-line wrap-break-word text-xs md:text-rp-text leading-rp-text transition-transform duration-500 ease-out overflow-hidden"
               style={{ transform: `translateY(-${translateY}px)` }}
               dangerouslySetInnerHTML={{ __html: text }}
             ></p>
           </motion.div>
 
-          <div className="flex md:hidden gap-2 items-center mt-4  text-[#737373] text-xs underline underline-offset-4">
+          <div className="flex md:hidden gap-2 items-center text-[#737373] text-xs underline underline-offset-4">
             {needsReadMore && (
               <div className="sm:hidden flex gap-4 underline underline-offset-4">
                 {!isAtEnd ? (
@@ -190,20 +176,19 @@ export default function EspecialistPreview({
       </GridItem>
       <ViewInline
         label="Linkedin"
-        className="col-span-13 col-start-1 row-start-1 row-end-2 relative h-full lg:col-start-8! lg:row-end-3! -mr-4 md:-mr-12 overflow-hidden"
+        className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3! lg:mb-18 -mr-4 md:-mr-12"
       >
         <motion.div variants={itemFadeUp} className="h-full w-full">
           <Link
             href={linkLinkedin || ""}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-w-full min-h-full"
           >
             <Image
               src={cover}
               alt={title}
               fill
-              className="object-cover min-h-full min-w-full pb-0 lg:pb-18"
+              className="object-cover object-top h-full w-full max-w-[830px] max-h-[1016px]"
               priority
             />
           </Link>

@@ -1,5 +1,3 @@
-import { text } from "stream/consumers";
-
 export const ABOUT_INFORMATIONS = {
   uid: "gazin",
   title: "Quem somos",
@@ -46,6 +44,7 @@ export const ESPECIALISTS = [
 
       Combina metodologias avançadas com certificações em plataformas críticas, construindo jornadas digitais focadas em valor. Não implementa tecnologia por tecnologia — transforma dados em decisões, sistemas em vantagem competitiva e   complexidade em clareza.
       `,
+    linkLinkedin: "https://www.linkedin.com/in/andr%C3%A9-aguiar-739b0984/",
     cover: "/assets/images/andre-resize.png",
   },
   {
@@ -58,6 +57,7 @@ export const ESPECIALISTS = [
 
       Domina metodologias como OKRs e Balanced Scorecard, aplicando-as com rigor para criar soluções de alto impacto e valor mensurável. Transforma ambiguidades em planos de ação — medidos, auditáveis e replicáveis.
       `,
+    linkLinkedin: "https://www.linkedin.com/in/max-vasconcelos-002195144/",
     cover: "/assets/images/max-resize.png",
   },
 ];
@@ -99,56 +99,129 @@ export const SERVICE_MORE_INFORMATIONS = {
   uid: "servicMoreInformations",
   title: "Serviços",
 
-  cover: "/assets/images/hands-image.png",
-
-  text_one: "estratégia",
-  text_two: `Discovery
-
-— Imersão in company
-
-— Inteligência de mercado e foresight estratégico
-
-— Inteligência competitiva e benchmarking
-
-— Pesquisas de stakeholders
-
-— Diagnóstico estratégico e mapeamento de oportunidades`,
-  text_three: "",
-
-  text_four: "estratégia",
-  text_five: `Strategy & Innovation
-— Inovação e design de modelo de negócios
-— Posicionamento e plataforma de marca
-— Arquitetura de marca e estratégia de portfólio
-— Produtos e serviços (design de conceito)
-— Diretrizes estratégicas`,
-  text_six: ``,
-
-  text_seven: "estratégia",
-  text_eight: `Verbal Identity
-— Naming e tagline
-— Tom de voz e mensagens-chave
-— Narrativa da marca e manifesto`,
-  text_nine: `Visual Identity
-— Logo e sistema de identidade visual
-— Motion identity
-— Toolkit e diretrizes de marca`,
-  text_ten: "estratégia",
-  text_eleven: `Experience & Activation
-— Website
-— Apps
-— Embalagem
-— Editorial
-— Sinalização e ambientação`,
-  text_twelve: `Experience Design (CX)
-— Mapeamento e otimização da jornada do usuário
-— Ecossistemas e diretrizes de experiência`,
-  text_thirteen: "estratégia",
-  text_fourteen: `Measurement & Evolution
-— Implementação e rollout
-— Mensuração de performance da marca
-— Evolução da marca
-— Consultoria contínua`
+  categories: [
+    {
+      name: "estratégia",
+      cover: "/assets/images/hands-image.png",
+      slides: [
+        {
+          content: [
+            `Discovery
+            — Imersão in company
+            — Inteligência de mercado e foresight estratégico
+            — Inteligência competitiva e benchmarking
+            — Pesquisas de stakeholders
+            — Diagnóstico estratégico e mapeamento de oportunidades`,
+            "",
+          ],
+        },
+        {
+          content: [
+            `Strategy & Innovation
+            — Inovação e design de modelo de negócios
+            — Posicionamento e plataforma de marca
+            — Arquitetura de marca e estratégia de portfólio
+            — Produtos e serviços (design de conceito)
+            — Diretrizes estratégicas`,
+            "",
+          ],
+        },
+        {
+          content: [
+            `Verbal Identity
+            — Naming e tagline
+            — Tom de voz e mensagens-chave
+            — Narrativa da marca e manifesto`,
+            `Visual Identity
+            — Logo e sistema de identidade visual
+            — Motion identity
+            — Toolkit e diretrizes de marca`,
+          ],
+        },
+        {
+          content: [
+            `Experience & Activation
+          — Website
+          — Apps
+          — Embalagem
+          — Editorial
+          — Sinalização e ambientação`,
+            `Experience Design (CX)
+          — Mapeamento e otimização da jornada do usuário
+          — Ecossistemas e diretrizes de experiência`,
+          ],
+        },
+        {
+          content: [
+            `Measurement & Evolution
+            — Implementação e rollout
+            — Mensuração de performance da marca
+            — Evolução da marca
+            — Consultoria contínua`,
+          ],
+        },
+      ],
+    },
+    {
+      name: "cultura",
+      cover: "/assets/images/hands-image.png",
+      slides: [
+        {
+          content: [`
+            Discovery
+            — Diagnóstico cultural
+            — Mapeamento de elementos culturais
+            — Análise de gaps
+            — Mapeamento de jornada do cliente
+            — Diagnóstico de detratores
+            — Análise de motivações
+            — Análise de sentimentos
+            `,
+            `Transformation
+            — Definição de cultura desejada
+            — Roadmap de transformação
+            — Alinhamento sistêmico
+            — Redesenho cultural “customer centric”
+            — Estratégia de comunicação integrada`,
+            `Measurement & Evolution
+            — Métrica norteadora
+            — Métricas de engajamento, brand equity e adoção digital
+            — Coleta e análise contínua de feedback
+            — Identificação de padrões emergentes
+            — Evolução da cultura`,
+          ]
+        },
+      ],
+    },
+    {
+      name: "tecnologia",
+      cover: "/assets/images/hands-image.png",
+      slides: [
+        {
+          content: [
+            `Discovery
+            — Diagnóstico de estrutura de dados
+            — Diagnóstico de CRM
+            — Arquitetura de tecnologia (as is/to be)`,
+            `Transformation
+            — Integração de sistemas
+            — Automação de processos
+            — Ecossistema Salesforce (Mkt, Sales, Service, Field Service, Data 360, Digital Engagement, AgentForce)
+            AI Agents
+            — Predictive AI
+            — Apps
+            `,
+            `Measurement & Evolution (BI + IA)
+            — Data engineering
+            — Data governance
+            — Data analytics
+            — Data visualization (dashboards de KPIs)
+            — Predictive analysis`
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export const TECH_INFORMATIONS = {

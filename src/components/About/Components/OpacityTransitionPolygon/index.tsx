@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 interface Props {
   children: ReactNode[];
@@ -11,6 +11,8 @@ export default function OpacityTransitionPolygon({ children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isTransitioning = useRef(false);
   const currentIndexRef = useRef(0);
+  const [hasCompletedOnce, setHasCompletedOnce] = useState(false);
+  const hasEnteredOnce = useRef(false);
 
   // Bloqueia o FullpageScroller quando não estamos nas bordas
   const blockFullpageScroll = () => {
@@ -25,6 +27,9 @@ export default function OpacityTransitionPolygon({ children }: Props) {
     const container = containerRef.current;
     if (!container) return;
 
+    // Se já completou uma vez, não faz nada (permite navegação livre)
+    if (hasCompletedOnce) return;
+
     let lastWheelTime = 0;
     const wheelCooldown = 100;
     const deltaThreshold = 50;
@@ -35,39 +40,46 @@ export default function OpacityTransitionPolygon({ children }: Props) {
     const touchThreshold = 50;
 
     const handleTouchStart = (e: TouchEvent) => {
+      if (hasCompletedOnce) return;
       if (isTransitioning.current) return;
       touchStartY = e.touches[0].clientY;
       touchStartTime = Date.now();
     };
 
     const handleTouchMove = (e: TouchEvent) => {
+      // Se já completou, deixa o FullpageScroller controlar
+      if (hasCompletedOnce) {
+        return;
+      }
+
       if (isTransitioning.current) {
         e.preventDefault();
+        e.stopPropagation();
         return;
       }
 
+      // Verifica se está no primeiro step e está tentando voltar
       const currentIndex = currentIndexRef.current;
       const atFirst = currentIndex === 0;
-      const atLast = currentIndex === children.length - 1;
 
-      const deltaY = touchStartY - e.touches[0].clientY;
-      const direction = deltaY > 0 ? 1 : -1;
+      if (atFirst && touchStartY > 0) {
+        const currentY = e.touches[0].clientY;
+        const deltaY = touchStartY - currentY;
 
-      // Só deixa o evento passar se estiver na borda E tentando sair
-      // E o swipe já passou do threshold (para evitar propagação prematura)
-      const shouldPassThrough =
-        ((atFirst && direction < 0) || (atLast && direction > 0)) &&
-        Math.abs(deltaY) > touchThreshold;
-
-      if (shouldPassThrough) {
-        return;
+        // deltaY negativo = swipe para baixo (voltar)
+        // Se está no primeiro e tenta voltar (swipe para baixo), não previne
+        if (deltaY < -30) {
+          return;
+        }
       }
 
-      // Previne o scroll nativo em todos os outros casos
+      // Para todos os outros casos, previne o scroll
       e.preventDefault();
+      e.stopPropagation();
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
+      if (hasCompletedOnce) return;
       if (isTransitioning.current) return;
 
       const touchEndY = e.changedTouches[0].clientY;
@@ -85,11 +97,21 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       const atFirst = currentIndex === 0;
       const atLast = currentIndex === children.length - 1;
 
+      // deltaY negativo = swipe para baixo (voltar)
+      // deltaY positivo = swipe para cima (avançar)
       const direction = deltaY > 0 ? 1 : -1;
 
-      // Nas bordas, desbloqueia o FullpageScroller e deixa o evento subir
-      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+      // Se está no primeiro step e swipe para baixo (voltar), permite sair
+      if (atFirst && deltaY < 0) {
         unblockFullpageScroll();
+        // Não previne, deixa o FullpageScroller controlar
+        return;
+      }
+
+      // Se está no último e tenta avançar, não faz nada (mantém bloqueado)
+      if (atLast && direction > 0) {
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
 
@@ -97,15 +119,15 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       if (nextIndex < 0 || nextIndex >= children.length) return;
 
+      e.preventDefault();
+      e.stopPropagation();
       isTransitioning.current = true;
       performTransition(nextIndex);
     };
 
     const handleWheel = (e: WheelEvent) => {
-      // Se já está em transição, bloqueia TUDO
-      if (isTransitioning.current) {
-        e.preventDefault();
-        e.stopPropagation();
+      // Se já completou, deixa o FullpageScroller controlar
+      if (hasCompletedOnce) {
         return;
       }
 
@@ -115,15 +137,26 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       const direction = e.deltaY > 0 ? 1 : -1;
 
-      // Nas bordas, desbloqueia e deixa o evento subir para o FullpageScroller
-      if ((atFirst && direction < 0) || (atLast && direction > 0)) {
+      // Se está no primeiro step e tenta voltar, permite sair para seção anterior
+      if (atFirst && direction < 0) {
         unblockFullpageScroll();
-        return; // não preventDefault/stopPropagation aqui
+        // Não previne o evento, deixa o FullpageScroller controlar
+        return;
       }
 
-      // No miolo, controlamos a transição e bloqueamos o scroll nativo
+      // Para todos os outros casos, previne o scroll padrão
       e.preventDefault();
       e.stopPropagation();
+
+      // Se já está em transição, não faz nada
+      if (isTransitioning.current) {
+        return;
+      }
+
+      // Se está no último e tenta avançar, não faz nada (mas mantém bloqueado)
+      if (atLast && direction > 0) {
+        return;
+      }
 
       // Verifica se o delta é suficiente
       if (Math.abs(e.deltaY) < deltaThreshold) {
@@ -208,6 +241,12 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       currentIndexRef.current = nextIndex;
       isTransitioning.current = false;
+
+      // Se chegou no último step, marca como completado e desbloqueia
+      if (nextIndex === children.length - 1) {
+        setHasCompletedOnce(true);
+        unblockFullpageScroll();
+      }
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
@@ -222,34 +261,40 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       container.removeEventListener("touchstart", handleTouchStart);
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", handleTouchEnd);
-      // Desbloqueia quando o componente é desmontado
-      unblockFullpageScroll();
     };
-  }, [children.length]);
+  }, [children.length, hasCompletedOnce]);
 
-  // Bloqueia quando a seção fica visível, desbloqueia quando sai
+  // Bloqueia quando a seção fica visível pela primeira vez
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && children.length > 1) {
-            // Seção visível - bloqueia o FullpageScroller
-            blockFullpageScroll();
-          } else if (!entry.isIntersecting) {
-            // Seção não visível - desbloqueia
-            unblockFullpageScroll();
+            if (!hasCompletedOnce) {
+              // Não completou ainda - SEMPRE bloqueia quando visível
+              hasEnteredOnce.current = true;
+              blockFullpageScroll();
+            }
           }
+          // Não desbloqueia ao sair da seção se ainda não completou
+          // O desbloqueio só acontece quando hasCompletedOnce se torna true
         });
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
 
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
 
-    return () => observer.disconnect();
-  }, [children.length]);
+    return () => {
+      observer.disconnect();
+      // Só desbloqueia na desmontagem se já completou
+      if (hasCompletedOnce) {
+        unblockFullpageScroll();
+      }
+    };
+  }, [children.length, hasCompletedOnce]);
 
   return (
     <div
@@ -260,10 +305,9 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         height: "100dvh",
         overflow: "hidden",
         pointerEvents: "auto",
-        touchAction: "none",
+        touchAction: hasCompletedOnce ? "pan-y" : "none",
+        WebkitOverflowScrolling: "touch",
       }}
-      // Handler vazio para evitar propagação inesperada
-      onWheel={() => {}}
     >
       {children.map((child, index) => (
         <div
@@ -273,9 +317,10 @@ export default function OpacityTransitionPolygon({ children }: Props) {
             inset: 0,
             width: "100%",
             height: "100%",
-            opacity: index === 0 ? 1 : 0,
-            display: index === 0 ? "block" : "none",
+            opacity: hasCompletedOnce ? (index === children.length - 1 ? 1 : 0) : (index === 0 ? 1 : 0),
+            display: hasCompletedOnce ? (index === children.length - 1 ? "block" : "none") : (index === 0 ? "block" : "none"),
             willChange: "opacity, transform",
+            touchAction: hasCompletedOnce ? "auto" : "none",
           }}
         >
           {child}
@@ -284,3 +329,4 @@ export default function OpacityTransitionPolygon({ children }: Props) {
     </div>
   );
 }
+

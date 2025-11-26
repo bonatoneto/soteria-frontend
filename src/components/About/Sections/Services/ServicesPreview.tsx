@@ -31,46 +31,50 @@ export const itemFadeUp = {
 export type ServicesPreviewProps = {
   uid: string;
   title: string;
-  /** imagem que deve aparecer à direita, embaixo */
-  sideImage: string;
-  /** 3 textos que ficam abaixo do título, em colunas */
-  texts_one: [string, string, string];
-  texts_two: [string, string, string];
-  texts_three: [string, string, string];
-  text_four: [string, string, string];
-  text_five?: [string, string];
+  /** Array de categorias com nome, imagem e slides */
+  categories: Array<{
+    name: string;
+    cover: string;
+    slides: Array<{
+      content: string[];
+    }>;
+  }>;
 };
 
 export default function ServicesPreview({
   title,
-  sideImage,
-  texts_one,
-  texts_three,
-  texts_two,
-  text_four,
-  text_five,
+  categories,
 }: ServicesPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const [carouselIndex, setCarouselIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const isTransitioningRef = useRef(false);
 
-  const pages = [texts_one, texts_two, texts_three, text_four, text_five ?? []];
-
-  // Processar textos para dividir por quebra de linha em parágrafos separados
-  const processedPages = pages.map((page) =>
-    page.map((text) => text.split("\n").filter((p) => p.trim()))
+  // Achatar todas as categorias em uma lista de slides com referência à categoria
+  const allSlides = categories.flatMap((category, catIdx) =>
+    category.slides.map((slide, slideIdx) => ({
+      categoryName: category.name,
+      categoryCover: category.cover,
+      categoryIndex: catIdx,
+      slideIndex: slideIdx,
+      content: slide.content.map((text) => text.split("\n").filter((p) => p.trim())),
+    }))
   );
+
+  const totalSlides = allSlides.length;
+
+  // Usar índice global para navegação
+  const [globalIndex, setGlobalIndex] = useState(0);
+  const currentSlideData = allSlides[globalIndex];
 
   const handleNavigate = (direction: 1 | -1) => {
     if (isTransitioningRef.current) return;
-    const next = carouselIndex + direction;
-    if (next < 0 || next >= pages.length) return;
+    const next = globalIndex + direction;
+    if (next < 0 || next >= totalSlides) return;
 
     isTransitioningRef.current = true;
     setDir(direction);
-    setCarouselIndex(next);
+    setGlobalIndex(next);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
@@ -94,8 +98,8 @@ export default function ServicesPreview({
         return;
       }
 
-      const atFirst = carouselIndex === 0;
-      const atLast = carouselIndex === pages.length - 1;
+      const atFirst = globalIndex === 0;
+      const atLast = globalIndex === totalSlides - 1;
       const direction = e.deltaY > 0 ? 1 : -1;
 
       // Nas bordas, deixa o evento subir para o FullpageScroller
@@ -119,13 +123,13 @@ export default function ServicesPreview({
       }
       lastWheelTime = now;
 
-      const next = carouselIndex + direction;
-      if (next < 0 || next >= pages.length) return;
+      const next = globalIndex + direction;
+      if (next < 0 || next >= totalSlides) return;
 
       // Marca como transitando IMEDIATAMENTE
       isTransitioningRef.current = true;
       setDir(direction);
-      setCarouselIndex(next);
+      setGlobalIndex(next);
 
       setTimeout(() => {
         isTransitioningRef.current = false;
@@ -134,7 +138,7 @@ export default function ServicesPreview({
 
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [carouselIndex, pages.length]);
+  }, [globalIndex, totalSlides]);
 
   const slide = {
     initial: (direction: 1 | -1) => ({
@@ -162,7 +166,6 @@ export default function ServicesPreview({
       whileInView="show"
       viewport={{ amount: 0.6, once: false }}
     >
-      {/* Sem background aqui; usamos apenas o grid e posicionamos a imagem */}
       <GridContainer cols={12} rows={2} textMiddle={false}>
         {/* Título no topo (linha 1), ocupando a largura toda */}
         <GridItem
@@ -183,38 +186,33 @@ export default function ServicesPreview({
         </GridItem>
 
         {/* Carousel inline: linha 2, usando GridItem para cada coluna */}
-        {processedPages[carouselIndex][0] && (
-          <GridItem
-            colStart={2}
-            colSpan={1}
-            rowStart={2}
-            className="relative h-full flex items-center xl:col-start-1! 2xl:col-start-2!"
-          >
-            <div ref={carouselRef} className="h-full flex max-h-52">
-              <AnimatePresence custom={dir} mode="wait">
-                <motion.div
-                  key={carouselIndex}
-                  custom={dir}
-                  variants={slide}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                >
-                  <div className="space-y-2">
-                    {processedPages[carouselIndex][0].map((paragraph, idx) => (
-                      <p
-                        key={idx}
-                        className="text-basic-gray-02 text-rp-text xl:pl-0 leading-rp-text"
-                        dangerouslySetInnerHTML={{ __html: paragraph }}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </GridItem>
-        )}
-        {processedPages[carouselIndex][1] && (
+        {/* Primeira coluna - Categoria */}
+        <GridItem
+          colStart={2}
+          colSpan={1}
+          rowStart={2}
+          className="relative h-full flex items-center xl:col-start-1! 2xl:col-start-2!"
+        >
+          <div ref={carouselRef} className="h-full flex max-h-52">
+            <AnimatePresence custom={dir} mode="wait">
+              <motion.div
+                key={`category-${globalIndex}`}
+                custom={dir}
+                variants={slide}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                <p className="text-basic-gray-02 text-rp-text xl:pl-0 leading-rp-text">
+                  {currentSlideData.categoryName}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </GridItem>
+
+        {/* Segunda coluna - Primeiro conteúdo */}
+        {currentSlideData.content[0] && (
           <GridItem
             colStart={4}
             colSpan={4}
@@ -224,7 +222,7 @@ export default function ServicesPreview({
             <div className="h-full flex max-h-52">
               <AnimatePresence custom={dir} mode="wait">
                 <motion.div
-                  key={carouselIndex}
+                  key={`content-0-${globalIndex}`}
                   custom={dir}
                   variants={slide}
                   initial="initial"
@@ -232,7 +230,7 @@ export default function ServicesPreview({
                   exit="exit"
                 >
                   <div className="space-y-2">
-                    {processedPages[carouselIndex][1].map((paragraph, idx) => (
+                    {currentSlideData.content[0].map((paragraph: string, idx: number) => (
                       <p
                         key={idx}
                         className="text-basic-gray-02 pl-8 text-rp-text -indent-4.5 leading-rp-text pr-12"
@@ -245,7 +243,9 @@ export default function ServicesPreview({
             </div>
           </GridItem>
         )}
-        {processedPages[carouselIndex][2] && (
+
+        {/* Terceira coluna - Segundo conteúdo */}
+        {currentSlideData.content[1] && (
           <GridItem
             colStart={9}
             colSpan={4}
@@ -255,7 +255,7 @@ export default function ServicesPreview({
             <div className="h-full flex max-h-52">
               <AnimatePresence custom={dir} mode="wait">
                 <motion.div
-                  key={carouselIndex}
+                  key={`content-1-${globalIndex}`}
                   custom={dir}
                   variants={slide}
                   initial="initial"
@@ -263,7 +263,7 @@ export default function ServicesPreview({
                   exit="exit"
                 >
                   <div className="space-y-2">
-                    {processedPages[carouselIndex][2].map((paragraph, idx) => (
+                    {currentSlideData.content[1].map((paragraph: string, idx: number) => (
                       <p
                         key={idx}
                         className="text-basic-gray-02 text-rp-text -indent-4.5 pl-8 leading-rp-text pr-12"
@@ -284,8 +284,8 @@ export default function ServicesPreview({
         >
           <button
             onClick={() => handleNavigate(-1)}
-            disabled={carouselIndex === 0}
-            className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+            disabled={globalIndex === 0}
+            className="opacity-60"
             aria-label="Página anterior"
           >
             <Image
@@ -298,8 +298,8 @@ export default function ServicesPreview({
           </button>
           <button
             onClick={() => handleNavigate(1)}
-            disabled={carouselIndex === pages.length - 1}
-            className="transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+            disabled={globalIndex === totalSlides - 1}
+            className="opacity-60"
             aria-label="Próxima página"
           >
             <Image
@@ -321,13 +321,24 @@ export default function ServicesPreview({
           className="relative overflow-hidden h-full xl:col-start-8! xl:row-end-3! xl:row-start-2! -mr-14"
         >
           <motion.div variants={itemFadeUp} className="h-full w-full">
-            <Image
-              src={sideImage}
-              alt={title}
-              fill
-              className="object-cover object-top"
-              priority
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`image-${currentSlideData.categoryIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="relative w-full h-full"
+              >
+                <Image
+                  src={currentSlideData.categoryCover}
+                  alt={title}
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
         </GridItem>
       </GridContainer>

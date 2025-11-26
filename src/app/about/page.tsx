@@ -6,31 +6,30 @@ import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
 import CasesShell from "@/components/CasesShell";
 import FullpageScroller from "@/components/FullpageScroller";
 import AnimatedMenu from "@/components/Menu";
-import { MenuProvider } from "@/contexts/MenuContext";
 import { FooterProvider, useFooter } from "@/contexts/FooterContext";
+import { MenuProvider } from "@/contexts/MenuContext";
 import { useEffect, useRef, useState } from "react";
 
-import Diagnostico from "@/components/About/Sections/Diagnostico";
+import OpacityTransitionPolygon from "@/components/About/Components/OpacityTransitionPolygon";
+import TriangleStep from "@/components/About/Components/TriangleStep/TriangleStep";
+// import Diagnostico from "@/components/About/Sections/Diagnostico";
+// import Mensuracao from "@/components/About/Sections/Mensuracao";
 import MessagePreview from "@/components/About/Sections/Message/MessagePreview";
 import ServicesPreview from "@/components/About/Sections/Services/ServicesPreview";
 import TechPreview from "@/components/About/Sections/Tech/TechPreview";
-import Transformacao from "@/components/About/Sections/Transformacao";
+// import Transformacao from "@/components/About/Sections/Transformacao";
+import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
 import Section from "@/components/Section";
 import { useIsMobile } from "@/hooks";
 import {
   ABOUT_INFORMATIONS,
   ESPECIALISTS,
-  MESSAGE_INFORMATIONS,
   SERVICE_INFORMATIONS,
   SERVICE_MORE_INFORMATIONS,
   TECH_INFORMATIONS,
 } from "@/mock/about";
 import dynamic from "next/dynamic";
-import Mensuracao from "@/components/About/Sections/Mensuracao";
-import TriangleStep from "@/components/About/Components/TriangleStep/TriangleStep";
-import OpacityTransitionPolygon from "@/components/About/Components/OpacityTransitionPolygon";
-import BackToTop from "@/components/BackToTop";
 
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
@@ -84,35 +83,16 @@ function AboutPageContent() {
         ))}
       </OpacityTransitionEspecialists>
     </Section>,
-    // <Section variant="secondary" key={MESSAGE_INFORMATIONS.uid}>
-    //   <MessagePreview
-    //     title={MESSAGE_INFORMATIONS.title}
-    //     cover={MESSAGE_INFORMATIONS.cover}
-    //     uid={MESSAGE_INFORMATIONS.uid}
-    //     items={[
-    //       {
-    //         logo: MESSAGE_INFORMATIONS.logo_one,
-    //         text: MESSAGE_INFORMATIONS.text_one,
-    //       },
-    //       {
-    //         logo: MESSAGE_INFORMATIONS.logo_two,
-    //         text: MESSAGE_INFORMATIONS.text_two,
-    //       },
-    //       {
-    //         logo: MESSAGE_INFORMATIONS.logo_three,
-    //         text: MESSAGE_INFORMATIONS.text_three,
-    //       },
-    //     ]}
-    //   />
-    // </Section>,
-    <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>
-      <InitialPreview
-        title={SERVICE_INFORMATIONS.title}
-        text={SERVICE_INFORMATIONS.description}
-        cover={SERVICE_INFORMATIONS.cover}
-        uid={SERVICE_INFORMATIONS.uid}
-      />
-    </Section>,
+    !isMobile && (
+      <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>
+        <InitialPreview
+          title={SERVICE_INFORMATIONS.title}
+          text={SERVICE_INFORMATIONS.description}
+          cover={SERVICE_INFORMATIONS.cover}
+          uid={SERVICE_INFORMATIONS.uid}
+        />
+      </Section>
+    ),
     <OpacityTransitionPolygon key="polygon">
       <TriangleStep src="/assets/images/polygon-1.svg" />
       <TriangleStep src="/assets/images/polygon-2.svg" />
@@ -120,71 +100,70 @@ function AboutPageContent() {
       <TriangleStep src="/assets/images/polygon-4.svg" />
       <TriangleStep src="/assets/images/polygon-5.svg" />
     </OpacityTransitionPolygon>,
-    isMobile && (
-      <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-1`}>
-        <Diagnostico
-          textOne={[
-            SERVICE_MORE_INFORMATIONS.text_one,
-            SERVICE_MORE_INFORMATIONS.text_two,
-            SERVICE_MORE_INFORMATIONS.text_three,
-          ]}
-        />
-      </Section>
-    ),
-    isMobile && (
-      <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-2`}>
-        <Transformacao
-          textTwo={[
-            SERVICE_MORE_INFORMATIONS.text_four,
-            SERVICE_MORE_INFORMATIONS.text_five,
-            SERVICE_MORE_INFORMATIONS.text_six,
-          ]}
-        />
-      </Section>
-    ),
-    isMobile && (
-      <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-3`}>
-        <Mensuracao
-          textThree={[
-            SERVICE_MORE_INFORMATIONS.text_seven,
-            SERVICE_MORE_INFORMATIONS.text_eight,
-            "",
-          ]}
-        />
-      </Section>
-    ),
+    // isMobile && (
+    //   <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-1`}>
+    //     <Diagnostico
+    //       textOne={[
+    //         SERVICE_MORE_INFORMATIONS.text_one,
+    //         SERVICE_MORE_INFORMATIONS.text_two,
+    //         SERVICE_MORE_INFORMATIONS.text_three,
+    //       ]}
+    //     />
+    //   </Section>
+    // ),
+    // isMobile && (
+    //   <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-2`}>
+    //     <Transformacao
+    //       textTwo={[
+    //         SERVICE_MORE_INFORMATIONS.text_four,
+    //         SERVICE_MORE_INFORMATIONS.text_five,
+    //         SERVICE_MORE_INFORMATIONS.text_six,
+    //       ]}
+    //     />
+    //   </Section>
+    // ),
+    // isMobile && (
+    //   <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-3`}>
+    //     <Mensuracao
+    //       textThree={[
+    //         SERVICE_MORE_INFORMATIONS.text_seven,
+    //         SERVICE_MORE_INFORMATIONS.text_eight,
+    //         "",
+    //       ]}
+    //     />
+    //   </Section>
+    // ),
     !isMobile && (
       <ServicesPreview
         key={SERVICE_MORE_INFORMATIONS.uid}
         uid={SERVICE_MORE_INFORMATIONS.uid}
         title={SERVICE_MORE_INFORMATIONS.title}
-        sideImage={SERVICE_MORE_INFORMATIONS.cover}
-        texts_one={[
-          SERVICE_MORE_INFORMATIONS.text_one,
-          SERVICE_MORE_INFORMATIONS.text_two,
-          SERVICE_MORE_INFORMATIONS.text_three,
-        ]}
-        texts_two={[
-          SERVICE_MORE_INFORMATIONS.text_four,
-          SERVICE_MORE_INFORMATIONS.text_five,
-          SERVICE_MORE_INFORMATIONS.text_six,
-        ]}
-        texts_three={[
-          SERVICE_MORE_INFORMATIONS.text_seven,
-          SERVICE_MORE_INFORMATIONS.text_eight,
-          SERVICE_MORE_INFORMATIONS.text_nine,
-        ]}
-        text_four={[
-          SERVICE_MORE_INFORMATIONS.text_ten,
-          SERVICE_MORE_INFORMATIONS.text_eleven,
-          SERVICE_MORE_INFORMATIONS.text_twelve,
-        ]}
-        text_five={[
-          SERVICE_MORE_INFORMATIONS.text_thirteen,
-          SERVICE_MORE_INFORMATIONS.text_fourteen,
-        ]}
+        categories={SERVICE_MORE_INFORMATIONS.categories}
       />
     ),
+    isMobile && (
+      <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>
+        <InitialPreview
+          title={SERVICE_INFORMATIONS.title}
+          text={SERVICE_INFORMATIONS.description}
+          cover={SERVICE_INFORMATIONS.cover}
+          uid={SERVICE_INFORMATIONS.uid}
+        />
+      </Section>
+    ),
+    ...(isMobile
+      ? SERVICE_MORE_INFORMATIONS.categories.map((category, idx) => (
+          <Section
+            variant="secondary"
+            key={`${SERVICE_MORE_INFORMATIONS.uid}-${idx}`}
+          >
+            <MessagePreview
+              uid={`${SERVICE_MORE_INFORMATIONS.uid}-${idx}`}
+              categories={[category]}
+            />
+          </Section>
+        ))
+      : []),
     <TechPreview
       key={TECH_INFORMATIONS.uid}
       title={TECH_INFORMATIONS.title}

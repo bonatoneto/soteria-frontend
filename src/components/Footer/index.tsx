@@ -61,12 +61,12 @@ export default function Footer({
         {/* Coluna esquerda */}
         <GridItem
           rowStart={1}
-          colEnd={12}
+          colEnd={13}
           colStart={1}
           className="md:col-end-6! h-full flex items-center mt-12"
         >
           <div className="flex flex-col gap-2 items-start justify-center h-full">
-            <h3 className="text-[4.167vw] leading-[100%] xl:leading-lg-text pr-10">
+            <h3 className="text-4xl md:text-[4.167vw] leading-[100%] xl:leading-lg-text md:pr-10">
               Let’s orchestrate<br /> the change together
             </h3>
             <div>

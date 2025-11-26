@@ -2,7 +2,6 @@
 
 import GridContainer from "@/components/GridContainer";
 import { cubicBezier, motion } from "framer-motion";
-import Image from "next/image";
 import { MouseEvent, useEffect, useRef, useState } from "react";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -31,22 +30,36 @@ export const itemFadeUp = {
 };
 
 export type CasePreviewProps = {
-  title: string;
-  cover: string;
   uid: string;
-  /** novo: três colunas com logo e texto */
-  items: { logo: string; text: string }[];
+  /** Array de categorias com nome e slides */
+  categories: Array<{
+    name: string;
+    cover: string;
+    slides: Array<{
+      content: string[];
+    }>;
+  }>;
 };
 
 export default function MessagePreview({
-  title,
-  cover,
-  items,
+  uid,
+  categories,
 }: CasePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Pegar apenas a primeira categoria
+  const category = categories[0];
+  const title = category.name;
+
+  // Achatar todos os conteúdos da categoria processando quebras de linha
+  const items = category.slides.flatMap((slide) =>
+    slide.content
+      .filter((text) => text.trim())
+      .map((text) => text.split("\n").filter((p) => p.trim()))
+  );
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
@@ -80,14 +93,13 @@ export default function MessagePreview({
       whileInView="show"
       viewport={{ amount: 0.6, once: false }}
     >
-      <GridContainer cover={cover} cols={12} rows={2}>
-        {/* Título — mantém exatamente sua config */}
+      <GridContainer cols={12} rows={2} textMiddle={false}>
 
-        <div className="mt-16 flex h-full items-center col-span-12">
+        <div className="col-span-12">
           <motion.h2
             variants={itemFadeUp}
             initial={false}
-            className="text-[#C6C4C4] md:wrap-break-word md:hyphens-auto text-2xl leading-[120%] md:text-lg-text md:leading-lg-text text-left"
+            className="text-basic-gray-02 md:wrap-break-word md:hyphens-auto text-6xl leading-[100%] md:text-lg-text md:leading-lg-text text-left"
           >
             {title}
           </motion.h2>
@@ -96,7 +108,7 @@ export default function MessagePreview({
         {/* Desktop: Grid normal */}
 
         {/* Item 1 */}
-        <div className="hidden lg:block col-start-3 col-span-2">
+        {/* <div className="hidden lg:block col-start-3 col-span-2">
           <motion.div
             variants={itemFadeUp}
             className="flex flex-col gap-10 items-start w-full"
@@ -115,13 +127,13 @@ export default function MessagePreview({
               className="text-[#C6C4C4] whitespace-pre-line text-[clamp(0.75rem,0.80vw,1.125rem)]"
               style={{ lineHeight: 1.6 }}
             >
-              {items[0]?.text}
+              {items[0]}
             </p>
           </motion.div>
-        </div>
+        </div> */}
 
         {/* Item 2 */}
-        <div className="hidden lg:block col-start-6 col-span-2">
+        {/* <div className="hidden lg:block col-start-6 col-span-2">
           <motion.div
             variants={itemFadeUp}
             className="flex flex-col gap-10 items-start w-full"
@@ -139,13 +151,13 @@ export default function MessagePreview({
               className="text-[#C6C4C4] whitespace-pre-line text-[clamp(0.75rem,0.80vw,1.125rem)]"
               style={{ lineHeight: 1.6 }}
             >
-              {items[1]?.text}
+              {items[1]}
             </p>
           </motion.div>
-        </div>
+        </div> */}
 
         {/* Item 3 */}
-        <div className="hidden lg:block col-start-9 col-span-2">
+        {/* <div className="hidden lg:block col-start-9 col-span-2">
           <motion.div
             variants={itemFadeUp}
             className="flex flex-col gap-10 items-start w-full"
@@ -163,25 +175,25 @@ export default function MessagePreview({
               className="text-[#C6C4C4] whitespace-pre-line text-[clamp(0.75rem,0.80vw,1.125rem)]"
               style={{ lineHeight: 1.6 }}
             >
-              {items[2]?.text}
+              {items[2]}
             </p>
           </motion.div>
-        </div>
+        </div> */}
 
         {/* Mobile/Tablet: Carousel */}
-        <div className="lg:hidden col-span-12 row-start-2 flex flex-col items-center h-full mt-14">
+        <div className="lg:hidden col-span-12 row-start-2 flex flex-col items-center justify-center mb-4 h-full">
           {/* Scroll container */}
           <div
             ref={scrollRef}
             className="w-full flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {items.map((item, idx) => (
+            {items.map((paragraphs, idx) => (
               <div
                 key={idx}
                 className="shrink-0 w-full snap-center px-18 flex flex-col items-start"
               >
-                <div className="w-full flex items-center justify-start mb-4">
+                {/* <div className="w-full flex items-center justify-start mb-4">
                   <Image
                     src={item.logo}
                     alt={`logo-${idx + 1}`}
@@ -191,16 +203,22 @@ export default function MessagePreview({
                     className="w-auto h-auto"
                     priority={idx === 0}
                   />
+                </div> */}
+                <div className="space-y-2 w-full">
+                  {paragraphs.map((paragraph: string, pIdx: number) => (
+                    <p
+                      key={pIdx}
+                      className="text-[#737373] text-rp-text leading-rp-text mr-14"
+                      dangerouslySetInnerHTML={{ __html: paragraph }}
+                    />
+                  ))}
                 </div>
-                <p className="text-[#737373] text-sm w-full text-justify hyphens-auto leading-sm-text">
-                  {item.text}
-                </p>
               </div>
             ))}
           </div>
 
           {/* Indicadores em retângulos */}
-          <div className="flex gap-2 mt-8">
+          <div className="flex gap-2 mt-4">
             {items.map((_, idx) => (
               <button
                 key={idx}
@@ -212,10 +230,10 @@ export default function MessagePreview({
                     });
                   }
                 }}
-                className={`h-1 rounded-sm transition-all duration-300 ${
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
                   idx === currentIndex
-                    ? "bg-basic-off-white w-6"
-                    : "bg-basic-gray-02 w-6"
+                    ? "bg-basic-off-white"
+                    : "bg-basic-gray-02"
                 }`}
                 aria-label={`Ir para item ${idx + 1}`}
               />

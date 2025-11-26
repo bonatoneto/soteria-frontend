@@ -287,7 +287,7 @@ export default function ClientsHorizontal({
 
             <GridItem
               className="mb-3.5 items-center justify-end
-      col-start-10 row-start-1 col-span-13
+      col-start-9 row-start-1 col-span-12
       md:col-start-10
       lg:col-start-10 lg:col-span-8
       xl:col-start-9 xl:col-span-3 xl:justify-start"
@@ -301,7 +301,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-rp-text leading-[120%]"
+                    className="text-rp-text leading-rp-text whitespace-nowrap text-end"
                   >
                     {current?.segment}
                   </motion.h3>
@@ -326,7 +326,7 @@ export default function ClientsHorizontal({
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-rp-text leading-[120%] mb-10"
+                      className="text-rp-text leading-rp-text mb-10"
                     >
                       <p className="m-0">
                         A Gazin enfrentava um problema crítico: carrinhos
@@ -362,7 +362,7 @@ export default function ClientsHorizontal({
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[clamp(0.80rem,1vw,1.125rem)] leading-relaxed mb-10"
+                      className="text-rp-text leading-rp-text mb-10"
                     >
                       <p className="m-0">
                         O Grupo Angelus, referência em assistência familiar
@@ -401,7 +401,7 @@ export default function ClientsHorizontal({
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-[0.938vw] leading-[120%] mb-10"
+                      className="text-rp-text leading-rp-textmb-10"
                     >
                       {current?.description}
                     </motion.p>

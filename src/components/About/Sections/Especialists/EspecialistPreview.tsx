@@ -174,26 +174,33 @@ export default function EspecialistPreview({
           </div>
         </div>
       </GridItem>
-      <ViewInline
-        label="Linkedin"
+      <GridItem
+        rowStart={1}
+        rowEnd={1}
+        colStart={1}
+        colEnd={13}
         className="col-span-13 col-start-1 row-start-1 row-end-2 relative overflow-hidden h-full lg:col-start-8! lg:row-end-3! lg:mb-18 -mr-4 md:-mr-12"
       >
-        <motion.div variants={itemFadeUp} className="h-full w-full">
-          <Link
-            href={linkLinkedin || ""}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src={cover}
-              alt={title}
-              fill
-              className="object-cover object-top h-full w-full max-w-[830px] max-h-[1016px]"
-              priority
-            />
-          </Link>
-        </motion.div>
-      </ViewInline>
+        <ViewInline label="Linkedin" className="w-full h-full">
+          <motion.div variants={itemFadeUp} className="w-full h-full">
+            <Link
+              href={linkLinkedin || ""}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full h-full mt-18"
+            >
+              <Image
+                src={cover}
+                alt={title}
+                width={830}
+                height={1016}
+                className="object-cover object-top h-full w-full"
+                priority
+              />
+            </Link>
+          </motion.div>
+        </ViewInline>
+      </GridItem>
     </GridContainer>
   );
 }

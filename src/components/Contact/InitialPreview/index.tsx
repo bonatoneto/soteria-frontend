@@ -82,7 +82,7 @@ export default function ContactUs({
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/contato", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

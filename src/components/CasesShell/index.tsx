@@ -66,7 +66,7 @@ export default function CasesShell({
               topLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase"
+                  className="tracking-wide lowercase whitespace-nowrap"
                 >
                   {topLabel}
                 </motion.span>
@@ -74,7 +74,7 @@ export default function CasesShell({
               middleLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase"
+                  className="tracking-wide lowercase whitespace-nowrap"
                 >
                   {middleLabel}
                 </motion.span>
@@ -82,7 +82,7 @@ export default function CasesShell({
               bottomLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase"
+                  className="tracking-wide lowercase whitespace-nowrap"
                 >
                   {bottomLabel}
                 </motion.span>

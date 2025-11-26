@@ -12,7 +12,7 @@ export default function Testimonials() {
   const currentTestimonial = MOCK_TESTIMONIALS[currentIndex];
 
   const handleNext = () => {
-    setDirection(-1); // Moving forward (left animation)
+    setDirection(1); // Moving forward (left animation)
     setCurrentIndex((prev) => {
       const newIndex = (prev + 1) % MOCK_TESTIMONIALS.length;
       return newIndex;
@@ -20,7 +20,7 @@ export default function Testimonials() {
   };
 
   const handlePrevious = () => {
-    setDirection(1); // Moving backward (right animation)
+    setDirection(-1); // Moving backward (right animation)
     setCurrentIndex((prev) => {
       const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
       return newIndex;
@@ -76,14 +76,28 @@ export default function Testimonials() {
               lg:col-start-2 lg:col-span-6
               xl:col-start-3 xl:col-span-4 mb-6"
           >
-            <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm">
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
+            <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm overflow-hidden relative">
+              <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                 <motion.div
                   key={currentIndex}
                   custom={direction}
-                  initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction > 0 ? -100 : 100 }}
+                  variants={{
+                    enter: (direction: number) => ({
+                      x: direction > 0 ? "-100%" : "100%",
+                      opacity: 0,
+                    }),
+                    center: {
+                      x: 0,
+                      opacity: 1,
+                    },
+                    exit: (direction: number) => ({
+                      x: direction > 0 ? "100%" : "-100%",
+                      opacity: 0,
+                    }),
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                   className="flex flex-col gap-6"
                 >

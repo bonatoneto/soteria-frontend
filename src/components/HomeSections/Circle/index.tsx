@@ -38,7 +38,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
   const PROGRESS_EPSILON = 0.02;
 
   // 🔄 THRESHOLDS para marcadores
-  const DIAGNOSTIC_THRESHOLD = 0.00; // Aparece logo no início (topo)
+  const DIAGNOSTIC_THRESHOLD = 0.0; // Aparece logo no início (topo)
   const TRANSFORMATION_THRESHOLD = 0.31; // Aparece no lado direito
   const MEASUREMENT_THRESHOLD = 0.69; // Aparece quando completa o círculo
   const CIRCLE_VIRTUOUS = 0.73;
@@ -100,7 +100,14 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     });
 
     return () => unsubscribe();
-  }, [currentProgress, canLeaveSection, DIAGNOSTIC_THRESHOLD, TRANSFORMATION_THRESHOLD, MEASUREMENT_THRESHOLD, CIRCLE_VIRTUOUS]);
+  }, [
+    currentProgress,
+    canLeaveSection,
+    DIAGNOSTIC_THRESHOLD,
+    TRANSFORMATION_THRESHOLD,
+    MEASUREMENT_THRESHOLD,
+    CIRCLE_VIRTUOUS,
+  ]);
 
   // 🌐 Fala com o FullpageScroller: bloquear / desbloquear globalmente
   useEffect(() => {
@@ -409,7 +416,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     const updateSize = () => {
       const width = window.innerWidth;
       setWindowWidth(width);
-      
+
       if (width < 640) {
         setBaseSize(13);
       } else if (width < 768) {
@@ -433,19 +440,19 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
 
   const circleSize = useTransform(smoothProgress, (p) => {
     // Base growth factor
-    const baseGrowthFactor = windowWidth >= 1536 ? 1.55 : 42 / 36;
-    
+    const baseGrowthFactor = windowWidth >= 1536 ? 1.1 : 1.05;
+
     // Calculate size with continuous growth
     // Instead of multiplying by p at the end, we apply growth throughout
-    const baseSize_at_p = baseSize + (baseSize * (baseGrowthFactor - 1)) * p;
-    
+    const baseSize_at_p = baseSize + baseSize * (baseGrowthFactor - 1) * p;
+
     // Add extra accelerated growth in the final 10%
     if (p >= 0.9) {
       const finalProgress = (p - 0.9) / 0.1; // 0 to 1 in the final 10%
-      const extraGrowth = baseSize * 0.3 * finalProgress; // Extra 30% of base size
+      const extraGrowth = baseSize * 0.02 * finalProgress; // Extra 2% of base size
       return `${baseSize_at_p + extraGrowth}rem`;
     }
-    
+
     return `${baseSize_at_p}rem`;
   });
 
@@ -564,11 +571,11 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                     <defs>
                       <path
                         id="circlePath"
-                        d="M 5,25 A 35,35 0 0,1 28,5"
+                        d="M 5,25 A 35,31 0 0,1 28,5"
                         fill="none"
                       />
                     </defs>
-                    
+
                     <AnimatePresence>
                       {showCircleVirtuous && (
                         <motion.text
@@ -585,7 +592,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                           fontWeight="normal"
                         >
                           <textPath href="#circlePath" startOffset="0%">
-                            Círculo Virtuoso
+                            Ciclo Virtuoso
                           </textPath>
                         </motion.text>
                       )}

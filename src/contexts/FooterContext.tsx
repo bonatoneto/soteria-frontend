@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useState } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 interface FooterContextType {
   isFooterVisible: boolean;
@@ -17,6 +18,12 @@ export function FooterProvider({ children }: { children: ReactNode }) {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollToTopHandler, setScrollToTopHandler] = useState<(() => void) | null>(() => null);
+  const pathname = usePathname();
+
+  // Reseta o showBackToTop quando mudar de rota
+  useEffect(() => {
+    setShowBackToTop(false);
+  }, [pathname]);
 
   const updateScrollToTopHandler = (handler: (() => void) | null) => {
     setScrollToTopHandler(() => handler);

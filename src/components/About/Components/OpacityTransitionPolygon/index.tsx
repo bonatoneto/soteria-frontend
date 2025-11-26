@@ -52,35 +52,28 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         return;
       }
 
-      if (isTransitioning.current) {
-        e.preventDefault();
-        e.stopPropagation();
+      const currentIndex = currentIndexRef.current;
+      const atFirst = currentIndex === 0;
+      const touchCurrentY = e.touches[0].clientY;
+      const deltaY = touchStartY - touchCurrentY;
+
+      // Se está no primeiro e tenta voltar (swipe para baixo), permite
+      if (atFirst && deltaY < -30) {
         return;
       }
 
-      // Verifica se está no primeiro step e está tentando voltar
-      const currentIndex = currentIndexRef.current;
-      const atFirst = currentIndex === 0;
-
-      if (atFirst && touchStartY > 0) {
-        const currentY = e.touches[0].clientY;
-        const deltaY = touchStartY - currentY;
-
-        // deltaY negativo = swipe para baixo (voltar)
-        // Se está no primeiro e tenta voltar (swipe para baixo), não previne
-        if (deltaY < -30) {
-          return;
-        }
-      }
-
-      // Para todos os outros casos, previne o scroll
+      // Para todos os outros casos durante a transição ou navegação interna, previne
       e.preventDefault();
       e.stopPropagation();
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
       if (hasCompletedOnce) return;
-      if (isTransitioning.current) return;
+      if (isTransitioning.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
 
       const touchEndY = e.changedTouches[0].clientY;
       const deltaY = touchStartY - touchEndY;
@@ -91,7 +84,11 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         Math.abs(deltaY) > touchThreshold ||
         (Math.abs(deltaY) > 30 && touchDuration < 300);
 
-      if (!isValidSwipe) return;
+      if (!isValidSwipe) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
 
       const currentIndex = currentIndexRef.current;
       const atFirst = currentIndex === 0;
@@ -108,20 +105,27 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         return;
       }
 
-      // Se está no último e tenta avançar, não faz nada (mantém bloqueado)
+      // Se está no último e tenta avançar, completa e desbloqueia
       if (atLast && direction > 0) {
         e.preventDefault();
         e.stopPropagation();
+        setHasCompletedOnce(true);
+        unblockFullpageScroll();
         return;
       }
 
       const nextIndex = currentIndex + direction;
 
-      if (nextIndex < 0 || nextIndex >= children.length) return;
+      if (nextIndex < 0 || nextIndex >= children.length) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
 
       e.preventDefault();
       e.stopPropagation();
       isTransitioning.current = true;
+      blockFullpageScroll();
       performTransition(nextIndex);
     };
 
@@ -153,8 +157,10 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         return;
       }
 
-      // Se está no último e tenta avançar, não faz nada (mas mantém bloqueado)
+      // Se está no último e tenta avançar, completa e desbloqueia
       if (atLast && direction > 0) {
+        setHasCompletedOnce(true);
+        unblockFullpageScroll();
         return;
       }
 
@@ -305,7 +311,7 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         height: "100dvh",
         overflow: "hidden",
         pointerEvents: "auto",
-        touchAction: hasCompletedOnce ? "pan-y" : "none",
+        touchAction: hasCompletedOnce ? "auto" : "none",
         WebkitOverflowScrolling: "touch",
       }}
     >

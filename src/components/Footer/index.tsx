@@ -1,12 +1,12 @@
 "use client";
 
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import { useFooter } from "@/contexts/FooterContext";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import AnimatedSvgLogo from "../AnimatedSvgLogo";
-import GridContainer, { GridItem } from "@/components/GridContainer";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import AnimatedSvgLogo from "../AnimatedSvgLogo";
 
 interface FooterProps {
   showBackToTop?: boolean;
@@ -26,13 +26,13 @@ export default function Footer({
     e.preventDefault();
 
     // Se já estamos na página de contato, apenas atualiza o hash e dispara evento
-    if (pathname === '/contact') {
-      window.location.hash = 'form';
+    if (pathname === "/contato") {
+      window.location.hash = "form";
       // Dispara evento customizado para a página detectar
-      window.dispatchEvent(new CustomEvent('navigate-to-form'));
+      window.dispatchEvent(new CustomEvent("navigate-to-form"));
     } else {
       // Se estamos em outra página, navega normalmente
-      router.push('/contact#form');
+      router.push("/contato#form");
     }
   };
 
@@ -67,15 +67,16 @@ export default function Footer({
         >
           <div className="flex flex-col gap-2 items-start justify-center h-full">
             <h3 className="text-4xl md:text-[4.167vw] leading-[100%] xl:leading-lg-text md:pr-10">
-              Let’s orchestrate<br /> the change together
+              Let’s orchestrate
+              <br /> the change together
             </h3>
             <div>
               <Link
                 className="flex items-center gap-4 py-2 text-rp-text"
-                href="/contact#form"
+                href="/contato#form"
                 onClick={handleContactClick}
               >
-                lets&apos;s get started
+                let&apos;s get started
                 <Image
                   src="/assets/icons/top-right-arrow.svg"
                   alt="Get Started"
@@ -100,33 +101,33 @@ export default function Footer({
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-2">
                   <li>
-                    <a
+                    <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="/cases"
                     >
                       cases
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/about"
+                      href="/quem-somos"
                     >
                       quem somos
-                    </a>
+                    </Link>
                   </li>
-                  <li>
+                  {/* <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/contact"
+                      href="/contato"
                     >
                       trabalhe conosco
                     </a>
-                  </li>
+                  </li> */}
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/contact"
+                      href="/contato"
                     >
                       contato
                     </a>
@@ -135,7 +136,9 @@ export default function Footer({
               </div>
               <a
                 className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
-                href="#"
+                href="/Soteria - Política de Dados.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 política de privacidade
               </a>
@@ -147,7 +150,9 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="https://www.linkedin.com/company/soteriaconsulting/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       linkedin
                     </a>
@@ -155,19 +160,16 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="https://www.instagram.com/soteria.consulting"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       instagram
                     </a>
                   </li>
                 </ul>
               </div>
-              <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
-                href="#"
-              >
-                curitiba, brasil
-              </a>
+              <span className="whitespace-nowrap">curitiba, brasil</span>
             </div>
           </div>
         </GridItem>
@@ -195,23 +197,23 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/about"
+                      href="/quem-somos"
                     >
                       quem somos
                     </a>
                   </li>
-                  <li>
+                  {/* <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/contact"
+                      href="/contato"
                     >
                       trabalhe conosco
                     </a>
-                  </li>
+                  </li> */}
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="/contact"
+                      href="/contato"
                     >
                       contato
                     </a>
@@ -220,7 +222,9 @@ export default function Footer({
               </div>
               <a
                 className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
-                href="#"
+                href="/Soteria - Política de Dados.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 política de privacidade
               </a>
@@ -232,7 +236,9 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="https://www.linkedin.com/company/soteriaconsulting/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       linkedin
                     </a>
@@ -240,19 +246,16 @@ export default function Footer({
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="#"
+                      href="https://www.instagram.com/soteria.consulting"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       instagram
                     </a>
                   </li>
                 </ul>
               </div>
-              <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
-                href="#"
-              >
-                curitiba, brasil
-              </a>
+              <span>curitiba, brasil</span>
             </div>
           </div>
         </GridItem>
@@ -265,10 +268,7 @@ export default function Footer({
           colEnd={12}
           className="relative pointer-events-none flex items-end justify-center self-end md:self-auto overflow-visible"
         >
-          <AnimatedSvgLogo
-            className="w-full relative mb-12"
-            delay={1000}
-          />
+          <AnimatedSvgLogo className="w-full relative mb-12" delay={1000} />
         </GridItem>
       </GridContainer>
     </div>

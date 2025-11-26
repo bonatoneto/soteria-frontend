@@ -13,8 +13,8 @@ import AnimatedSvgLogo from "../AnimatedSvgLogo";
 const menuItems = [
   { text: "Home", link: "/" },
   { text: "Cases", link: "/cases" },
-  { text: "Quem somos", link: "/about" },
-  { text: "Contato", link: "/contact" },
+  { text: "Quem somos", link: "/quem-somos" },
+  { text: "Contato", link: "/contato" },
 ];
 
 export default function AnimatedMenu() {

@@ -112,6 +112,7 @@ export const CASES_PREVIEW = [
   {
     uid: "gazin",
     title: "Gazin",
+    category: "Varejo",
     description:
       "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que acompanhasse a velocidade do comércio eletrônico. Em 20 dias, a Soteria orquestrou uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que gerou 23,7% de crescimento nas vendas da Black Friday 2024 — 2,2x acima da média do e-commerce brasileiro.",
     cover:
@@ -120,6 +121,7 @@ export const CASES_PREVIEW = [
   {
     uid: "angelus",
     title: "Angelus",
+    category: "Assistência familiar",
     description:
       "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, se deparava com dados fragmentados entre vendas e atendimento, dificultando o alinhamento entre áreas e restringindo a capacidade de antecipar oportunidades. A Soteria conduziu um projeto de transformação digital com mentoria executiva, redesenho de processos e implementação do ecossistema Salesforce, gerando um aumento de 32% nas vendas digitais, 13% na retenção de clientes nos primeiros 6 meses, e inteligência estratégica em todo o ciclo de relacionamento.",
     cover:
@@ -128,6 +130,7 @@ export const CASES_PREVIEW = [
   {
     uid: "apet",
     title: "APet",
+    category: "Planos de saúde para pets",
     description:
       "A APet, pioneira em planos de saúde para pets desde 2014, precisava consolidar uma base digital robusta para sustentar a expansão, mas operava com limitações críticas: ausência de arquitetura de sistemas, processos manuais e falta de governança tecnológica. A Soteria desenvolveu uma arquitetura proprietária no-code e fluxos automatizados para vendas e atendimento, permitindo à APet migrar para um modelo ágil e conectado e consolidar a posição de referência tecnológica no setor.",
     cover:
@@ -136,6 +139,7 @@ export const CASES_PREVIEW = [
   {
     uid: "fibrafort",
     title: "Fibrafort",
+    category: "indústria náutica",
     description:
       "A Fibrafort, uma das maiores fabricantes de embarcações de luxo do Brasil, reconhecia a necessidade de investir em CRM, mas carecia de maturidade organizacional e processual. A Soteria conduziu um diagnóstico profundo envolvendo executivos, colaboradores e concessionários para mapear requisitos estratégicos, estruturais e tecnológicos, criando uma base robusta que superou expectativas e preparou o caminho para a transformação digital do negócio.",
     cover:
@@ -144,6 +148,7 @@ export const CASES_PREVIEW = [
   {
     uid: "BM2",
     title: "BM2",
+    category: "Assistência familiar",
     description:
       "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
     cover:
@@ -152,6 +157,7 @@ export const CASES_PREVIEW = [
   {
     uid: "china-gate",
     title: "China Gate",
+    category: "importação",
     description:
       "A China Gate, referência nacional em educação e serviços de importação B2B/B2C da China para o Brasil, buscava previsibilidade comercial, menos retrabalho e visão do lead ao recebimento. A jornada se quebrava entre Marketing, Comercial, CX e Financeiro, multiplicando fricções operacionais e atrasando o faturamento. A Soteria liderou a transformação com CRM orquestrado, automações por estágio e integrações financeiras, padronizando processos, acelerando o ciclo de receita e estabelecendo governança de dados em tempo real. ",
     cover:
@@ -160,6 +166,7 @@ export const CASES_PREVIEW = [
   {
     uid: "reviver",
     title: "Reviver",
+    category: "assistência familiar",
     description:
       "A Reviver, referência em assistência familiar no Rio de Janeiro, enfrentava uma forte pressão regulatória: digitalizar mais de 100 mil registros manuais de jazigos e migrar para o novo Livro Digital. A Soteria transformou esse desafio em oportunidade, desenvolvendo uma solução integrada ao Salesforce que automatizava novos registros e eliminava tarefas manuais. Com Marketing Cloud e WhatsApp integrados, campanhas personalizadas passaram a ser enviadas automaticamente, elevando o engajamento, a eficiência e a conformidade.",
     cover:
@@ -168,6 +175,7 @@ export const CASES_PREVIEW = [
   {
     uid: "yoshii",
     title: "A.Yoshii",
+    category: "Incorporação imobiliária",
     description:
       "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento com clientes via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro de relacionamento.",
     cover:
@@ -359,7 +367,7 @@ export const CASES = [
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/apet/Soteria---Case-4-Apet-03.png",
     },
     result: {
-      title: "O resultado:<br />liderança tecnológica<br />no setor pet",
+      title: "O resultado:<br />liderança<br />tecnológica no<br />setor pet",
       text: "Automatizamos 100% dos processos críticos, liberando a equipe para focar em aspectos estratégicos e no relacionamento com o cliente. O sistema proprietário desenvolvido traz funcionalidades ajustadas à realidade da APet, além de recursos que soluções genéricas não atendem.<br /><br />A transformação digital reposicionou a empresa como referência tecnológica no segmento. Com uma arquitetura flexível, a APet passou a se adaptar rapidamente a mudanças regulatórias e novas demandas do mercado, mantendo-se sempre à frente da concorrência.",
       coverImage:
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/apet/Soteria---Case-4-Apet-04.png",
@@ -407,7 +415,7 @@ export const CASES = [
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/fibrafort/Soteria---Case-5-Fibrafort-03.png",
     },
     result: {
-      title: "O resultado: preparação estratégica para<br />a transformação",
+      title: "O resultado: preparação<br />estratégica para<br />a transformação",
       text: "O diagnóstico trouxe clareza total sobre os requisitos para a implementação bem-sucedida de CRM, com a liderança validando a profundidade analítica e o valor estratégico das recomendações.<br /><br />A base sólida estabelecida garantiu a fundação adequada para futuros investimentos tecnológicos. A Fibrafort agora possui um roadmap claro para a evolução organizacional e tecnológica, evitando investimentos prematuros ou mal direcionados.",
       coverImage:
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/fibrafort/Soteria---Case-5-Fibrafort-04.png",

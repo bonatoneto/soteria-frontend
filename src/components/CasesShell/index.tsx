@@ -1,9 +1,9 @@
 // components/CasesShell.tsx
 "use client";
 
-import { DividersProvider } from "@/contexts/DividersContext";
 import DividersLayout from "@/components/DividersLayout";
-import { motion, cubicBezier } from "framer-motion";
+import { DividersProvider } from "@/contexts/DividersContext";
+import { cubicBezier, motion } from "framer-motion";
 import React from "react";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -12,7 +12,7 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.06, ease: easeExpo },
+    transition: { staggerChildren: 0.08, delayChildren: 0.5, ease: easeExpo },
   },
 };
 

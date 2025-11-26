@@ -2,8 +2,8 @@
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import { MOCK_TESTIMONIALS } from "@/mock";
-import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import { AnimatePresence, cubicBezier, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 export default function Testimonials() {
@@ -25,6 +25,25 @@ export default function Testimonials() {
       const newIndex = prev === 0 ? MOCK_TESTIMONIALS.length - 1 : prev - 1;
       return newIndex;
     });
+  };
+
+  const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
+
+  const slide = {
+    initial: (direction: 1 | -1) => ({
+      opacity: 0,
+      x: direction > 0 ? "20%" : "-20%",
+    }),
+    animate: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: easeExpo },
+    },
+    exit: (direction: 1 | -1) => ({
+      opacity: 0,
+      x: direction > 0 ? "-20%" : "20%",
+      transition: { duration: 0.4, ease: easeExpo },
+    }),
   };
 
   return (
@@ -74,59 +93,63 @@ export default function Testimonials() {
               col-start-1 row-start-2 col-span-8
               md:col-start-1
               lg:col-start-2 lg:col-span-6
-              xl:col-start-3 xl:col-span-4 mb-6"
+              xl:col-start-3 xl:col-span-4 top-0"
           >
-            <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm">
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <motion.div
-                  key={currentIndex}
-                  custom={direction}
-                  initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction > 0 ? -100 : 100 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="flex flex-col gap-6"
-                >
-                  <p className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg" dangerouslySetInnerHTML={{ __html: currentTestimonial.text}}>
-                  </p>
-                  <h4 className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg">
-                    {currentTestimonial.author}, {currentTestimonial.role}
-                  </h4>
-                </motion.div>
-              </AnimatePresence>
+            <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm w-full h-full flex items-center">
+              <div className="h-full flex max-h-52 w-full">
+                <AnimatePresence custom={direction} mode="wait">
+                  <motion.div
+                    key={currentIndex}
+                    custom={direction}
+                    variants={slide}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    className="flex flex-col gap-6 w-full"
+                  >
+                    <p
+                      className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg"
+                      dangerouslySetInnerHTML={{
+                        __html: currentTestimonial.text,
+                      }}
+                    ></p>
+                    <h4 className="text-rp-text leading-rp-text text-[#737373] drop-shadow-lg">
+                      {currentTestimonial.author}, {currentTestimonial.role}
+                    </h4>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </GridItem>
 
           <GridItem
             className="row-start-2 col-span-12 col-start-10 flex h-full items-end mb-10 relative z-40
-    lg:col-start-7 lg:col-span-1" // ✅ No desktop volta para col 7
+    lg:col-start-7 lg:col-span-1"
           >
-            <div className="flex items-center gap-4 rounded-lg p-2 sm:p-3 mb-4">
+            <div className="flex items-center gap-3 rounded-lg p-2 sm:p-3 mb-4">
               <button
                 onClick={handlePrevious}
+                disabled={currentIndex === 0}
                 aria-label="Depoimento anterior"
-                className="relative z-50"
+                className={`transition-colors ${
+                  currentIndex === 0
+                    ? "text-basic-gray-01"
+                    : "text-basic-gray-02 hover:text-basic-off-white"
+                }`}
               >
-                <Image
-                  className="text-basic-off-white cursor-pointer w-8 h-8 sm:w-7 sm:h-7 lg:w-7 lg:h-7 xl:w-7 xl:h-7 2xl:w-7 2xl:h-7"
-                  src="/assets/icons/LeftArrow.svg"
-                  alt="icone de seta direcionada pra esquerda destinada a voltar depoimentos"
-                  height={80}
-                  width={80}
-                />
+                <ArrowLeft className="w-8 h-8" strokeWidth={1} />
               </button>
               <button
                 onClick={handleNext}
+                disabled={currentIndex === MOCK_TESTIMONIALS.length - 1}
                 aria-label="Próximo depoimento"
-                className="relative z-50"
+                className={`transition-colors ${
+                  currentIndex === MOCK_TESTIMONIALS.length - 1
+                    ? "text-basic-gray-01"
+                    : "text-basic-gray-02 hover:text-basic-off-white"
+                }`}
               >
-                <Image
-                  className="text-[#737373] cursor-pointer w-7 h-7 sm:w-7 sm:h-7 lg:w-7 lg:h-7 xl:w-7 xl:h-7 2xl:w-7 2xl:h-7"
-                  src="/assets/icons/ArrowRight.svg"
-                  alt="icone de seta direcionada pra direita destinada a avançar depoimentos"
-                  height={80}
-                  width={80}
-                />
+                <ArrowRight className="w-8 h-8" strokeWidth={1} />
               </button>
             </div>
           </GridItem>

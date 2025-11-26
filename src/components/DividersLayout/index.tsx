@@ -1,3 +1,4 @@
+"use client";
 import { useDividers } from "@/contexts/DividersContext";
 import { cubicBezier, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
@@ -232,9 +233,9 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         animate="show"
         style={{
           color: currentLabelColor,
-          top: "calc(50% + 10px)",
+          top: "calc(50% + 0px)",
           left: `${spacing}px`,
-          transform: "translateY(-50%)", // CSS transform
+          transform: "translateY(-50%)",
         }}
         transition={{ duration: 0.9, ease: easeExpo, delay: 1.3 }}
       >

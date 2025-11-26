@@ -12,11 +12,12 @@ import Footer from "@/components/Footer";
 import FullpageScroller from "@/components/FullpageScroller";
 import AnimatedMenu from "@/components/Menu";
 import NumbersCase from "@/components/NumbersCase";
+import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import Section from "@/components/Section";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { useIsMobile } from "@/hooks";
-import { CASES } from "@/mock";
+import { CASES, CASES_PREVIEW } from "@/mock";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -52,6 +53,9 @@ export default function CasePage() {
   const resultSection = caseData?.result;
   const highlightsSection = caseData?.highlights;
   const keyMomentsSection = caseData?.keyMoments;
+
+  // Encontra o índice do case atual
+  const caseIndex = CASES.findIndex((c) => c.uid === id);
 
   const slides = [
     <Section variant="secondary" key="about">
@@ -153,9 +157,18 @@ export default function CasePage() {
       <AnimatedMenu />
       <CasesShell
         activeIndex={activeIndex}
-        topLabel="think"
-        middleLabel="build"
-        bottomLabel="scale"
+        topLabel={caseData?.about?.title || ""}
+        middleLabel={caseData?.category || ""}
+        bottomLabel={
+          caseIndex >= 0 ? (
+            <AnimatedIndex
+              value={caseIndex + 1}
+              total={CASES_PREVIEW.length}
+            />
+          ) : (
+            ""
+          )
+        }
       >
         <FullpageScroller
           activeIndex={activeIndex}

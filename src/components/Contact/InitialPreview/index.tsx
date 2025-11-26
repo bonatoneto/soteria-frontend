@@ -1,14 +1,13 @@
 "use client";
 
-import { useRef, useCallback } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import { motion } from "framer-motion";
-import { cubicBezier } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { cubicBezier, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
+import { useCallback, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
@@ -68,6 +67,7 @@ export default function ContactUs({
   uid,
 }: CasePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const {
     register,
@@ -81,8 +81,25 @@ export default function ContactUs({
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    console.log("Form data:", data);
-    // Aqui você pode adicionar a lógica de envio do formulário
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("Erro ao enviar:", errorData);
+        return;
+      }
+
+      setIsSubmitted(true);
+    } catch (error) {
+      console.error("Erro ao enviar formulário:", error);
+    }
   };
 
   const handleTextareaInput = useCallback(
@@ -92,6 +109,30 @@ export default function ContactUs({
       const lineHeight = parseInt(getComputedStyle(textarea).lineHeight) || 24;
       const maxHeight = lineHeight * 3;
       textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
+    },
+    []
+  );
+
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const input = e.target;
+      const value = input.value;
+      const placeholder = input.placeholder;
+
+      // Cria um elemento temporário para medir o texto
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (context) {
+        const computedStyle = window.getComputedStyle(input);
+        context.font = computedStyle.font;
+
+        // Mede o texto atual ou o placeholder
+        const text = value || placeholder;
+        const metrics = context.measureText(text);
+
+        // Define a largura com um pequeno padding
+        input.style.width = `${metrics.width + 4}px`;
+      }
     },
     []
   );
@@ -131,7 +172,7 @@ export default function ContactUs({
             {/* Primeira linha - Nome e Posição lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-1.5 md:mt-8"
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-1.5"
             >
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
@@ -141,8 +182,10 @@ export default function ContactUs({
                   type="text"
                   placeholder="seu nome"
                   size={8}
-                  {...register("name")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  {...register("name", {
+                    onChange: handleInputChange,
+                  })}
+                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.name
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -151,14 +194,17 @@ export default function ContactUs({
               </div>
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
-                  {" "}e eu sou
+                  {" "}
+                  e eu sou
                 </label>
                 <input
                   type="text"
                   placeholder="sua posição"
-                  size={11}
-                  {...register("position")}
-                  className={` bg-tansparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  size={12}
+                  {...register("position", {
+                    onChange: handleInputChange,
+                  })}
+                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.position
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -173,8 +219,10 @@ export default function ContactUs({
                   type="text"
                   placeholder="nome da empresa"
                   size={16}
-                  {...register("company")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  {...register("company", {
+                    onChange: handleInputChange,
+                  })}
+                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.company
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -217,22 +265,23 @@ export default function ContactUs({
                 <textarea
                   placeholder="breve descrição do seu projeto ou desafio"
                   rows={1}
-                  cols={42}
+                  cols={46}
                   {...register("description")}
                   onInput={handleTextareaInput}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 resize-none overflow-hidden ${
+                  className={`bg-transparent border-b outline-none text-xs mr-2 lg:text-2xl placeholder:text-basic-gray-01 resize-none overflow-hidden ${
                     errors.description
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
                   }`}
                 />
+                .
               </div>
             </motion.div>
 
             {/* Email e Telefone - lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-0 md:mt-8"
+              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-0"
             >
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
@@ -242,8 +291,10 @@ export default function ContactUs({
                   type="email"
                   placeholder="seu@email.com"
                   size={14}
-                  {...register("email")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  {...register("email", {
+                    onChange: handleInputChange,
+                  })}
+                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.email
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -259,36 +310,73 @@ export default function ContactUs({
                   type="tel"
                   placeholder="+55 (11) 99999-9999"
                   size={20}
-                  {...register("phone")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  {...register("phone", {
+                    onChange: handleInputChange,
+                  })}
+                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
                     errors.phone
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
                   }`}
                 />
+                .
               </div>
             </motion.div>
 
             {/* Botão Enviar */}
             <motion.div variants={itemFadeUp} className="flex mt-2 md:mt-4">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="flex justify-between gap-2 pl-2 items-center bg-[#C6C4C4] text-black text-xs lg:text-2xl hover:bg-neutral-100 transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                {isSubmitting ? "Enviando..." : "Enviar"}
-                <div className="md:w-12 h-6 w-6 md:h-12 bg-[#464646] flex items-center justify-center">
-                  <ArrowUpRight color="#C6C4C4" />
-                </div>
-              </button>
+              <div>
+                <button
+                  type="submit"
+                  className="flex items-center gap-2 py-2 text-rp-text leading-rp-text cursor-pointer"
+                  disabled={isSubmitting || isSubmitted}
+                >
+                  {isSubmitted
+                    ? "Enviado"
+                    : isSubmitting
+                    ? "Enviando..."
+                    : "Enviar"}
+                  {isSubmitted ? (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M11.149 20.57L2.28906 11.71L3.70905 10.29L10.849 17.43L20.1691 3.44L21.829 4.55L11.149 20.57Z"
+                        fill="#737373"
+                      />
+                    </svg>
+                  ) : (
+                    <Image
+                      src="/assets/icons/top-right-arrow.svg"
+                      alt="Get Started"
+                      width={12}
+                      height={12}
+                    />
+                  )}
+                </button>
+              </div>
             </motion.div>
 
             {/* Política de Privacidade */}
             <motion.p
               variants={itemFadeUp}
-              className="text-xs md:text-[clamp(0.7rem,1.667vh,1.667vh)] text-[#737373] mt-4"
+              className="text-xs md:text-rp-text leading-rp-text text-[#737373] mt-4"
             >
-              Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a <Link className="underline" href="">Política de Privacidade.</Link>
+              Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a{" "}
+              <Link
+                className="underline"
+                href="/Soteria - Política de Dados.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Política de Privacidade.
+              </Link>
             </motion.p>
           </form>
         </GridItem>

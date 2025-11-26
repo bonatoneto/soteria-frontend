@@ -7,10 +7,8 @@ import AnimatedMenu from "@/components/Menu";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 
-import CasesShell from "@/components/CasesShell";
 
 import Footer from "@/components/Footer";
-import Clients from "@/components/HomeSections/Clients";
 import Drivers from "@/components/HomeSections/Drivers";
 import Hero from "@/components/HomeSections/Hero";
 import ManifestSection from "@/components/HomeSections/ManifestSection";
@@ -19,15 +17,14 @@ import Testimonials from "@/components/HomeSections/Testimonials";
 import VideoSection from "@/components/HomeSections/Video";
 import Section from "@/components/Section";
 
-import Preloader from "@/components/HomePreloader";
 import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
-import Numbers from "@/components/Numbers";
 import Circle from "@/components/HomeSections/Circle";
 import DividersShell from "@/components/HomeSections/DividersShell";
 import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
+import Numbers from "@/components/Numbers";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -39,7 +36,7 @@ const containerStagger = {
       ease: easeExpo,
       duration: 1,
       staggerChildren: 0.09,
-      delayChildren: 0.12,
+      delayChildren: 0.5,
     },
   },
 };

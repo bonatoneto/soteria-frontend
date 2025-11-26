@@ -13,7 +13,7 @@ export default function ProblemSection({
         rowStart={1}
         colSpan={12}
         colStart={1}
-        className="lg:col-span-6! lg:col-end-7! md:h-full md:items-center md:flex relative md:top-6"
+        className="lg:col-span-6! lg:col-end-7! lg:h-full lg:items-center lg:flex relative lg:top-6"
       >
         <h2
           className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40"

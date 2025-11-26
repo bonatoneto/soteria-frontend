@@ -1,9 +1,9 @@
 // components/CasesShell.tsx
 "use client";
 
-import { DividersProvider } from "@/contexts/DividersContext";
 import DividersLayout from "@/components/DividersLayout";
-import { motion, cubicBezier } from "framer-motion";
+import { DividersProvider } from "@/contexts/DividersContext";
+import { cubicBezier, motion } from "framer-motion";
 import React from "react";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -12,7 +12,7 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.06, ease: easeExpo },
+    transition: { staggerChildren: 0.08, delayChildren: 0.5, ease: easeExpo },
   },
 };
 
@@ -55,7 +55,7 @@ export default function DividersShell({
   return (
     <DividersProvider>
       {/* 🔼 1) Elevar z-index para ficar acima do conteúdo */}
-      <div className="pointer-events-none fixed inset-0 z-[30] select-none">
+      <div className="pointer-events-none fixed inset-0 z-30 select-none">
         {/* 🔽 2) Garantir altura total para o wrapper das linhas */}
         <motion.div
           className="absolute inset-0 h-dvh w-screen"

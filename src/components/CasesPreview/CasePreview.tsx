@@ -20,9 +20,9 @@ const containerStagger = {
     opacity: 1,
     transition: {
       ease: easeExpo,
-      duration: 1,
-      staggerChildren: 0.09,
-      delayChildren: 0.05,
+      duration: 0.4,
+      staggerChildren: 0.05,
+      delayChildren: 0,
     },
   },
 };
@@ -35,7 +35,7 @@ const itemFadeUp = {
     filter: "blur(0px)",
     transition: {
       ease: easeExpo,
-      duration: 0.75,
+      duration: 0.4,
     },
   },
 };
@@ -59,6 +59,7 @@ export default function CasePreview({
               rows={2}
               textMiddle={false}
               coverType="image"
+              visible={hasPlayedIntro}
             >
               <motion.div
                 variants={containerStagger}
@@ -99,6 +100,7 @@ export default function CasePreview({
             textMiddle={false}
             coverOpacity={0.6}
             coverType="image"
+            visible={hasPlayedIntro}
           >
             <motion.div
               variants={containerStagger}

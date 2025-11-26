@@ -11,9 +11,9 @@ export const containerStagger = {
     opacity: 1,
     transition: {
       ease: easeExpo,
-      duration: 1,
-      staggerChildren: 0.09,
-      delayChildren: 0.05,
+      duration: 0.4,
+      staggerChildren: 0.05,
+      delayChildren: 0,
     },
   },
 };
@@ -26,7 +26,7 @@ export const itemFadeUp = {
     filter: "blur(0px)",
     transition: {
       ease: easeExpo,
-      duration: 0.75,
+      duration: 0.4,
     },
   },
 };
@@ -46,7 +46,13 @@ export default function InitialPreview({
   const { hasPlayedIntro } = useDividers();
 
   return (
-    <GridContainer cover={cover} textMiddle={false} cols={12} rows={2}>
+    <GridContainer
+      cover={cover}
+      textMiddle={false}
+      cols={12}
+      rows={2}
+      visible={hasPlayedIntro}
+    >
       <motion.div
         variants={containerStagger}
         initial="hidden"

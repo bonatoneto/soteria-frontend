@@ -69,7 +69,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
   useEffect(() => {
     const timer = setTimeout(() => {
       setHasPlayedIntro(true);
-    }, 2600);
+    }, 1300);
     return () => clearTimeout(timer);
   }, [setHasPlayedIntro]);
 

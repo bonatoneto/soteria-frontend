@@ -401,7 +401,7 @@ export default function ClientsHorizontal({
                       initial="enter"
                       animate="center"
                       exit="exit"
-                      className="text-rp-text leading-rp-textmb-10"
+                      className="text-rp-text leading-rp-text mb-10"
                     >
                       {current?.description}
                     </motion.p>

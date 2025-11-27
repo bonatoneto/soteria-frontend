@@ -2,25 +2,17 @@
 "use client";
 
 import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
-import AnimatedMenu from "@/components/Menu";
-import { MenuProvider } from "@/contexts/MenuContext";
-import FullpageScroller from "@/components/FullpageScroller";
 import CasesShell from "@/components/CasesShell";
+import FullpageScroller from "@/components/FullpageScroller";
+import AnimatedMenu from "@/components/Menu";
 import { useFooter } from "@/contexts/FooterContext";
-import { useState, useEffect, useRef } from "react";
-import EspecialistPreview from "@/components/About/Sections/Especialists/EspecialistPreview";
+import { MenuProvider } from "@/contexts/MenuContext";
+import { useEffect, useRef, useState } from "react";
 
-import dynamic from "next/dynamic";
-import MessagePreview from "@/components/About/Sections/Message/MessagePreview";
-import OpacityTransitionPolygon from "@/components/About/Components/OpacityTransitionPolygon";
-import TriangleStep from "@/components/About/Components/TriangleStep/TriangleStep";
-import ServicesPreview from "@/components/About/Sections/Services/ServicesPreview";
-import TechPreview from "@/components/About/Sections/Tech/TechPreview";
-import Footer from "@/components/Footer";
 import ContactUs from "@/components/Contact/InitialPreview";
-import WorkWithUs from "@/components/Contact/WorkWithUs";
-import BusinnessAnalyst from "@/components/Contact/BusinnessAnalyst";
+import Footer from "@/components/Footer";
 import Section from "@/components/Section";
+import dynamic from "next/dynamic";
 
 const OpacityTransitionEspecialists = dynamic(
   () => import("@/components/About/Components/OpacityTransitionEspecialists"),
@@ -110,9 +102,17 @@ const techInformations = {
 
 export default function ContactPage() {
   const [active, setActive] = useState(() => {
-    // Detecta hash na URL e inicia na seção correta
-    if (typeof window !== 'undefined' && window.location.hash === '#form') {
-      return 1; // Index 1 é a seção do formulário
+    // Detecta se veio de outra página querendo ir para o form
+    if (typeof window !== 'undefined') {
+      const shouldScrollToForm = sessionStorage.getItem('scrollToForm');
+      if (shouldScrollToForm === 'true') {
+        sessionStorage.removeItem('scrollToForm');
+        return 1;
+      }
+      // Detecta hash na URL e inicia na seção correta
+      if (window.location.hash === '#form') {
+        return 1;
+      }
     }
     return 0;
   });

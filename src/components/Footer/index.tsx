@@ -31,8 +31,10 @@ export default function Footer({
       // Dispara evento customizado para a página detectar
       window.dispatchEvent(new CustomEvent("navigate-to-form"));
     } else {
-      // Se estamos em outra página, navega normalmente
-      router.push("/contato#form");
+      // Marca no sessionStorage que queremos ir para o form
+      sessionStorage.setItem('scrollToForm', 'true');
+      // Navega para a página de contato
+      router.push("/contato");
     }
   };
 

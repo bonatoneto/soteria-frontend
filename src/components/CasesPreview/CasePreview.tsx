@@ -22,7 +22,7 @@ const containerStagger = {
       ease: easeExpo,
       duration: 0.4,
       staggerChildren: 0.05,
-      delayChildren: 0,
+      delayChildren: 1,
     },
   },
 };

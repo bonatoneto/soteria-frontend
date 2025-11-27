@@ -20,7 +20,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           Somos uma consultoria boutique de transformação de
         </motion.p>
@@ -29,7 +29,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           negócios que combina profundidade estratégica, visão
         </motion.p>
@@ -37,7 +37,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           sistêmica, tecnologia, pessoas e ciência de dados para
         </motion.p>
@@ -45,7 +45,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           transformar a experiência entre as marcas e seus clientes
         </motion.p>
@@ -53,7 +53,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           criando conexões autênticas e orquestrando a transição
         </motion.p>
@@ -61,7 +61,7 @@ export default function Hero() {
           className="text-rp-text leading-[120%] m-0 line-clamp-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
         >
           destas organizações para o futuro.
         </motion.p>

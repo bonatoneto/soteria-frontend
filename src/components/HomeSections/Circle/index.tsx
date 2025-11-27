@@ -576,6 +576,22 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     return `${baseSize_at_p}rem`;
   });
 
+  // 🔄 CALCULA TAMANHO DA FONTE SVG PARA MATCH COM REM
+  const getSvgFontSize = () => {
+    let targetRem = 0.7; // Default (< 768px)
+    if (windowWidth >= 1280) targetRem = 1.0; // xl
+    else if (windowWidth >= 1024) targetRem = 0.9; // lg
+    else if (windowWidth >= 768) targetRem = 0.8; // md
+
+    // 1 unidade SVG = baseSize / 100 (em rem)
+    const safeBaseSize = baseSize || 18;
+    const svgUnitRem = safeBaseSize / 100;
+
+    return targetRem / svgUnitRem;
+  };
+
+  const svgFontSize = getSvgFontSize();
+
   return (
     <div
       className="h-full w-full overflow-hidden"
@@ -647,18 +663,6 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                       />
 
                       {/* 🔹 SETAS MARCADORAS */}
-                      <AnimatePresence>
-                        {showDiagnostic && (
-                          <motion.path
-                            d={createMarkerArrow(diagnosticPos)}
-                            fill="#737373"
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0, opacity: 0 }}
-                            transition={{ duration: 0.3, ease: easeExpo }}
-                          />
-                        )}
-                      </AnimatePresence>
 
                       <AnimatePresence>
                         {showTransformation && (
@@ -698,7 +702,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                       <defs>
                         <path
                           id="circlePath"
-                          d="M 5,25 A 35,34 0 0,1 28,5"
+                          d="M 5,25 A 35,39 0 0,1 28,5"
                           fill="none"
                         />
                       </defs>
@@ -715,8 +719,8 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                               delay: 0.3,
                             }}
                             fill="#737373"
-                            fontWeight="normal"
-                            className={"text-[0.23rem]"}
+                            style={{ fontSize: svgFontSize }}
+                            className="font-normal whitespace-nowrap"
                           >
                             <textPath href="#circlePath" startOffset="0%">
                               ciclo virtuoso

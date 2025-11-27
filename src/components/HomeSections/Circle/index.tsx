@@ -55,6 +55,9 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
 
   // 🔄 ESTADO DE ZOOM (12% instantâneo)
   const [isZoomed, setIsZoomed] = useState(false);
+  const [isZoomAnimating, setIsZoomAnimating] = useState(false);
+  const [isCircleAnimationComplete, setIsCircleAnimationComplete] = useState(false);
+  const zoomTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // 🔄 RESETA O PROGRESSO quando o componente monta
   useEffect(() => {
@@ -67,6 +70,8 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     setShowCircleVirtuous(false);
     setCanLeaveSection(false);
     setIsZoomed(false); // Reset zoom
+    setIsZoomAnimating(false);
+    setIsCircleAnimationComplete(false);
 
     setComponentKey((prev) => prev + 1);
 
@@ -84,6 +89,9 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
       }
+      if (zoomTimeoutRef.current) {
+        clearTimeout(zoomTimeoutRef.current);
+      }
     };
   }, []);
 
@@ -94,6 +102,13 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
       setShowTransformation(progress >= TRANSFORMATION_THRESHOLD);
       setShowMeasurement(progress >= MEASUREMENT_THRESHOLD);
       setShowCircleVirtuous(progress >= CIRCLE_VIRTUOUS);
+      
+      // Detecta quando a animação smooth completa em 100%
+      if (progress >= 0.999) {
+        setIsCircleAnimationComplete(true);
+      } else {
+        setIsCircleAnimationComplete(false);
+      }
     });
 
     return () => unsubscribe();
@@ -180,16 +195,36 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
       if (currentProgress >= 1.0) {
         if (dir > 0) {
           // Scroll pra baixo
-          if (!isZoomed) {
+          // Só permite zoom se a animação smooth do círculo já completou
+          if (!isZoomed && !isZoomAnimating && isCircleAnimationComplete) {
+            // Inicia o zoom
             setIsZoomed(true);
-          } else {
+            setIsZoomAnimating(true);
+            
+            // Limpa timeout anterior se existir
+            if (zoomTimeoutRef.current) {
+              clearTimeout(zoomTimeoutRef.current);
+            }
+            
+            // Aguarda 300ms (animação)
+            zoomTimeoutRef.current = setTimeout(() => {
+              setIsZoomAnimating(false);
+            }, 300);
+          } else if (isZoomed && !isZoomAnimating) {
+            // Só permite sair se o zoom já completou E o hold de 1s passou
             setCanLeaveSection(true);
             window.dispatchEvent(new Event("fullpage:unblock-scroll"));
           }
+          // Se isZoomAnimating === true OU isCircleAnimationComplete === false, ignora o scroll (bloqueia)
         } else {
           // Scroll pra cima
           if (isZoomed) {
             setIsZoomed(false);
+            setIsZoomAnimating(false);
+            // Limpa timeout se estiver rodando
+            if (zoomTimeoutRef.current) {
+              clearTimeout(zoomTimeoutRef.current);
+            }
           } else {
             // Volta a reduzir o progresso
             const newProgress = Math.max(currentProgress - SCROLL_SENSITIVITY, 0);
@@ -219,7 +254,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
         setIsScrolling(false);
       }, 150);
     },
-    [canLeaveSection, progressMotionValue, isZoomed]
+    [canLeaveSection, progressMotionValue, isZoomed, isZoomAnimating, isCircleAnimationComplete]
   );
 
   // 🔥 NOVO: Handlers para touch (mobile)
@@ -276,16 +311,36 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
       if (currentProgress >= 1.0) {
         if (deltaY > 0) {
           // Scroll pra baixo
-          if (!isZoomed) {
+          // Só permite zoom se a animação smooth do círculo já completou
+          if (!isZoomed && !isZoomAnimating && isCircleAnimationComplete) {
+            // Inicia o zoom
             setIsZoomed(true);
-          } else {
+            setIsZoomAnimating(true);
+            
+            // Limpa timeout anterior se existir
+            if (zoomTimeoutRef.current) {
+              clearTimeout(zoomTimeoutRef.current);
+            }
+            
+            // Aguarda 300ms (animação)
+            zoomTimeoutRef.current = setTimeout(() => {
+              setIsZoomAnimating(false);
+            }, 300);
+          } else if (isZoomed && !isZoomAnimating) {
+            // Só permite sair se o zoom já completou E o hold de 1s passou
             setCanLeaveSection(true);
             window.dispatchEvent(new Event("fullpage:unblock-scroll"));
           }
+          // Se isZoomAnimating === true OU isCircleAnimationComplete === false, ignora o scroll (bloqueia)
         } else {
           // Scroll pra cima
           if (isZoomed) {
             setIsZoomed(false);
+            setIsZoomAnimating(false);
+            // Limpa timeout se estiver rodando
+            if (zoomTimeoutRef.current) {
+              clearTimeout(zoomTimeoutRef.current);
+            }
           } else {
             // Volta a reduzir o progresso
             const progressDelta = deltaY * TOUCH_SENSITIVITY;
@@ -317,7 +372,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
         setIsScrolling(false);
       }, 150);
     },
-    [canLeaveSection, progressMotionValue, isZoomed]
+    [canLeaveSection, progressMotionValue, isZoomed, isZoomAnimating, isCircleAnimationComplete]
   );
 
   const handleTouchEnd = useCallback(() => {

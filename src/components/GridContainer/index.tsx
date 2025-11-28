@@ -161,9 +161,9 @@ export default function GridContainer({
           // 🔹 Versão estática: comportamento antigo
           <motion.div
             className="absolute inset-0"
-            initial={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
-            transition={{ duration: 1.0, ease: "easeInOut" }}
+            transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
           >
             {coverType === "video" ? (
               <video

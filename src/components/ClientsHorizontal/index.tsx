@@ -231,12 +231,6 @@ export default function ClientsHorizontal({
 
   const current = clients[index] ?? clients[0];
 
-  const isFirstClientDescription = index === 0;
-  const isGazin = current?.uid === "gazin";
-
-  const isSecondClientDescription = index === 1;
-  const isAngelus = current?.uid === "angelus";
-
   return (
     <div
       className="h-full w-full overflow-hidden"
@@ -276,7 +270,7 @@ export default function ClientsHorizontal({
                     animate="center"
                     exit="exit"
                     className={`text-lg-title leading-lg-title ${
-                      isGazin ? "lg:-ml-[0.4rem]" : ""
+                      current?.uid === "gazin" ? "lg:-ml-[0.4rem]" : ""
                     }`}
                   >
                     {current?.title}
@@ -286,7 +280,7 @@ export default function ClientsHorizontal({
             </GridItem>
 
             <GridItem
-              className="mb-3.5 items-center justify-end
+              className="lg:mb-3.5 items-center justify-end
       col-start-9 row-start-1 col-span-12
       md:col-start-10
       lg:col-start-10 lg:col-span-8
@@ -301,7 +295,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-rp-text leading-rp-text whitespace-nowrap text-end"
+                    className="text-rp-text leading-rp-text whitespace-nowrap text-end lg:text-start"
                   >
                     {current?.segment}
                   </motion.h3>
@@ -311,16 +305,16 @@ export default function ClientsHorizontal({
 
             <GridItem
               className="h-full flex items-center
-      col-start-1 row-start-2 col-span-12
+      col-start-1 row-start-2 col-span-9
       md:col-start-1
       lg:col-start-2 lg:col-span-8
       xl:col-start-9 xl:col-span-3"
             >
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
-                  {isFirstClientDescription && isGazin ? (
+                  {current?.descriptionLines ? (
                     <motion.div
-                      key={(current?.uid ?? "") + "-desc-gazin-9lines"}
+                      key={(current?.uid ?? "") + "-desc-lines"}
                       variants={textVariants}
                       custom={direction}
                       initial="enter"
@@ -328,70 +322,11 @@ export default function ClientsHorizontal({
                       exit="exit"
                       className="text-rp-text leading-rp-text mb-10"
                     >
-                      <p className="m-0">
-                        A Gazin enfrentava um problema crítico: carrinhos
-                      </p>
-                      <p className="m-0">
-                        abandonados estavam custando milhões em receita
-                      </p>
-                      <p className="m-0">
-                        perdida. Como uma das maiores redes varejistas do
-                      </p>
-                      <p className="m-0">
-                        Brasil, a empresa precisava de uma solução que
-                      </p>
-                      <p className="m-0">
-                        funcionasse na velocidade do varejo moderno. Em
-                      </p>
-                      <p className="m-0">
-                        20 dias, implementamos uma jornada automatizada
-                      </p>
-                      <p className="m-0">
-                        via WhatsApp integrada ao Salesforce Marketing
-                      </p>
-                      <p className="m-0">
-                        Cloud que resultou em +23,7% de crescimento nas
-                      </p>
-                      <p className="m-0">vendas da Black Friday 2024.</p>
-                    </motion.div>
-                  ) : isSecondClientDescription && isAngelus ? (
-                    <motion.div
-                      key={(current?.uid ?? "") + "-desc-angelus-10lines"}
-                      variants={textVariants}
-                      custom={direction}
-                      initial="enter"
-                      animate="center"
-                      exit="exit"
-                      className="text-rp-text leading-rp-text mb-10"
-                    >
-                      <p className="m-0">
-                        O Grupo Angelus, referência em assistência familiar
-                      </p>
-                      <p className="m-0">
-                        no Sul do Brasil, operava com dados fragmentados
-                      </p>
-                      <p className="m-0">
-                        entre vendas e atendimento, impactando
-                      </p>
-                      <p className="m-0">
-                        diretamente na tomada de decisões estratégicas e
-                      </p>
-                      <p className="m-0">
-                        limitando o potencial do time comercial.
-                      </p>
-                      <p className="m-0">
-                        Conduzimos um projeto de transformação digital
-                      </p>
-                      <p className="m-0">
-                        que resultou em um aumento de 77% na
-                      </p>
-                      <p className="m-0">
-                        produtividade dos consultores e na geração de
-                      </p>
-                      <p className="m-0">
-                        inteligência estratégica em todo o ciclo
-                      </p>
-                      <p className="m-0">de relacionamento. </p>
+                      {current.descriptionLines.map((line, idx) => (
+                        <p key={idx} className="m-0">
+                          {line}
+                        </p>
+                      ))}
                     </motion.div>
                   ) : (
                     <motion.p

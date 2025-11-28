@@ -6,10 +6,10 @@ import View from "./View";
 import Image from "next/image";
 
 export type CasePreviewProps = {
-  title: string;
-  text: string;
-  cover: string;
-  uid: string;
+  title?: string;
+  text?: string;
+  cover?: string;
+  uid?: string;
 };
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -81,7 +81,7 @@ export default function CasePreview({
                   colStart={9}
                   className="flex h-full items-center"
                 >
-                  <motion.p variants={itemFadeUp} className="mb-12">
+                  <motion.p variants={itemFadeUp} className="mb-12 text-rp-text leading-rp-text">
                     {text}
                   </motion.p>
                 </GridItem>
@@ -118,8 +118,8 @@ export default function CasePreview({
               </GridItem>
               <GridItem
                 rowStart={2}
-                colSpan={11}
                 colStart={1}
+                colEnd={9}
                 className="flex h-full items-center"
               >
                 <motion.div

@@ -755,16 +755,20 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                           initial={{ opacity: 0, y: 20, scale: 0.8 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           transition={{ duration: 0.5, ease: easeExpo }}
-                          exit={{
-                            opacity: 0,
-                            scale: 2,
-                            y: -40,
-                            transition: {
-                              duration: 0.8,
-                              delay: 0,
-                              ease: easeExpo,
-                            },
-                          }}
+                          exit={
+                            isCircleAnimationComplete
+                              ? undefined
+                              : {
+                                  opacity: 0,
+                                  scale: 2,
+                                  y: -40,
+                                  transition: {
+                                    duration: 0.8,
+                                    delay: 0,
+                                    ease: easeExpo,
+                                  },
+                                }
+                          }
                         >
                           <p className="text-[#737373] text-[0.7rem] md:text-[0.8rem] lg:text-[0.9rem] xl:text-[1rem] font-normal whitespace-nowrap">
                             1. Diagnóstico
@@ -784,16 +788,20 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             ease: easeExpo,
                             delay: 0.1,
                           }}
-                          exit={{
-                            opacity: 0,
-                            scale: 2,
-                            x: 40,
-                            transition: {
-                              duration: 0.8,
-                              delay: 0.1,
-                              ease: easeExpo,
-                            },
-                          }}
+                          exit={
+                            isCircleAnimationComplete
+                              ? undefined
+                              : {
+                                  opacity: 0,
+                                  scale: 2,
+                                  x: 40,
+                                  transition: {
+                                    duration: 0.8,
+                                    delay: 0.1,
+                                    ease: easeExpo,
+                                  },
+                                }
+                          }
                         >
                           <p
                             className="text-[#737373] text-right font-normal whitespace-nowrap
@@ -816,16 +824,20 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             ease: easeExpo,
                             delay: 0.2,
                           }}
-                          exit={{
-                            opacity: 0,
-                            scale: 2,
-                            x: -40,
-                            transition: {
-                              duration: 0.8,
-                              delay: 0.2,
-                              ease: easeExpo,
-                            },
-                          }}
+                          exit={
+                            isCircleAnimationComplete
+                              ? undefined
+                              : {
+                                  opacity: 0,
+                                  scale: 2,
+                                  x: -40,
+                                  transition: {
+                                    duration: 0.8,
+                                    delay: 0.2,
+                                    ease: easeExpo,
+                                  },
+                                }
+                          }
                         >
                           <p
                             className="text-[#737373] font-normal whitespace-nowrap

@@ -218,8 +218,8 @@ export const SERVICE_MORE_INFORMATIONS = {
             `Transformation
             — Integração de sistemas
             — Automação de processos
-            — Ecossistema Salesforce (Mkt, Sales, Service, Field Service, Data 360, Digital Engagement, AgentForce)`,
-            `AI Agents
+            — Ecossistema Salesforce<br />(Marketing, Sales, Service,<br />Field, Data 360, Digital<br />Engagement, AgentForce)
+            — AI Agents
             — Predictive AI
             — Apps`,
           ],
@@ -230,7 +230,7 @@ export const SERVICE_MORE_INFORMATIONS = {
             — Data engineering
             — Data governance
             — Data analytics
-            — Data visualization (dashboards de KPIs)
+            — Data visualization<br />(dashboards de KPIs)
             — Predictive analysis`
           ]
         }

@@ -27,6 +27,7 @@ export default function View() {
   const requestRef = useRef<number | null>(null);
   const targetPosition = useRef({ x: 0, y: 0 });
   const menuCloseTimer = useRef<NodeJS.Timeout | null>(null);
+  const initialPositionSet = useRef(false);
 
   useEffect(() => {
     requestAnimationFrame(() => setMounted(true));
@@ -46,7 +47,7 @@ export default function View() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 500);
+    const timer = setTimeout(() => setVisible(true), 2500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -69,6 +70,11 @@ export default function View() {
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
+      if (!initialPositionSet.current) {
+        setPosition({ x: e.clientX, y: e.clientY });
+        initialPositionSet.current = true;
+      }
+
       targetPosition.current = { x: e.clientX, y: e.clientY };
 
       const menuButtonX = window.innerWidth - 48 - 48;

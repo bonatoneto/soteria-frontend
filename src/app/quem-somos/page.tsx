@@ -3,8 +3,8 @@
 
 import EspecialistPreview from "@/components/About/Sections/Especialists/EspecialistPreview";
 import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
-import CasesShell from "@/components/CasesShell";
 import FullpageScroller from "@/components/FullpageScroller";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
 import { FooterProvider, useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
@@ -192,7 +192,7 @@ function AboutPageContent() {
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <CasesShell
+      <HorizontalGrid
         activeIndex={active}
         topLabel="vision"
         middleLabel="strategy"
@@ -204,7 +204,7 @@ function AboutPageContent() {
         >
           {slides}
         </FullpageScroller>
-      </CasesShell>
+      </HorizontalGrid>
       <BackToTop />
     </MenuProvider>
   );

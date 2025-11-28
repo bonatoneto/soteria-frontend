@@ -172,10 +172,10 @@ export default function ContactUs({
             {/* Primeira linha - Nome e Posição lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-1.5"
+              className="text-rp-form leading-rp-text flex flex-wrap gap-2 md:gap-1.5"
             >
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Meu nome é
                 </label>
                 <input
@@ -185,7 +185,7 @@ export default function ContactUs({
                   {...register("name", {
                     onChange: handleInputChange,
                   })}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={`bg-transparent border-b outline-none text-rp-form leading-rp-text placeholder:text-basic-gray-01 ${
                     errors.name
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -193,7 +193,7 @@ export default function ContactUs({
                 />
               </div>
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   {" "}
                   e eu sou
                 </label>
@@ -204,7 +204,7 @@ export default function ContactUs({
                   {...register("position", {
                     onChange: handleInputChange,
                   })}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={`bg-transparent border-b outline-none text-rp-form leading-rp-text placeholder:text-basic-gray-01 ${
                     errors.position
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -212,7 +212,7 @@ export default function ContactUs({
                 />
               </div>
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   na
                 </label>
                 <input
@@ -222,7 +222,7 @@ export default function ContactUs({
                   {...register("company", {
                     onChange: handleInputChange,
                   })}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={`bg-transparent border-b outline-none text-rp-form leading-rp-text placeholder:text-basic-gray-01 ${
                     errors.company
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -231,12 +231,12 @@ export default function ContactUs({
                 .
               </div>
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Temos
                 </label>
                 <select
                   {...register("collaborators")}
-                  className={`w-auto bg-transparent border-b outline-none text-xs lg:text-2xl text-basic-gray-01 ${
+                  className={`w-auto bg-transparent border-b outline-none text-rp-form leading-rp-text text-basic-gray-01 ${
                     errors.collaborators
                       ? "border-error text-error"
                       : "border-basic-gray-01"
@@ -256,9 +256,9 @@ export default function ContactUs({
             {/* Segunda linha - Descrição */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap items-start gap-2"
+              className="text-rp-form leading-rp-text flex flex-wrap items-start gap-2"
             >
-              <label className="text-xs lg:text-2xl text-basic-gray-02 shrink-0 leading-relaxed">
+              <label className="text-rp-form leading-relaxed text-basic-gray-02 shrink-0">
                 colaboradores e gostaríamos de falar sobre
               </label>
               <div className="flex items-end">
@@ -268,7 +268,7 @@ export default function ContactUs({
                   cols={46}
                   {...register("description")}
                   onInput={handleTextareaInput}
-                  className={`bg-transparent border-b outline-none text-xs mr-2 lg:text-2xl placeholder:text-basic-gray-01 resize-none overflow-hidden ${
+                  className={`bg-transparent border-b outline-none text-rp-form mr-2 lg:text-rp-form placeholder:text-basic-gray-01 resize-none overflow-hidden ${
                     errors.description
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -281,10 +281,10 @@ export default function ContactUs({
             {/* Email e Telefone - lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-[clamp(0.75rem,2.222vh,2.222vh)] flex flex-wrap gap-2 md:gap-0"
+              className="text-rp-form leading-rp-text flex flex-wrap gap-2 md:gap-0"
             >
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Meu e-mail corporativo é
                 </label>
                 <input
@@ -294,7 +294,7 @@ export default function ContactUs({
                   {...register("email", {
                     onChange: handleInputChange,
                   })}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={`bg-transparent border-b outline-none text-rp-form leading-rp-text placeholder:text-basic-gray-01 ${
                     errors.email
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -303,7 +303,7 @@ export default function ContactUs({
               </div>
 
               <div className="flex gap-2 items-center">
-                <label className="shrink-0 text-xs lg:text-2xl text-basic-gray-02">
+                <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   e meu telefone é
                 </label>
                 <input
@@ -313,7 +313,7 @@ export default function ContactUs({
                   {...register("phone", {
                     onChange: handleInputChange,
                   })}
-                  className={`bg-transparent border-b outline-none text-xs lg:text-2xl placeholder:text-basic-gray-01 ${
+                  className={`bg-transparent border-b outline-none text-rp-form leading-rp-text placeholder:text-basic-gray-01 ${
                     errors.phone
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -328,7 +328,7 @@ export default function ContactUs({
               <div>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 py-2 text-rp-text leading-rp-text cursor-pointer"
+                  className="flex items-center gap-2 3xl:gap-4 py-2 text-rp-form leading-rp-text cursor-pointer"
                   disabled={isSubmitting || isSubmitted}
                 >
                   {isSubmitted
@@ -357,6 +357,7 @@ export default function ContactUs({
                       alt="Get Started"
                       width={12}
                       height={12}
+                      className="min-h-3 min-w-3 3xl:min-h-8 3xl:min-w-8"
                     />
                   )}
                 </button>
@@ -366,7 +367,7 @@ export default function ContactUs({
             {/* Política de Privacidade */}
             <motion.p
               variants={itemFadeUp}
-              className="text-xs md:text-rp-text leading-rp-text text-[#737373] mt-4"
+              className="text-xs md:text-rp-form leading-rp-text text-[#737373] mt-4"
             >
               Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a{" "}
               <Link

@@ -1,10 +1,10 @@
-// components/CasesShell.tsx
+// components/HorizontalGrid.tsx
 "use client";
 
 import DividersLayout from "@/components/DividersLayout";
 import { DividersProvider } from "@/contexts/DividersContext";
 import { cubicBezier, motion } from "framer-motion";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -26,30 +26,48 @@ const labelItem = {
   },
 };
 
-type CasesShellProps = {
+type HorizontalGridProps = {
   activeIndex?: number;
   topLabel?: React.ReactNode;
   middleLabel?: React.ReactNode;
   bottomLabel?: React.ReactNode;
   children: React.ReactNode;
   isHidden?: boolean;
+  labelTransitionDelay?: number; // Delay em ms para a transição dos labels
 };
 
-export default function CasesShell({
+export default function HorizontalGrid({
   activeIndex = 0,
   topLabel: topLabelProp,
   middleLabel: middleLabelProp,
   bottomLabel: bottomLabelProp,
   isHidden,
   children,
-}: CasesShellProps) {
-  // Usa as props customizadas ou fallback para os valores baseados no activeIndex
+  labelTransitionDelay = 0,
+}: HorizontalGridProps) {
+  // Estados para armazenar os labels com delay
+  const [displayedTopLabel, setDisplayedTopLabel] = useState(topLabelProp);
+  const [displayedMiddleLabel, setDisplayedMiddleLabel] = useState(middleLabelProp);
+  const [displayedBottomLabel, setDisplayedBottomLabel] = useState(bottomLabelProp);
+
+  // Atualiza os labels com delay quando as props mudam
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDisplayedTopLabel(topLabelProp);
+      setDisplayedMiddleLabel(middleLabelProp);
+      setDisplayedBottomLabel(bottomLabelProp);
+    }, labelTransitionDelay);
+
+    return () => clearTimeout(timer);
+  }, [topLabelProp, middleLabelProp, bottomLabelProp, labelTransitionDelay]);
+
+  // Usa os labels com delay ou fallback para os valores baseados no activeIndex
   const topLabel =
-    topLabelProp ?? (activeIndex === 0 ? "orchestrating" : "crafted");
+    displayedTopLabel ?? (activeIndex === 0 ? "orchestrating" : "crafted");
   const middleLabel =
-    middleLabelProp ?? (activeIndex === 0 ? "the transition" : "experiences");
+    displayedMiddleLabel ?? (activeIndex === 0 ? "the transition" : "experiences");
   const bottomLabel =
-    bottomLabelProp ?? (activeIndex === 0 ? "to the future" : "that matter");
+    displayedBottomLabel ?? (activeIndex === 0 ? "to the future" : "that matter");
 
   return (
     <DividersProvider>
@@ -60,13 +78,12 @@ export default function CasesShell({
           initial="hidden"
           animate="show"
         >
-          {/* Se o DividersLayout aceitar className, passe explicitamente full-bleed */}
           <div className="relative h-full w-full">
             <DividersLayout
               topLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase whitespace-nowrap"
+                  className="tracking-wide text-rp-label lowercase whitespace-nowrap"
                 >
                   {topLabel}
                 </motion.span>
@@ -74,7 +91,7 @@ export default function CasesShell({
               middleLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase whitespace-nowrap"
+                  className="tracking-wide text-rp-label lowercase whitespace-nowrap"
                 >
                   {middleLabel}
                 </motion.span>
@@ -82,7 +99,7 @@ export default function CasesShell({
               bottomLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide lowercase whitespace-nowrap"
+                  className="tracking-wide text-rp-label leading-[100%] top-1 relative lowercase whitespace-nowrap"
                 >
                   {bottomLabel}
                 </motion.span>
@@ -95,7 +112,7 @@ export default function CasesShell({
         </motion.div>
       </div>
 
-      {/* Conteúdo dos cases (fica abaixo das linhas por causa do z-index) */}
+      {/* Conteúdo (fica abaixo das linhas por causa do z-index) */}
       <div className="relative z-10 w-screen h-dvh m-0 p-0">{children}</div>
     </DividersProvider>
   );

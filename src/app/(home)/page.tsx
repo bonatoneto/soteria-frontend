@@ -22,7 +22,7 @@ import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
 import Circle from "@/components/HomeSections/Circle";
-import DividersShell from "@/components/HomeSections/DividersShell";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
 import Numbers from "@/components/Numbers";
 
@@ -72,7 +72,7 @@ export default function Home() {
         <AnimatedMenu />
 
         <main className="font-primary">
-          <DividersShell activeIndex={active} isHidden={active === 1}>
+          <HorizontalGrid activeIndex={active} isHidden={active === 1}>
             <FullpageScroller
               activeIndex={active}
               onIndexChange={setActive}
@@ -235,7 +235,7 @@ export default function Home() {
                 <Footer showBackToTop={true} />
               </Section>
             </FullpageScroller>
-          </DividersShell>
+          </HorizontalGrid>
         </main>
       </MenuProvider>
     </>

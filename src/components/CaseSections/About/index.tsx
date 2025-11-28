@@ -46,10 +46,10 @@ export default function AboutSection({
         className="hidden md:flex h-full xl:col-start-19! ml-4"
       >
         <div className="flex gap-6">
-          <span className="text-lg leading-5 mt-6 whitespace-nowrap relative right-4">
+          <span className="text-rp-text leading-rp-text mt-6 whitespace-nowrap relative right-4">
             o que fizemos
           </span>
-          <ul className="text-lg leading-5 mt-6">
+          <ul className="text-rp-text leading-rp-text mt-6">
             {whatWeDid.map((item, index) => (
               <Fragment key={`${item}-${index}`}>
                 <li>{item}</li>

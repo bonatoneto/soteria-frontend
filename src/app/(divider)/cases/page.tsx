@@ -1,15 +1,15 @@
 "use client";
 
 import CasePreview from "@/components/CasesPreview/CasePreview";
-import CasesShell from "@/components/CasesShell";
 import Footer from "@/components/Footer";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
 import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import OpacityTransitionCases from "@/components/OpacityTransitionCases";
 import Section from "@/components/Section";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
-import { CASES_PREVIEW } from "@/mock";
+import { CASES } from "@/mock";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function CasesPage() {
@@ -21,12 +21,12 @@ export default function CasesPage() {
   const getLabels = () => {
     if (showFooter) {
       return {
-        topLabel: "orchestrating",
-        middleLabel: "the transition",
-        bottomLabel: "to the future",
+        topLabel: "think",
+        middleLabel: "build",
+        bottomLabel: "scale",
       };
     } else {
-      const currentCase = CASES_PREVIEW[currentCaseIndex];
+      const currentCase = CASES[currentCaseIndex];
       const category = currentCase?.category || "Area do Cliente";
 
       return {
@@ -35,7 +35,7 @@ export default function CasesPage() {
         bottomLabel: (
           <AnimatedIndex
             value={currentCaseIndex + 1}
-            total={CASES_PREVIEW.length}
+            total={CASES.length}
           />
         ),
       };
@@ -63,11 +63,12 @@ export default function CasesPage() {
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <CasesShell
+      <HorizontalGrid
         activeIndex={currentCaseIndex}
         topLabel={labels.topLabel}
         middleLabel={labels.middleLabel}
         bottomLabel={labels.bottomLabel}
+        labelTransitionDelay={250}
       >
         <main className="fixed inset-0 w-screen h-dvh m-0 p-0">
           <CasesContent
@@ -78,7 +79,7 @@ export default function CasesPage() {
             onIndexChange={setCurrentCaseIndex}
           />
         </main>
-      </CasesShell>
+      </HorizontalGrid>
     </MenuProvider>
   );
 }
@@ -161,7 +162,7 @@ function CasesContent({
           onLeaveEnd={handleLeaveEnd}
           onIndexChange={onIndexChange}
         >
-          {CASES_PREVIEW.map((caseItem) => (
+          {CASES.map((caseItem) => (
             <CasePreview
               key={caseItem.uid}
               title={caseItem.title}

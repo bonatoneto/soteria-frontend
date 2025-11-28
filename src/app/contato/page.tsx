@@ -2,8 +2,8 @@
 "use client";
 
 import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
-import CasesShell from "@/components/CasesShell";
 import FullpageScroller from "@/components/FullpageScroller";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
@@ -174,7 +174,7 @@ export default function ContactPage() {
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <CasesShell activeIndex={active} topLabel="challenge" middleLabel="solution" bottomLabel="revolution">
+      <HorizontalGrid activeIndex={active} topLabel="challenge" middleLabel="solution" bottomLabel="revolution">
         <FullpageScroller activeIndex={active} onIndexChange={setActive}>
           <Section variant="primary">
             <InitialPreview
@@ -209,7 +209,7 @@ export default function ContactPage() {
             <Footer />
           </Section>
         </FullpageScroller>
-      </CasesShell>
+      </HorizontalGrid>
     </MenuProvider>
   );
 }

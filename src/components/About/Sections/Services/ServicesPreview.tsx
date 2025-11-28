@@ -204,7 +204,7 @@ export default function ServicesPreview({
                 animate="animate"
                 exit="exit"
               >
-                <p className="text-basic-gray-02 text-rp-text xl:pl-0 leading-rp-text">
+                <p className="lowercase text-basic-gray-02 text-rp-text xl:pl-0 leading-rp-text">
                   {currentSlideData.categoryName}
                 </p>
               </motion.div>

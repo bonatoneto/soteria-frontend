@@ -105,6 +105,14 @@ export default function Footer({
                   <li>
                     <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="/"
+                    >
+                      home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
                       href="/cases"
                     >
                       cases
@@ -188,6 +196,14 @@ export default function Footer({
               <div className="flex flex-col gap-4">
                 <span className="uppercase">Menu</span>
                 <ul className="flex flex-col gap-0">
+                  <li>
+                    <Link
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      href="/"
+                    >
+                      home
+                    </Link>
+                  </li>
                   <li>
                     <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"

@@ -7,9 +7,9 @@ import ProblemSection from "@/components/CaseSections/Problem";
 import ResultSection from "@/components/CaseSections/Result";
 import SolutionSection from "@/components/CaseSections/Solution";
 import WhatWeDidSection from "@/components/CaseSections/WhatWeDid";
-import CasesShell from "@/components/CasesShell";
 import Footer from "@/components/Footer";
 import FullpageScroller from "@/components/FullpageScroller";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
 import NumbersCase from "@/components/NumbersCase";
 import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
@@ -17,17 +17,44 @@ import Section from "@/components/Section";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { useIsMobile } from "@/hooks";
-import { CASES, CASES_PREVIEW } from "@/mock";
+import { CASES } from "@/mock";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function CasePage() {
   const { setShowBackToTop, setScrollToTopHandler } = useFooter();
+  const [showFooter, setShowFooter] = useState(false);
   const params = useParams();
   const id = params.id as string;
   const [activeIndex, setActiveIndex] = useState(0);
   const isMobile = useIsMobile();
   const caseData = CASES.find((c) => c.uid === id);
+
+  // Usa CASES para manter o índice consistente com a página de preview
+  const caseIndex = CASES.findIndex((c) => c.uid === id);
+
+  const getLabels = () => {
+    if (showFooter) {
+      return {
+        topLabel: "think",
+        middleLabel: "build",
+        bottomLabel: "scale",
+      };
+    } else {
+      return {
+        topLabel: caseData?.about?.title || "",
+        middleLabel: caseData?.category || "",
+        bottomLabel:
+          caseIndex >= 0 ? (
+            <AnimatedIndex value={caseIndex + 1} total={CASES.length} />
+          ) : (
+            ""
+          ),
+      };
+    }
+  };
+
+  const labels = getLabels();
 
   useEffect(() => {
     setActiveIndex(0);
@@ -53,9 +80,6 @@ export default function CasePage() {
   const resultSection = caseData?.result;
   const highlightsSection = caseData?.highlights;
   const keyMomentsSection = caseData?.keyMoments;
-
-  // Encontra o índice do case atual
-  const caseIndex = CASES.findIndex((c) => c.uid === id);
 
   const slides = [
     <Section variant="secondary" key="about">
@@ -150,25 +174,17 @@ export default function CasePage() {
   useEffect(() => {
     const isLastSlide = activeIndex === slides.length - 1;
     setShowBackToTop(isLastSlide);
+    setShowFooter(isLastSlide);
   }, [activeIndex, slides.length, setShowBackToTop]);
 
   return (
     <MenuProvider>
       <AnimatedMenu />
-      <CasesShell
+      <HorizontalGrid
         activeIndex={activeIndex}
-        topLabel={caseData?.about?.title || ""}
-        middleLabel={caseData?.category || ""}
-        bottomLabel={
-          caseIndex >= 0 ? (
-            <AnimatedIndex
-              value={caseIndex + 1}
-              total={CASES_PREVIEW.length}
-            />
-          ) : (
-            ""
-          )
-        }
+        topLabel={labels.topLabel}
+        middleLabel={labels.middleLabel}
+        bottomLabel={labels.bottomLabel}
       >
         <FullpageScroller
           activeIndex={activeIndex}
@@ -176,7 +192,7 @@ export default function CasePage() {
         >
           {slides}
         </FullpageScroller>
-      </CasesShell>
+      </HorizontalGrid>
     </MenuProvider>
   );
 }

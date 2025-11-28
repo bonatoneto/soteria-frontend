@@ -84,13 +84,13 @@ export default function AnimatedMenu() {
         );
         tl.fromTo(
           mobileItemsRef.current.filter(Boolean),
-          { y: 40, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 1.1,
             ease: "power2.out",
-            stagger: 0.08,
+            stagger: 0.1,
           },
           "-=0.3"
         );
@@ -115,14 +115,13 @@ export default function AnimatedMenu() {
         );
         tl.fromTo(
           itemsRef.current.filter(Boolean),
-          { y: 60, opacity: 0, rotate: 5 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            rotate: 0,
-            duration: 0.8,
-            ease: "power4.out",
-            stagger: 0.08,
+            duration: 1.3,
+            ease: "power2.out",
+            stagger: 0.1,
           },
           "-=0.3"
         );
@@ -170,11 +169,11 @@ export default function AnimatedMenu() {
           tl.to(
             mobileItems,
             {
-              y: 40,
+              y: 20,
               opacity: 0,
-              duration: 0.4,
+              duration: 0.7,
               ease: "power2.in",
-              stagger: 0.06,
+              stagger: 0.08,
             },
             "-=0.3"
           );
@@ -206,12 +205,11 @@ export default function AnimatedMenu() {
           tl.to(
             rightItems,
             {
-              y: 60,
+              y: 20,
               opacity: 0,
-              rotate: 5,
-              duration: 0.6,
-              ease: "power4.in",
-              stagger: 0.06,
+              duration: 0.8,
+              ease: "power2.in",
+              stagger: 0.08,
             },
             "-=0.3"
           );
@@ -228,6 +226,15 @@ export default function AnimatedMenu() {
     }
   }, [isActive, isMobile]);
 
+  const handleNavigation = (link: string) => {
+    // Se o link é o mesmo da página atual, recarrega a página
+    if (pathname === link) {
+      window.location.reload();
+    } else {
+      router.push(link);
+    }
+  };
+
   return (
     <>
       {showMenuButton && (
@@ -242,13 +249,13 @@ export default function AnimatedMenu() {
           `}
           style={{ mixBlendMode: "plus-lighter" }}
         >
-          <div className="relative">
+          <div className="relative min-h-12 min-w-12 3xl:min-h-16 3xl:min-w-16 4xl:min-h-24 4xl:min-w-24">
             <Image
               src={MenuButton}
               width={48}
               height={48}
               alt="menu"
-              className="relative invert"
+              className="relative invert w-full h-full"
             />
           </div>
         </div>
@@ -267,11 +274,11 @@ export default function AnimatedMenu() {
           onClick={() => setIsActive(false)}
           className="fixed top-14 right-12 cursor-pointer z-1000"
         >
-          <Image src={CloseButton} width={48} height={48} alt="close" />
+          <Image src={CloseButton} width={48} height={48} alt="close" className="min-h-12 min-w-12 3xl:min-h-16 3xl:min-w-16 4xl:min-h-24 4xl:min-w-24"/>
         </div>
 
         {/* Idiomas */}
-        <ul className="flex flex-col gap-1 absolute top-16 left-12">
+        {/* <ul className="flex flex-col gap-1 absolute top-16 left-12">
           {["português", "english"].map((lang, i) => (
             <li
               key={lang}
@@ -285,7 +292,7 @@ export default function AnimatedMenu() {
               {lang}
             </li>
           ))}
-        </ul>
+        </ul> */}
 
         {/* Links principais */}
         <nav className="grid grid-cols-12 row-span-2 h-full">
@@ -296,7 +303,7 @@ export default function AnimatedMenu() {
                 ref={(el) => {
                   itemsRef.current[i] = el;
                 }}
-                onClick={() => router.push(item.link)}
+                onClick={() => handleNavigation(item.link)}
                 className={`text-[4rem] leading-[100%] w-fit border-b cursor-pointer transition-colors duration-300 whitespace-nowrap ${
                   pathname === item.link
                     ? "text-basic-off-white border-basic-off-white"
@@ -314,7 +321,7 @@ export default function AnimatedMenu() {
               color="black"
               isActive={isActive}
               animateOnView={false}
-              closeDuration={250}
+              closeDuration={800}
             />
           </div>
         </nav>
@@ -349,7 +356,7 @@ export default function AnimatedMenu() {
                   ref={(el) => {
                     mobileItemsRef.current[i] = el;
                   }}
-                  onClick={() => router.push(item.link)}
+                  onClick={() => handleNavigation(item.link)}
                   className={`text-[2.25rem] leading-[100%] w-fit border-b cursor-pointer whitespace-nowrap ${
                     pathname === item.link
                       ? "text-basic-off-white border-basic-off-white"
@@ -362,7 +369,7 @@ export default function AnimatedMenu() {
             </ul>
           </nav>
         </div>
-        <ul className="flex flex-col gap-1 relative bottom-32 w-full text-center">
+        {/* <ul className="flex flex-col gap-1 relative bottom-32 w-full text-center">
           {["português", "english"].map((lang, i) => (
             <li
               key={lang}
@@ -376,7 +383,7 @@ export default function AnimatedMenu() {
               {lang}
             </li>
           ))}
-        </ul>
+        </ul> */}
       </div>
     </>
   );

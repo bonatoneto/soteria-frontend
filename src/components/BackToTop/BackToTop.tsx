@@ -32,7 +32,7 @@ export default function BackToTop() {
           className="fixed top-7 right-3 md:top-12 md:right-10 z-50 p-3 rounded-full text-basic-gray-02 transition-colors duration-300"
           aria-label="Back to top"
         >
-          <ArrowUp className="w-8 h-8" />
+          <ArrowUp className="relative min-h-8 min-w-8 3xl:min-h-12 3xl:min-w-12 4xl:min-h-18 4xl:min-w-18" />
         </motion.button>
       )}
     </AnimatePresence>

@@ -30,6 +30,8 @@
   --text-sm-text: 1.6vh;
   --text-mb-lg-title: 3.75rem;
   --text-rp-text: clamp(0.75rem, 0.938vw, 2.25rem);
+  --text-rp-label: clamp(0.625rem, 0.833vw, 1.875rem);
+  --text-rp-form: clamp(0.75rem, 1.25vw, 2.5rem);
   --leading-rp-text: 120%;
   --leading-lg-title: 95%;
   --leading-lg-text: 109%;
@@ -64,6 +66,8 @@
   --text-lg-text: var(--text-lg-text);
   --text-sm-text: var(--text-sm-text);
   --text-rp-text: var(--text-rp-text);
+  --text-rp-label: var(--text-rp-label);
+  --text-rp-form: var(--text-rp-form);
   --leading-lg-title: var(--leading-lg-title);
   --leading-lg-text: var(--leading-lg-text);
   --leading-sm-text: var(--leading-sm-text);
@@ -74,6 +78,7 @@
   /* 96rem = 1536px → breakpoint padrão 2xl */
   /* 120rem = 1920px → exemplo de 3xl acima de 1536px */
   --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
 }
 
 body {

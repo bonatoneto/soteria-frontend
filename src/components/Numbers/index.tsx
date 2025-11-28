@@ -66,7 +66,7 @@ export default function Numbers({
             rowStart={item.rowStart}
             colSpan={item.colSpan}
             colStart={item.colStart}
-            className="flex items-center h-full mb-6 relative right-10"
+            className="flex items-center h-full mb-6 relative right-10 3xl:right-0"
           >
             <div className="flex flex-col items-center gap-1">
               <AnimatedNumber
@@ -78,7 +78,7 @@ export default function Numbers({
                 isActive={isActive}
               />
               <p
-                className={`w-47 text-rp-text leading-rp-text h-24 ml-10 ${
+                className={`w-47 text-rp-text leading-rp-text h-24 ml-10 3xl:ml-0 3xl:w-76 ${
                   item.marginLeft
                 }  ${titleGray ? "text-[#737373]" : ""}`}
               >

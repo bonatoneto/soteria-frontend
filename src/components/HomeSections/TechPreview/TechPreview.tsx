@@ -26,24 +26,27 @@ export default function HomeTechPreview({ uid, title, logos }: TechPreviewProps)
           className="h-[42.2vh] md:h-[42vh] lg:h-[42vh] xl:h-[42.8vh] 2xl:h-[45.8vh] bottom-8 lg:bottom-8 2xl:bottom-11 relative flex flex-col justify-evenly md:mb-4 lg:gap-0 2xl:mb-0 items-center"
         >
           <Marquee pauseOnHover speed={40}>
-            <img
+            <Image
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
+              fill
               className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
-          <Marquee direction="right" pauseOnHover speed={40}>
-            <img
+          <Marquee direction="right" speed={40}>
+            <Image
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
-              className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              fill
+              className="h-24 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
-          <Marquee pauseOnHover speed={50}>
-            <img
+          <Marquee speed={50}>
+            <Image
               src="/assets/logos/Logos-02.svg"
               alt="Clientes"
-              className="h-22 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              fill
+              className="relative min-h-22 w-auto object-cover filter grayscale hover:grayscale-0 transition-all duration-300"
             />
           </Marquee>
 

@@ -26,13 +26,17 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col gap-4 lg:gap-16 mb-2 justify-center h-full items-center"
+          className="relative flex flex-col gap-[clamp(1rem,6.957vh,5rem)] mb-4 justify-center h-full items-center"
         >
-          <Marquee pauseOnHover speed={40} className="flex w-screen" play={true} loop={0}>
+          <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center mx-20"
+                className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
+                style={{
+                  width: 'clamp(8rem, 12vw, 18rem)',
+                  height: 'clamp(4rem, 6vh, 9rem)'
+                }}
               >
                 <Image
                   width={0}
@@ -45,11 +49,15 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
               </div>
             ))}
           </Marquee>
-          <Marquee direction="right" pauseOnHover speed={40} className="flex w-screen" play={true} loop={0}>
+          <Marquee direction="right" speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center mx-20"
+                className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
+                style={{
+                  width: 'clamp(8rem, 12vw, 18rem)',
+                  height: 'clamp(4rem, 6vh, 9rem)'
+                }}
               >
                 <Image
                   width={0}

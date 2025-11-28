@@ -2,11 +2,11 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, cubicBezier } from "framer-motion";
-import GridContainer, { GridItem } from "@/components/GridContainer";
 import Drive from "@/components/Drive";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import Section from "@/components/Section";
+import { AnimatePresence, cubicBezier, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type DriverItem = {
   uid: string;
@@ -77,6 +77,13 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
       window.dispatchEvent(new Event("fullpage:block-scroll"));
     } else {
       window.dispatchEvent(new Event("fullpage:unblock-scroll"));
+      // Reseta para o primeiro slide quando sai da seção com delay para garantir transição suave
+      const timer = setTimeout(() => {
+        setIndex(0);
+        setDirection(1);
+        animatingRef.current = false;
+      }, 100);
+      return () => clearTimeout(timer);
     }
   }, [isActive]);
 

@@ -19,7 +19,7 @@ export const MOCK_CLIENTS: ClientApresentationProps[] = [
       "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+6+Angelus+00.png",
     segment: "Assistência familiar",
     description:
-      "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, se deparava com dados fragmentados entre vendas e atendimento, dificultando o alinhamento entre áreas e restringindo a capacidade de antecipar oportunidades. A Soteria conduziu um projeto de transformação digital com mentoria executiva, redesenho de processos e implementação do ecossistema Salesforce, gerando um aumento de 32% nas vendas digitais, 13% na retenção de clientes nos primeiros 6 meses, e inteligência estratégica em todo o ciclo de relacionamento. ",
+      "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, operava com dados fragmentados entre vendas e atendimento, impactando diretamente na tomada de decisões estratégicas e limitando o potencial do time comercial. Conduzimos um projeto de transformação digital que resultou em um aumento de 77% na produtividade dos consultores e na geração de inteligência estratégica em todo o ciclo de relacionamento.",
   },
   {
     uid: "yoshii",
@@ -113,6 +113,7 @@ export const CASES = [
     uid: "gazin",
     title: "Gazin",
     description: "Da intenção à ação em 20 dias: como a personalização em escala transformou fricção em crescimento real 2,2x acima da média do mercado.",
+    overviewText: "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que acompanhasse a velocidade do comércio eletrônico. Em 20 dias, a Soteria orquestrou uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que gerou 23,7% de crescimento nas vendas da Black Friday 2024 — 2,2x acima da média do e-commerce brasileiro.",
     cover: "/assets/images/bg-gazin-preview.png",
     category: "Varejo",
     about: {
@@ -171,6 +172,7 @@ export const CASES = [
     uid: "BM2",
     title: "BM2",
     description: "Escala sem fricção: mais de 360 mil confirmações de agendamentos automáticos e redução de 50% no tempo de atendimento do time comercial.",
+    overviewText: "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-2-BM2-00-Thumb.png",
     category: "Assistência familiar",
     about: {
@@ -224,6 +226,7 @@ export const CASES = [
     uid: "angelus",
     title: "Angelus",
     description: "Dados unificados, oportunidades capturadas estrategicamente: como a visão 360º gerou 32% em vendas e 13% em retenção em apenas 6 meses.",
+    overviewText: "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, se deparava com dados fragmentados entre vendas e atendimento, dificultando o alinhamento entre áreas e restringindo a capacidade de antecipar oportunidades. A Soteria conduziu um projeto de transformação digital com mentoria executiva, redesenho de processos e implementação do ecossistema Salesforce, gerando um aumento de 32% nas vendas digitais, 13% na retenção de clientes nos primeiros 6 meses, e inteligência estratégica em todo o ciclo de relacionamento.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-6-Angelus-00.png",
     category: "Assistência familiar",
     about: {
@@ -276,6 +279,7 @@ export const CASES = [
     uid: "apet",
     title: "APet",
     description: "Integração completa, automação total, vantagem estrutural: como uma arquitetura proprietária no-code criou liderança competitiva comprovada no setor pet.",
+    overviewText: "A APet, pioneira em planos de saúde para pets desde 2014, precisava consolidar uma base digital robusta para sustentar a expansão, mas operava com limitações críticas: ausência de arquitetura de sistemas, processos manuais e falta de governança tecnológica. A Soteria desenvolveu uma arquitetura proprietária no-code e fluxos automatizados para vendas e atendimento, permitindo à APet migrar para um modelo ágil e conectado e consolidar a posição de referência tecnológica no setor.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+4+Apet+00+Thumb.png",
     category: "Planos de saúde para pets",
     about: {
@@ -329,6 +333,7 @@ export const CASES = [
     uid: "fibrafort",
     title: "Fibrafort",
     description: "De ambição tecnológica a preparação estrutural: como o diagnóstico preciso criou a base para um relacionamento premium e escalável com clientes.",
+    overviewText: "A Fibrafort, uma das maiores fabricantes de embarcações de luxo do Brasil, reconhecia a necessidade de investir em CRM, mas carecia de maturidade organizacional e processual. A Soteria conduziu um diagnóstico profundo envolvendo executivos, colaboradores e concessionários para mapear requisitos estratégicos, estruturais e tecnológicos, criando uma base robusta que superou expectativas e preparou o caminho para a transformação digital do negócio.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-5-Fibrafort-00-Thumb.png",
     category: "indústria náutica",
     about: {
@@ -371,6 +376,7 @@ export const CASES = [
     uid: "reviver",
     title: "Reviver",
     description: "De obrigação regulatória a vantagem competitiva: como a automação transformou compliance regulatório em diferencial estratégico.",
+    overviewText: "A Reviver, referência em assistência familiar no Rio de Janeiro, enfrentava uma forte pressão regulatória: digitalizar mais de 100 mil registros manuais de jazigos e migrar para o novo Livro Digital. A Soteria transformou esse desafio em oportunidade, desenvolvendo uma solução integrada ao Salesforce que automatizava novos registros e eliminava tarefas manuais. Com Marketing Cloud e WhatsApp integrados, campanhas personalizadas passaram a ser enviadas automaticamente, elevando o engajamento, a eficiência e a conformidade.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-3-Reviver-00.png",
     category: "assistência familiar",
     about: {
@@ -415,6 +421,7 @@ export const CASES = [
     uid: "china-gate",
     title: "China Gate",
     description: "Dados unificados, CRM e financeiro integrados: como a visão ponta a ponta acelerou a conversão, encurtou o ciclo de faturamento e trouxe visibilidade em tempo real.",
+    overviewText: "A China Gate, referência nacional em educação e serviços de importação B2B/B2C da China para o Brasil, buscava previsibilidade comercial, menos retrabalho e visão do lead ao recebimento. A jornada se quebrava entre Marketing, Comercial, CX e Financeiro, multiplicando fricções operacionais e atrasando o faturamento. A Soteria liderou a transformação com CRM orquestrado, automações por estágio e integrações financeiras, padronizando processos, acelerando o ciclo de receita e estabelecendo governança de dados em tempo real.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-01.png",
     category: "importação",
     about: {
@@ -460,6 +467,7 @@ export const CASES = [
     uid: "yoshii",
     title: "A.Yoshii",
     description: "De risco operacional a epicentro de relacionamento: como restaurar a confiança do cliente transformou o Digital Engagement em diferencial premium.",
+    overviewText: "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento com clientes via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro de relacionamento.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/ayoshi/Soteria---Thumbs-A.Yoshii.psd.png",
     category: "Incorporação imobiliária",
     about: {

@@ -26,7 +26,7 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col gap-[clamp(1rem,6.957vh,5rem)] mb-4 justify-center h-full items-center"
+          className="relative flex flex-col gap-[clamp(1rem,6.957vh,5rem)] mb-4 justify-between py-[6vh] lg:py-[10vh] 3xl:py-[12vh] h-full items-center"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
@@ -34,8 +34,8 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
                 style={{
-                  width: 'clamp(8rem, 12vw, 18rem)',
-                  height: 'clamp(4rem, 6vh, 9rem)'
+                  width: 'clamp(12rem, 16vw, 20rem)',
+                  height: 'clamp(6rem, 8vh, 10rem)'
                 }}
               >
                 <Image
@@ -55,8 +55,8 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
                 style={{
-                  width: 'clamp(8rem, 12vw, 18rem)',
-                  height: 'clamp(4rem, 6vh, 9rem)'
+                  width: 'clamp(12rem, 16vw, 20rem)',
+                  height: 'clamp(6rem, 8vh, 10rem)'
                 }}
               >
                 <Image

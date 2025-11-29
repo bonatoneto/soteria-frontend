@@ -19,7 +19,7 @@ export const ESPECIALISTS = [
       Formado em Liberal Studies pela Bethel University (EUA) — com ênfase em filosofia, psicologia, antropologia, ciências políticas e economia — com mestrado pela mesma instituição, complementa sua expertise com formações em governança e planejamento estratégico. Seu compromisso está em criar valor real e sustentável, conduzindo negócios com clareza, estrutura, propósito e foco em resultados.
       `,
     linkLinkedin: "https://www.linkedin.com/in/bernardesm/",
-    cover: "/assets/images/mauricio-resize.png",
+    cover: "/assets/images/mauricio.png",
   },
   {
     uid: "lucas_saad",
@@ -32,7 +32,7 @@ export const ESPECIALISTS = [
       Graduado em Design, pós-graduado em Branding com extensão de seu MBA pela Brunel University (Londres) e especialização em Gestão para Organizações do Futuro pela CESAR School, combina rigor metodológico com originalidade criativa.
     `,
     linkLinkedin: "https://www.linkedin.com/in/lucassaad/",
-    cover: "/assets/images/saad-resize.png",
+    cover: "/assets/images/saad-2.png",
   },
   {
     uid: "andre_aguiar",
@@ -45,7 +45,7 @@ export const ESPECIALISTS = [
       Combina metodologias avançadas com certificações em plataformas críticas, construindo jornadas digitais focadas em valor. Não implementa tecnologia por tecnologia — transforma dados em decisões, sistemas em vantagem competitiva e   complexidade em clareza.
       `,
     linkLinkedin: "https://www.linkedin.com/in/andr%C3%A9-aguiar-739b0984/",
-    cover: "/assets/images/andre-resize.png",
+    cover: "/assets/images/andre.png",
   },
   {
     uid: "max_vasconcelos",
@@ -58,7 +58,7 @@ export const ESPECIALISTS = [
       Domina metodologias como OKRs e Balanced Scorecard, aplicando-as com rigor para criar soluções de alto impacto e valor mensurável. Transforma ambiguidades em planos de ação — medidos, auditáveis e replicáveis.
       `,
     linkLinkedin: "https://www.linkedin.com/in/max-vasconcelos-002195144/",
-    cover: "/assets/images/max-resize.png",
+    cover: "/assets/images/max.png",
   },
 ];
 

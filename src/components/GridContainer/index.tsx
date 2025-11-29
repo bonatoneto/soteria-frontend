@@ -1,7 +1,7 @@
 "use client";
 
 import { useDividers } from "@/contexts/DividersContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { ReactNode, useRef } from "react";
 import { twMerge } from "tailwind-merge";
@@ -35,6 +35,8 @@ type GridContainerProps = {
   animateCover?: boolean;
   /** 🔹 chave para o AnimatePresence detectar troca de cover */
   coverKey?: string | number;
+  /** 🔹 se true, remove transição de opacidade (aparece instantaneamente) */
+  noCoverTransition?: boolean;
 };
 
 const variantColors = {
@@ -109,6 +111,7 @@ export default function GridContainer({
   animateCover = false,
   coverKey,
   visible = true,
+  noCoverTransition = false,
 }: GridContainerProps) {
   return (
     <div
@@ -163,7 +166,7 @@ export default function GridContainer({
             className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: visible ? (coverOpacity ?? 1) : 0 }}
-            transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
+            transition={noCoverTransition ? { duration: 0 } : { duration: 0.8, ease: "easeInOut" }}
           >
             {coverType === "video" ? (
               <video

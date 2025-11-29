@@ -15,54 +15,17 @@ export default function Hero() {
       coverOpacity={1}
       visible={hasPlayedIntro}
     >
-      <GridItem className="flex flex-col items-start col-span-9 lg:col-span-5 lg:col-start-3 mt-10">
+      <GridItem className="flex items-center col-span-9 lg:col-span-3 lg:col-start-3 mt-10">
         <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
+          className="text-rp-text leading-[120%] m-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
+          transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
         >
-          Somos uma consultoria boutique de transformação de
-        </motion.p>
-
-        <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
-        >
-          negócios que combina profundidade estratégica, visão
-        </motion.p>
-        <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
-        >
-          sistêmica, tecnologia, pessoas e ciência de dados para
-        </motion.p>
-        <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
-        >
-          transformar a experiência entre as marcas e seus clientes
-        </motion.p>
-        <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
-        >
-          criando conexões autênticas e orquestrando a transição
-        </motion.p>
-        <motion.p
-          className="text-rp-text leading-[120%] m-0 line-clamp-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut", delay: 1 }}
-        >
+          Somos uma consultoria boutique de transformação de negócios que combina
+          profundidade estratégica, visão sistêmica, tecnologia, pessoas e
+          ciência de dados para transformar a experiência entre as marcas e seus
+          clientes, criando conexões autênticas e orquestrando a transição
           destas organizações para o futuro.
         </motion.p>
       </GridItem>

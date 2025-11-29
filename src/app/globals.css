@@ -77,7 +77,7 @@
 @theme {
   /* 96rem = 1536px → breakpoint padrão 2xl */
   /* 120rem = 1920px → exemplo de 3xl acima de 1536px */
-  --breakpoint-3xl: 120rem;
+  --breakpoint-3xl: 121rem;
   --breakpoint-4xl: 160rem;
 }
 

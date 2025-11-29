@@ -174,7 +174,7 @@ export default function ContactUs({
               variants={itemFadeUp}
               className="text-rp-form leading-rp-text flex flex-wrap gap-2 md:gap-1.5"
             >
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-1 lg:gap-2 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Meu nome é
                 </label>
@@ -192,7 +192,7 @@ export default function ContactUs({
                   }`}
                 />
               </div>
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-1 lg:gap-2 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   {" "}
                   e eu sou
@@ -200,7 +200,7 @@ export default function ContactUs({
                 <input
                   type="text"
                   placeholder="sua posição"
-                  size={12}
+                  size={10}
                   {...register("position", {
                     onChange: handleInputChange,
                   })}
@@ -211,14 +211,14 @@ export default function ContactUs({
                   }`}
                 />
               </div>
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-1 lg:gap-2 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   na
                 </label>
                 <input
                   type="text"
                   placeholder="nome da empresa"
-                  size={16}
+                  size={15}
                   {...register("company", {
                     onChange: handleInputChange,
                   })}
@@ -230,7 +230,7 @@ export default function ContactUs({
                 />
                 .
               </div>
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-0 lg:gap-1 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Temos
                 </label>
@@ -265,10 +265,10 @@ export default function ContactUs({
                 <textarea
                   placeholder="breve descrição do seu projeto ou desafio"
                   rows={1}
-                  cols={46}
+                  cols={38}
                   {...register("description")}
                   onInput={handleTextareaInput}
-                  className={`bg-transparent border-b outline-none text-rp-form mr-2 lg:text-rp-form placeholder:text-basic-gray-01 resize-none overflow-hidden ${
+                  className={`bg-transparent border-b outline-none text-rp-form mr-2 lg:text-rp-form placeholder:text-basic-gray-01 resize-none overflow-hidden placeholder:whitespace-nowrap ${
                     errors.description
                       ? "border-error placeholder:text-error"
                       : "border-basic-gray-01"
@@ -281,7 +281,7 @@ export default function ContactUs({
             {/* Email e Telefone - lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
-              className="text-rp-form leading-rp-text flex flex-wrap gap-2 md:gap-0"
+              className="text-rp-form leading-rp-text flex flex-wrap gap-1 md:gap-2"
             >
               <div className="flex gap-2 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
@@ -290,7 +290,7 @@ export default function ContactUs({
                 <input
                   type="email"
                   placeholder="seu@email.com"
-                  size={14}
+                  size={13}
                   {...register("email", {
                     onChange: handleInputChange,
                   })}
@@ -309,7 +309,7 @@ export default function ContactUs({
                 <input
                   type="tel"
                   placeholder="+55 (11) 99999-9999"
-                  size={20}
+                  size={18}
                   {...register("phone", {
                     onChange: handleInputChange,
                   })}
@@ -355,9 +355,10 @@ export default function ContactUs({
                     <Image
                       src="/assets/icons/top-right-arrow.svg"
                       alt="Get Started"
-                      width={12}
-                      height={12}
-                      className="min-h-3 min-w-3 3xl:min-h-8 3xl:min-w-8"
+                      width={0}
+                      height={0}
+                      sizes="100vw"
+                      className="min-h-2 min-w-2 lg:min-h-4 lg:min-w-4 3xl:min-h-8 3xl:min-w-8"
                     />
                   )}
                 </button>

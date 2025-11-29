@@ -1,12 +1,10 @@
 "use client";
 
-import { cubicBezier } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import AnimatedMenu from "@/components/Menu";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
-
 
 import Footer from "@/components/Footer";
 import Drivers from "@/components/HomeSections/Drivers";
@@ -22,39 +20,39 @@ import { MOCK_CLIENTS, MOCK_DRIVE } from "@/mock";
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
 import Circle from "@/components/HomeSections/Circle";
-import HorizontalGrid from "@/components/HorizontalGrid";
 import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
+import HorizontalGrid from "@/components/HorizontalGrid";
 import Numbers from "@/components/Numbers";
 
-const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
+// const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
-const containerStagger = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      ease: easeExpo,
-      duration: 1,
-      staggerChildren: 0.09,
-      delayChildren: 0.5,
-    },
-  },
-};
+// const containerStagger = {
+//   hidden: { opacity: 0 },
+//   show: {
+//     opacity: 1,
+//     transition: {
+//       ease: easeExpo,
+//       duration: 1,
+//       staggerChildren: 0.09,
+//       delayChildren: 0.5,
+//     },
+//   },
+// };
 
-const itemFadeUp = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { ease: easeExpo, duration: 0.75 },
-  },
-};
+// const itemFadeUp = {
+//   hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+//   show: {
+//     opacity: 1,
+//     y: 0,
+//     filter: "blur(0px)",
+//     transition: { ease: easeExpo, duration: 0.75 },
+//   },
+// };
 
 export default function Home() {
   const [active, setActive] = useState(0);
   const { setScrollToTopHandler } = useFooter();
-  const [preloaderKey] = useState(() => Date.now());
+  // const [preloaderKey] = useState(() => Date.now());
 
   useEffect(() => {
     return () => setScrollToTopHandler(null);
@@ -72,7 +70,13 @@ export default function Home() {
         <AnimatedMenu />
 
         <main className="font-primary">
-          <HorizontalGrid activeIndex={active} isHidden={active === 1}>
+          <HorizontalGrid
+            activeIndex={active}
+            isHidden={active === 1}
+            topLabel="orchestrating"
+            middleLabel="the transition"
+            bottomLabel="to the future"
+          >
             <FullpageScroller
               activeIndex={active}
               onIndexChange={setActive}

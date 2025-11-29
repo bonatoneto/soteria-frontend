@@ -21,9 +21,9 @@ export default function CasesPage() {
   const getLabels = () => {
     if (showFooter) {
       return {
-        topLabel: "think",
-        middleLabel: "build",
-        bottomLabel: "scale",
+        topLabel: "orchestrating",
+        middleLabel: "the transition",
+        bottomLabel: "to the future",
       };
     } else {
       const currentCase = CASES[currentCaseIndex];
@@ -116,7 +116,7 @@ function CasesContent({
 
       clearTimeout(scrollTimeout);
 
-      // Aguarda 150ms para verificar se o scroll está estável
+      // Aguarda 150ms para verificar se o scroll está estável e evitar múltiplos triggers
       scrollTimeout = setTimeout(() => {
         if (showFooter && scrollTop < 100) {
           handleLeaveEnd();
@@ -166,7 +166,7 @@ function CasesContent({
             <CasePreview
               key={caseItem.uid}
               title={caseItem.title}
-              text={caseItem.description}
+              text={caseItem.overviewText}
               cover={caseItem.cover}
               uid={caseItem.uid}
             />

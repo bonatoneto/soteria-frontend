@@ -32,7 +32,7 @@ export const ESPECIALISTS = [
       Graduado em Design, pós-graduado em Branding com extensão de seu MBA pela Brunel University (Londres) e especialização em Gestão para Organizações do Futuro pela CESAR School, combina rigor metodológico com originalidade criativa.
     `,
     linkLinkedin: "https://www.linkedin.com/in/lucassaad/",
-    cover: "/assets/images/saad-2.png",
+    cover: "/assets/images/saad.png",
   },
   {
     uid: "andre_aguiar",

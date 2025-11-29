@@ -207,7 +207,7 @@ export default function Services() {
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>
               <h3 className="text-lg-title leading-lg-title">
-                Serviços
+                Soluções
               </h3>
             </GridItem>
             <GridItem

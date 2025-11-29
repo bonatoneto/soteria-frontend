@@ -11,7 +11,6 @@ import Footer from "@/components/Footer";
 import FullpageScroller from "@/components/FullpageScroller";
 import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
-import NumbersCase from "@/components/NumbersCase";
 import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import Section from "@/components/Section";
 import { useFooter } from "@/contexts/FooterContext";
@@ -78,7 +77,7 @@ export default function CasePage() {
   const problemSection = caseData?.problem;
   const solutionSection = caseData?.solution;
   const resultSection = caseData?.result;
-  const highlightsSection = caseData?.highlights;
+  // const highlightsSection = caseData?.highlights;
   const keyMomentsSection = caseData?.keyMoments;
 
   const slides = [

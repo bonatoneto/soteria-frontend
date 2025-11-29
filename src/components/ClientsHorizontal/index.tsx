@@ -1,10 +1,10 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, cubicBezier } from "framer-motion";
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import type { ClientApresentationProps } from "@/components/HomeSections/ClientApresentation";
+import { AnimatePresence, cubicBezier, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type ClientsHorizontalProps = {
   clients: ClientApresentationProps[];
@@ -258,6 +258,7 @@ export default function ClientsHorizontal({
             coverOpacity={1}
             animateCover={false}
             coverKey={current?.uid}
+            noCoverTransition={true}
           >
             <GridItem rowStart={1} colStart={1} colSpan={2}>
               <div className="relative">

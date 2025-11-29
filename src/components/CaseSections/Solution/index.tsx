@@ -17,7 +17,7 @@ export default function SolutionSection({
         className="lg:col-span-6! lg:col-end-7! lg:h-full lg:items-center lg:flex relative"
       >
         <h2
-          className="text-4xl md:text-lg-text leading-lg-text relative z-40 lg:top-6"
+          className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40 lg:top-6"
           dangerouslySetInnerHTML={{ __html: title }}
         ></h2>
       </GridItem>

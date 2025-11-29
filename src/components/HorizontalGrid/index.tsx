@@ -99,7 +99,7 @@ export default function HorizontalGrid({
               bottomLabel={
                 <motion.span
                   variants={labelItem}
-                  className="tracking-wide text-rp-label leading-[100%] top-1 relative lowercase whitespace-nowrap"
+                  className="tracking-wide text-rp-label leading-[100%] lg:top-0.5 3xl:top-2 4xl:top-4 relative lowercase whitespace-nowrap"
                 >
                   {bottomLabel}
                 </motion.span>
@@ -113,7 +113,7 @@ export default function HorizontalGrid({
       </div>
 
       {/* Conteúdo (fica abaixo das linhas por causa do z-index) */}
-      <div className="relative z-10 w-screen h-dvh m-0 p-0">{children}</div>
+      <div className="relative z-20 w-screen h-dvh m-0 p-0">{children}</div>
     </DividersProvider>
   );
 }

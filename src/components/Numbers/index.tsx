@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import GridContainer, { GridItem } from "@/components/GridContainer";
+import Image from "next/image";
 import AnimatedNumber from "./AnimatedNumber";
 
 type NumberItem = {
@@ -66,7 +66,7 @@ export default function Numbers({
             rowStart={item.rowStart}
             colSpan={item.colSpan}
             colStart={item.colStart}
-            className="flex items-center h-full mb-6 relative right-10 3xl:right-0"
+            className="flex items-center h-full mb-6 relative right-10"
           >
             <div className="flex flex-col items-center gap-1">
               <AnimatedNumber
@@ -78,7 +78,7 @@ export default function Numbers({
                 isActive={isActive}
               />
               <p
-                className={`w-47 text-rp-text leading-rp-text h-24 ml-10 3xl:ml-0 3xl:w-76 ${
+                className={`w-47 text-rp-text leading-rp-text h-24 ml-10 ${
                   item.marginLeft
                 }  ${titleGray ? "text-[#737373]" : ""}`}
               >
@@ -97,7 +97,7 @@ export default function Numbers({
           colStart={1}
           className="lg:hidden flex mb-2 items-center h-full justify-center px-6"
         >
-          <div className="grid grid-cols-2 gap-x-8 gap-y-4 w-full max-w-2xl ">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-4 w-full max-w-2xl">
             {numbers.map((item, index) => (
               <div key={index} className="flex flex-col items-center gap-4">
                 <AnimatedNumber

@@ -187,7 +187,7 @@ export default function Home() {
                       colSpan: 2,
                       rowStart: 2,
                       colStart: 5,
-                      marginLeft: "mr-12",
+                      marginLeft: "mr-14",
                     },
                     {
                       number: "17",

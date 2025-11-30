@@ -26,11 +26,10 @@ const variantStyles = {
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
 const labelWrapperVariants = {
-  hidden: { opacity: 0, y: 6, filter: "blur(3px)" },
+  hidden: { opacity: 1, visibility: "hidden" as const },
   show: {
     opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
+    visibility: "visible" as const,
   },
 };
 
@@ -221,13 +220,17 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           color: currentLabelColor,
           top: `${spacing}px`,
           left: `${spacing}px`,
+          WebkitBackfaceVisibility: "hidden",
+          backfaceVisibility: "hidden",
+          WebkitTransform: "translateZ(0)",
+          transform: "translateZ(0)"
         }}
-        transition={{ duration: 0.9, ease: easeExpo, delay: 1.0 }}
+        transition={{ duration: 0, ease: easeExpo, delay: 1.2 }}
       >
         {topLabelNode}
       </motion.span>
       <motion.span
-        className="divider-label tracking-wide lowercase"
+        className="divider-label tracking-wide lowercase mt-2 md:mt-3"
         variants={labelWrapperVariants}
         initial={hasPlayedIntro ? "show" : "hidden"}
         animate="show"
@@ -235,9 +238,12 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           color: currentLabelColor,
           top: "calc(50% + 0px)",
           left: `${spacing}px`,
-          transform: "translateY(-50%)",
+          transform: "translateY(-50%) translateZ(0)",
+          WebkitBackfaceVisibility: "hidden",
+          backfaceVisibility: "hidden",
+          WebkitTransform: "translateY(-50%) translateZ(0)",
         }}
-        transition={{ duration: 0.9, ease: easeExpo, delay: 1.3 }}
+        transition={{ duration: 0, ease: easeExpo, delay: 1.4 }}
       >
         {middleLabelNode}
       </motion.span>
@@ -250,8 +256,12 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
           color: currentLabelColor,
           bottom: `calc(${spacing}px - 20px)`,
           left: `${spacing}px`,
+          WebkitBackfaceVisibility: "hidden",
+          backfaceVisibility: "hidden",
+          WebkitTransform: "translateZ(0)",
+          transform: "translateZ(0)"
         }}
-        transition={{ duration: 0.9, ease: easeExpo, delay: 1.6 }}
+        transition={{ duration: 0, ease: easeExpo, delay: 1.6 }}
       >
         {bottomLabelNode}
       </motion.span>

@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import EspecialistPreview from "@/components/About/Sections/Especialists/EspecialistPreview";
 import InitialPreview from "@/components/About/Sections/Initial/InitialPreview";
 import FullpageScroller from "@/components/FullpageScroller";
 import HorizontalGrid from "@/components/HorizontalGrid";
@@ -29,12 +28,7 @@ import {
   SERVICE_MORE_INFORMATIONS,
   TECH_INFORMATIONS,
 } from "@/mock/about";
-import dynamic from "next/dynamic";
-
-const OpacityTransitionEspecialists = dynamic(
-  () => import("@/components/About/Components/OpacityTransitionEspecialists"),
-  { ssr: false }
-);
+import Especialists from "@/components/About/Sections/Especialists";
 
 function AboutPageContent() {
   const [active, setActive] = useState(0);
@@ -70,18 +64,16 @@ function AboutPageContent() {
       />
     </Section>,
     <Section variant="secondary" key="especialists">
-      <OpacityTransitionEspecialists>
-        {ESPECIALISTS.map((especialist) => (
-          <EspecialistPreview
-            key={especialist.uid}
-            title={especialist.title}
-            linkLinkedin={especialist.linkLinkedin}
-            text={especialist.description}
-            cover={especialist.cover}
-            uid={especialist.uid}
-          />
-        ))}
-      </OpacityTransitionEspecialists>
+      <Especialists
+        especialists={ESPECIALISTS.map((especialist) => ({
+          uid: especialist.uid,
+          title: especialist.title,
+          text: especialist.description,
+          cover: especialist.cover,
+          linkLinkedin: especialist.linkLinkedin,
+        }))}
+        isActive={active === 1}
+      />
     </Section>,
     !isMobile && (
       <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>

@@ -291,7 +291,7 @@ export default function ServicesPreview({
             }`}
             aria-label="Página anterior"
           >
-            <ArrowLeft className="w-8 h-8" strokeWidth={1} />
+            <ArrowLeft className="w-8 h-8 3xl:w-12 3xl:h-12 4xl:w-16 4xl:h-16" strokeWidth={1} />
           </button>
           <button
             onClick={() => handleNavigate(1)}
@@ -301,7 +301,7 @@ export default function ServicesPreview({
             }`}
             aria-label="Próxima página"
           >
-            <ArrowRight className="w-8 h-8" strokeWidth={1} />
+            <ArrowRight className="w-8 h-8 3xl:w-12 3xl:h-12 4xl:w-16 4xl:h-16" strokeWidth={1} />
           </button>
         </motion.div>
 

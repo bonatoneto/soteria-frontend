@@ -206,7 +206,7 @@ export default function Services() {
             coverOpacity={1}
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>
-              <h3 className="text-lg-title leading-lg-title">
+              <h3 className="text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative right-0.5 lg:right-3">
                 Soluções
               </h3>
             </GridItem>

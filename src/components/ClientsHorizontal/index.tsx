@@ -339,7 +339,7 @@ export default function ClientsHorizontal({
                       exit="exit"
                       className="text-rp-text leading-rp-text mb-10"
                     >
-                      {current?.description}
+                      {current?.about?.description}
                     </motion.p>
                   )}
                 </AnimatePresence>

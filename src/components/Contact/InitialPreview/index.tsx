@@ -328,14 +328,14 @@ export default function ContactUs({
               <div>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 3xl:gap-4 py-2 text-rp-form leading-rp-text cursor-pointer"
+                  className="flex items-center gap-2 3xl:gap-4 py-2 text-rp-text leading-rp-text cursor-pointer"
                   disabled={isSubmitting || isSubmitted}
                 >
                   {isSubmitted
-                    ? "Enviado"
+                    ? "enviado"
                     : isSubmitting
-                    ? "Enviando..."
-                    : "Enviar"}
+                    ? "enviando..."
+                    : "enviar"}
                   {isSubmitted ? (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -368,9 +368,9 @@ export default function ContactUs({
             {/* Política de Privacidade */}
             <motion.p
               variants={itemFadeUp}
-              className="text-xs md:text-rp-form leading-rp-text text-[#737373] mt-4"
+              className="text-rp-text leading-rp-text text-[#737373] mt-4"
             >
-              Ao clicar no botão &ldquo;Enviar&rdquo;, concordo com a{" "}
+              Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
               <Link
                 className="underline"
                 href="/Soteria - Política de Dados.pdf"

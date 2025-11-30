@@ -4,7 +4,9 @@ export type ClientApresentationProps = {
   uid: string;
   title: string;
   segment: string;
-  description: string;
+  about: {
+    description: string;
+  };
   coverImage?: string;
   coverType?: "image" | "video";
   coverOpacity?: number;
@@ -14,7 +16,7 @@ export type ClientApresentationProps = {
 export default function ClientApresentation({
   title,
   segment,
-  description,
+  about,
   coverImage,
   coverType,
   coverOpacity,
@@ -41,7 +43,7 @@ export default function ClientApresentation({
         colEnd={11}
         className="flex items-center h-full"
       >
-        <p>{description}</p>
+        <p>{about.description}</p>
       </GridItem>
     </GridContainer>
   );

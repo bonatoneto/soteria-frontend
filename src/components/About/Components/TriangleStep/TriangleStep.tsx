@@ -49,7 +49,7 @@ export default function TriangleStep({ src, index = 0, currentIndex = 0, nextInd
           width={0}
           height={0}
           sizes="100vw"
-          className="object-contain md:object-cover w-full h-full"
+          className="object-contain md:object-cover w-full h-full scale-85"
           priority
         />
       </div>

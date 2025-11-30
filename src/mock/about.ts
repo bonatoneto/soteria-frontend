@@ -145,7 +145,7 @@ export const SERVICE_MORE_INFORMATIONS = {
           — Apps
           — Embalagem
           — Editorial
-          — Sinalização e ambientação`,
+          — Sinalização<br />e ambientação`,
             `Experience Design (CX)
           — Mapeamento e otimização da jornada do usuário
           — Ecossistemas e diretrizes de experiência`,

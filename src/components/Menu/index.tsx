@@ -296,7 +296,7 @@ export default function AnimatedMenu() {
 
         {/* Links principais */}
         <nav className="grid grid-cols-12 row-span-2 h-full">
-          <ul className="flex flex-col gap-6 col-start-6 lg:col-start-7 xl:col-start-8 2xl:col-start-9 col-span-4 h-full mt-[104px] list-none">
+          <ul className="flex flex-col gap-6 col-start-6 lg:col-start-7 xl:col-start-8 2xl:col-start-9 col-span-4 h-full mt-[9.63vh] list-none">
             {menuItems.map((item, i) => (
               <li
                 key={item.link}
@@ -304,7 +304,7 @@ export default function AnimatedMenu() {
                   itemsRef.current[i] = el;
                 }}
                 onClick={() => handleNavigation(item.link)}
-                className={`text-[4rem] leading-[100%] w-fit border-b cursor-pointer transition-colors duration-300 whitespace-nowrap ${
+                className={`text-[4.167vw] leading-[100%] w-fit border-b cursor-pointer transition-colors duration-300 whitespace-nowrap ${
                   pathname === item.link
                     ? "text-basic-off-white border-basic-off-white"
                     : "text-black border-black hover:text-basic-off-white hover:border-basic-off-white"

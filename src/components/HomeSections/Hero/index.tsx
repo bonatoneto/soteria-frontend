@@ -11,7 +11,6 @@ export default function Hero() {
       coverType="video"
       cols={12}
       rows={2}
-      invert
       coverOpacity={1}
       visible={hasPlayedIntro}
     >

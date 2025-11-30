@@ -230,7 +230,7 @@ export default function ContactUs({
                 />
                 .
               </div>
-              <div className="flex gap-0 lg:gap-1 items-center">
+              <div className="flex gap-1 items-center">
                 <label className="shrink-0 text-rp-form leading-rp-text text-basic-gray-02">
                   Temos
                 </label>

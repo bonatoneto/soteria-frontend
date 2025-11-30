@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
@@ -24,7 +25,7 @@ export default function HomeTechPreview({
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
         {/* título */}
-        <h2 className="col-span-6 text-[clamp(3.75rem,7vw,10rem)] leading-lg-text text-[#737373] flex items-end">
+        <h2 className="col-span-6 text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title text-[#737373] flex items-end">
           {title}
         </h2>
         <GridItem
@@ -32,26 +33,15 @@ export default function HomeTechPreview({
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-between py-[4vh] lg:py-[8vh] h-full items-center"
+          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-between py-[4vh] 3xl:py-[10vh] lg:py-[8vh] h-full items-center"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
-                style={{
-                  width: "clamp(8rem, 14vw, 18rem)",
-                  height: "clamp(4rem, 6vh, 8rem)",
-                }}
               >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </Marquee>
@@ -65,20 +55,9 @@ export default function HomeTechPreview({
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
-                style={{
-                  width: "clamp(8rem, 14vw, 18rem)",
-                  height: "clamp(4rem, 6vh, 8rem)",
-                }}
+                className="flex items-center justify-center mx-[clamp(1rem,2.5vw,6rem)]"
               >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </Marquee>
@@ -93,19 +72,8 @@ export default function HomeTechPreview({
               <div
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
-                style={{
-                  width: "clamp(8rem, 14vw, 18rem)",
-                  height: "clamp(4rem, 6vh, 8rem)",
-                }}
               >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </Marquee>

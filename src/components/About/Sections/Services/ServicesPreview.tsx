@@ -180,7 +180,7 @@ export default function ServicesPreview({
             initial={false}
             whileInView="show"
             viewport={{ once: true, amount: 0.6 }}
-            className="relative flex items-end text-[clamp(3.75rem,8vw,10rem)] leading-[clamp(3.75rem,8vw,9rem)] col-span-2 col-start-1 text-[#737373]"
+            className="relative flex items-end text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title col-span-2 col-start-1 text-[#737373]"
           >
             {title}
           </motion.h2>

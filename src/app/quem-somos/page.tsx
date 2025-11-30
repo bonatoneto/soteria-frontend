@@ -168,11 +168,11 @@ function AboutPageContent() {
       title={TECH_INFORMATIONS.title}
       uid={TECH_INFORMATIONS.uid}
       logos={[
-        { src: "/assets/logos/clickup-logo.svg", alt: "ClickUp" },
-        { src: "/assets/logos/copado-logo.svg", alt: "Copado" },
-        { src: "/assets/logos/google-logo.svg", alt: "Google" },
-        { src: "/assets/logos/microsoft-logo.svg", alt: "Microsoft" },
-        { src: "/assets/logos/salesforce-logo.svg", alt: "Salesforce" },
+        { src: "/assets/logos/clickup.svg", alt: "ClickUp" },
+        { src: "/assets/logos/copado.svg", alt: "Copado" },
+        { src: "/assets/logos/google.svg", alt: "Google" },
+        { src: "/assets/logos/microsoft.svg", alt: "Microsoft" },
+        { src: "/assets/logos/sales-force.svg", alt: "Salesforce" },
       ]}
     />,
     <Section as="footer" key="footer" variant="secondary">

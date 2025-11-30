@@ -96,51 +96,51 @@ export default function Home() {
                 <HomeTechPreview
                   logos={[
                     {
-                      src: "/assets/clients_logos/v4_logo.png",
+                      src: "/assets/clients_logos/v4company.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/reviver_logo.png",
+                      src: "/assets/clients_logos/reviver.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/redebrasil_logo 1.png",
+                      src: "/assets/clients_logos/redebrasil.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/keune_logo.png",
+                      src: "/assets/clients_logos/keune.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/gazin_logo.png",
+                      src: "/assets/clients_logos/gazin.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/fibrafort_logo.png",
+                      src: "/assets/clients_logos/fibra-fort.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/chinagate_logo.png",
+                      src: "/assets/clients_logos/china_gate.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/Campo incorporadora_Logo.png",
+                      src: "/assets/clients_logos/campo.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/bm2_logo.png",
+                      src: "/assets/clients_logos/BM2.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/apet_logo.png",
+                      src: "/assets/clients_logos/a-pet.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/ANGELUS_LOGO.png",
+                      src: "/assets/clients_logos/grupo-angelus.svg",
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/Aliter_logo.png",
+                      src: "/assets/clients_logos/aliter.svg",
                       alt: "Cliente",
                     },
                   ]}

@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import Image from "next/image";
 import Marquee from "react-fast-marquee";
 
 type TechPreviewProps = {
@@ -18,7 +18,7 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
         {/* título */}
-        <h2 className="col-span-6 text-[clamp(3.75rem,7vw,10rem)] leading-lg-text text-[#737373] flex items-end">
+        <h2 className="col-span-6 text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title text-[#737373] flex items-end">
           {title}
         </h2>
         <GridItem
@@ -26,47 +26,31 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col gap-[clamp(1rem,6.957vh,5rem)] mb-4 justify-center lg:justify-between py-[6vh] lg:py-[10vh] 3xl:py-[12vh] h-full items-center"
+          className="relative flex flex-col gap-[clamp(1rem,6.957vh,5rem)]justify-center lg:justify-evenly h-full items-center"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
-                style={{
-                  width: 'clamp(10rem, 16vw, 20rem)',
-                  height: 'clamp(4rem, 8vh, 10rem)'
-                }}
+                className="flex items-center justify-center mx-[clamp(1rem,2.5vw,6rem)]"
               >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </Marquee>
-          <Marquee direction="right" speed={40} className="flex w-screen" play={true} loop={0}>
+          <Marquee
+            direction="right"
+            speed={40}
+            className="flex w-screen"
+            play={true}
+            loop={0}
+          >
             {duplicatedLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
-                style={{
-                  width: 'clamp(10rem, 16vw, 20rem)',
-                  height: 'clamp(4rem, 8vh, 10rem)'
-                }}
+                className="flex items-center justify-center mx-[clamp(1rem,2.5vw,6rem)]"
               >
-                <Image
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="object-contain filter grayscale hover:grayscale-0 transition-all duration-300 w-full h-full"
-                />
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </Marquee>

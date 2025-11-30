@@ -8,12 +8,12 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export default function View() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [shouldShow, setShouldShow] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [hasMovedMouse, setHasMovedMouse] = useState(false);
   const { isMenuOpen } = useMenu();
 
   let isFooterVisible = false;
@@ -25,9 +25,15 @@ export default function View() {
   }
 
   const requestRef = useRef<number | null>(null);
-  const targetPosition = useRef({ x: 0, y: 0 });
+  const targetPosition = useRef({
+    x: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
+    y: typeof window !== 'undefined' ? window.innerHeight / 2 : 0
+  });
   const menuCloseTimer = useRef<NodeJS.Timeout | null>(null);
-  const initialPositionSet = useRef(false);
+  const [position, setPosition] = useState(() => ({
+    x: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
+    y: typeof window !== 'undefined' ? window.innerHeight / 2 : 0
+  }));
 
   useEffect(() => {
     requestAnimationFrame(() => setMounted(true));
@@ -68,15 +74,16 @@ export default function View() {
     };
   }, [isMenuOpen, isFooterVisible]);
 
+  // Rastreia o mouse e atualiza a posição alvo
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (!initialPositionSet.current) {
-        setPosition({ x: e.clientX, y: e.clientY });
-        initialPositionSet.current = true;
+      if (!hasMovedMouse) {
+        setHasMovedMouse(true);
       }
 
       targetPosition.current = { x: e.clientX, y: e.clientY };
 
+      // Verifica proximidade do botão de menu
       const menuButtonX = window.innerWidth - 48 - 48;
       const menuButtonY = 56;
       const menuButtonWidth = 48;
@@ -98,17 +105,8 @@ export default function View() {
         const dy = targetPosition.current.y - prev.y;
         const delay = 0.15;
 
-        const viewWidth = 160;
-        const viewHeight = 80;
-
-        let newX = prev.x + dx * delay;
-        let newY = prev.y + dy * delay;
-
-        const maxX = window.innerWidth - viewWidth;
-        const maxY = window.innerHeight;
-
-        newX = Math.max(0, Math.min(newX, maxX));
-        newY = Math.max(viewHeight, Math.min(newY, maxY));
+        const newX = prev.x + dx * delay;
+        const newY = prev.y + dy * delay;
 
         return { x: newX, y: newY };
       });
@@ -125,9 +123,9 @@ export default function View() {
         cancelAnimationFrame(requestRef.current);
       }
     };
-  }, []);
+  }, [hasMovedMouse]);
 
-  if (!mounted || !visible || !shouldShow || isMobile) return null;
+  if (!mounted || !visible || !shouldShow || isMobile || !hasMovedMouse) return null;
 
   const showView = shouldShow && !isNearMenuButton;
 
@@ -143,7 +141,7 @@ export default function View() {
           style={{
             left: `${position.x}px`,
             top: `${position.y}px`,
-            transform: "translate(0, -100%)",
+            transform: "translate(-50%, -50%)",
             zIndex: 998,
           }}
         >

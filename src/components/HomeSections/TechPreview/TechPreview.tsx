@@ -32,7 +32,7 @@ export default function HomeTechPreview({
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col  mb-4 justify-between py-[4vh] lg:py-[8vh] h-full items-center"
+          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-between py-[4vh] lg:py-[8vh] h-full items-center"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (
@@ -40,7 +40,7 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
                 style={{
-                  width: "clamp(10rem, 14vw, 18rem)",
+                  width: "clamp(8rem, 14vw, 18rem)",
                   height: "clamp(4rem, 6vh, 8rem)",
                 }}
               >
@@ -67,7 +67,7 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
                 style={{
-                  width: "clamp(10rem, 14vw, 18rem)",
+                  width: "clamp(8rem, 14vw, 18rem)",
                   height: "clamp(4rem, 6vh, 8rem)",
                 }}
               >
@@ -94,7 +94,7 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
                 style={{
-                  width: "clamp(10rem, 14vw, 18rem)",
+                  width: "clamp(8rem, 14vw, 18rem)",
                   height: "clamp(4rem, 6vh, 8rem)",
                 }}
               >

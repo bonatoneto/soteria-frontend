@@ -24,7 +24,13 @@ export default function MarqueeImages({
           {images.map((image, index) => (
             <div
               key={index}
-              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+              className="relative"
+              style={{
+                marginLeft: 'clamp(1rem, 2vw, 2rem)',
+                marginRight: 'clamp(1rem, 2vw, 2rem)',
+                width: 'clamp(80px, 12vw, 150px)',
+                aspectRatio: '15/4'
+              }}
             >
               <Image
                 src={image}
@@ -40,7 +46,13 @@ export default function MarqueeImages({
           {images.map((image, index) => (
             <div
               key={index}
-              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+              className="relative"
+              style={{
+                marginLeft: 'clamp(1rem, 2vw, 2rem)',
+                marginRight: 'clamp(1rem, 2vw, 2rem)',
+                width: 'clamp(80px, 12vw, 150px)',
+                aspectRatio: '15/4'
+              }}
             >
               <Image
                 src={image}
@@ -56,7 +68,13 @@ export default function MarqueeImages({
           {images.map((image, index) => (
             <div
               key={index}
-              className="mx-8 w-[clamp(100px,15vw,150px)] aspect-[15/4] relative"
+              className="relative"
+              style={{
+                marginLeft: 'clamp(1rem, 2vw, 2rem)',
+                marginRight: 'clamp(1rem, 2vw, 2rem)',
+                width: 'clamp(80px, 12vw, 150px)',
+                aspectRatio: '15/4'
+              }}
             >
               <Image
                 src={image}

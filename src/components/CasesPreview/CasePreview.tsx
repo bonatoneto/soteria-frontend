@@ -156,7 +156,7 @@ export default function CasePreview({
                     href={`/cases/${uid}`}
                     className="flex items-center gap-2 p-3 text-lg"
                   >
-                    ver Case
+                    ver case
                     <Image
                       src="/assets/icons/top-right-arrow.svg"
                       alt="Top right arrow"

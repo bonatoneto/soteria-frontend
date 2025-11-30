@@ -163,7 +163,7 @@ export default function ContactUs({
           rowStart={2}
           colStart={1}
           colEnd={13}
-          className="w-full self-start pt-8 2xl:col-start-3! 2xl:col-end-11! flex flex-col h-full justify-between"
+          className="w-full self-start pt-8 2xl:col-start-3! 2xl:col-end-11! flex flex-col h-full justify-between md:justify-start"
         >
           <form
             onSubmit={handleSubmit(onSubmit)}
@@ -370,7 +370,7 @@ export default function ContactUs({
           {/* Política de Privacidade - fora do form, mas dentro do GridItem */}
           <motion.p
             variants={itemFadeUp}
-            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1"
+            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-4"
           >
             Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
             <Link

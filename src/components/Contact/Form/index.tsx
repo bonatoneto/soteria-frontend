@@ -163,7 +163,7 @@ export default function ContactUs({
           rowStart={2}
           colStart={1}
           colEnd={13}
-          className="w-full self-start pt-8 2xl:col-start-3! 2xl:col-end-11!"
+          className="w-full self-start pt-8 2xl:col-start-3! 2xl:col-end-11! flex flex-col h-full justify-between"
         >
           <form
             onSubmit={handleSubmit(onSubmit)}
@@ -324,11 +324,11 @@ export default function ContactUs({
             </motion.div>
 
             {/* Botão Enviar */}
-            <motion.div variants={itemFadeUp} className="flex mt-2 md:mt-4">
+            <motion.div variants={itemFadeUp} className="flex mt-0 md:mt-2">
               <div>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 3xl:gap-4 py-2 text-rp-text leading-rp-text cursor-pointer"
+                  className="flex items-center gap-2 3xl:gap-4 text-rp-text leading-rp-text cursor-pointer"
                   disabled={isSubmitting || isSubmitted}
                 >
                   {isSubmitted
@@ -364,23 +364,23 @@ export default function ContactUs({
                 </button>
               </div>
             </motion.div>
-
-            {/* Política de Privacidade */}
-            <motion.p
-              variants={itemFadeUp}
-              className="text-rp-text leading-rp-text text-[#737373] mt-4"
-            >
-              Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
-              <Link
-                className="underline"
-                href="/Soteria - Política de Dados.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Política de Privacidade.
-              </Link>
-            </motion.p>
           </form>
+
+          {/* Política de Privacidade - fora do form, mas dentro do GridItem */}
+          <motion.p
+            variants={itemFadeUp}
+            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1"
+          >
+            Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
+            <Link
+              className="underline"
+              href="/Soteria - Política de Dados.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de Privacidade.
+            </Link>
+          </motion.p>
         </GridItem>
       </GridContainer>
     </motion.div>

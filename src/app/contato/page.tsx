@@ -65,7 +65,7 @@ const polygonInformations = {
 
 const serviceInformations = {
   uid: "services",
-  title: "Serviços",
+  title: "Soluções",
   description: `
   Nosso framework organizacional foi desenvolvido para
 alinhar estratégia, processos e pessoas em torno de objetivos comuns, garantindo eficiência, inovação e crescimento sustentável. Ele se estrutura em quatro pilares principais:
@@ -75,7 +75,7 @@ alinhar estratégia, processos e pessoas em torno de objetivos comuns, garantind
 
 const serviceMoreInformations = {
   uid: "servicMoreInformations",
-  title: "Serviços",
+  title: "Soluções",
 
   cover: "/assets/images/hands-image.png",
 

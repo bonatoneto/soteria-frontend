@@ -82,20 +82,16 @@ export default function Home() {
               onIndexChange={setActive}
               onScrollToIndexReady={handleScrollToIndexReady}
             >
-              {/* SLIDE 1 – HERO */}
               <Section variant="primary">
                 <Hero />
               </Section>
 
-              {/* SLIDE 2 – VÍDEO */}
               <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/Soteria_-_Video_Institucional_V2.mp4" />
 
-              {/* SLIDE 3 – MANIFESTO */}
               <Section variant="secondary">
                 <ManifestSection />
               </Section>
 
-              {/* SLIDE 4 – Clientes */}
               <Section variant="secondary">
                 <HomeTechPreview
                   logos={[
@@ -212,12 +208,10 @@ export default function Home() {
                 />
               </Section>
 
-              {/* SLIDE 6 – DRIVERS */}
               <Section variant="primary">
                 <Drivers drives={MOCK_DRIVE} isActive={active === 6} />
               </Section>
 
-              {/* SLIDE 7 – SERVIÇOS */}
               <Section variant="primary">
                 <Services />
               </Section>
@@ -229,12 +223,10 @@ export default function Home() {
                 />
               </Section>
 
-              {/* SLIDE 8 – TESTEMUNHOS */}
               <Section variant="secondary">
                 <Testimonials />
               </Section>
 
-              {/* SLIDE 9 – FOOTER */}
               <Section as="footer" variant="secondary">
                 <Footer showBackToTop={true} />
               </Section>

@@ -171,7 +171,7 @@ export const CASES = [
   {
     uid: "angelus",
     title: "Angelus",
-    description: "Dados unificados, oportunidades capturadas estrategicamente: como a visão 360º gerou 32% em vendas e 13% em retenção em apenas 6 meses.",
+    description: "Dados unificados, oportunidades capturadas estrategicamente: como a visão 360º aumentou as vendas em 32% e a retenção em 13% em apenas 6 meses.",
     overviewText: "O Grupo Angelus, referência em assistência familiar no Sul do Brasil, se deparava com dados fragmentados entre vendas e atendimento, dificultando o alinhamento entre áreas e restringindo a capacidade de antecipar oportunidades. A Soteria conduziu um projeto de transformação digital com mentoria executiva, redesenho de processos e implementação do ecossistema Salesforce, gerando um aumento de 32% nas vendas digitais, 13% na retenção de clientes nos primeiros 6 meses, e inteligência estratégica em todo o ciclo de relacionamento.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-6-Angelus-00.png",
     category: "Assistência familiar",
@@ -467,7 +467,7 @@ export const CASES = [
   {
     uid: "yoshii",
     title: "A.Yoshii",
-    description: "De risco operacional a epicentro de relacionamento: como restaurar a confiança do cliente transformou o Digital Engagement em diferencial premium.",
+    description: "De risco operacional a epicentro de relacionamento: como restaurar a confiança do cliente transformou o Digital Engagement em diferencial competitivo premium.",
     overviewText: "A A.Yoshii, uma das principais incorporadoras de alto padrão do Sul do Brasil, havia investido em Salesforce Digital Engagement para elevar o relacionamento com clientes via WhatsApp. Mas a implementação deixou lacunas críticas: falhas frequentes, ausência de rastreabilidade e recusa da equipe comercial em usar a ferramenta transformaram o investimento em risco operacional. A Soteria mapeou as vulnerabilidades técnicas, readequou a arquitetura e restaurou a confiança, transformando o Digital Engagement em epicentro de relacionamento.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/ayoshi/Soteria---Thumbs-A.Yoshii.psd.png",
     category: "Incorporação imobiliária",

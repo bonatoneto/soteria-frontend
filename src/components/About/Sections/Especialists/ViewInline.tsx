@@ -72,6 +72,11 @@ export default function ViewInline({
     };
   }, [isMenuOpen]);
 
+  // Reseta hasMovedMouse quando o especialista mudar (children)
+  useEffect(() => {
+    setHasMovedMouse(false);
+  }, [children]);
+
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!hasMovedMouse) {
@@ -136,7 +141,8 @@ export default function ViewInline({
     shouldShow &&
     !isNearMenuButton &&
     !isMobile &&
-    isHovering;
+    isHovering &&
+    hasMovedMouse;
 
   const tooltipContent = (
     <AnimatePresence>

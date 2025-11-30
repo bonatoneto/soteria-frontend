@@ -149,12 +149,12 @@ export default function ServicesPreview({
     animate: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.6, ease: easeExpo },
+      transition: { duration: 0.6, ease: easeExpo, delay: 0 },
     },
     exit: (direction: 1 | -1) => ({
       opacity: 0,
       x: direction > 0 ? "-100%" : "100%",
-      transition: { duration: 0.5, ease: easeExpo },
+      transition: { duration: 0.5, ease: easeExpo, delay: 0 },
     }),
   };
 
@@ -213,23 +213,23 @@ export default function ServicesPreview({
         </GridItem>
 
         {/* Segunda coluna - Primeiro conteúdo */}
-        {currentSlideData.content[0] && (
-          <GridItem
-            colStart={4}
-            colSpan={4}
-            rowStart={2}
-            className="relative h-full flex items-center xl:col-start-2! xl:col-span-2! 2xl:col-start-3!"
-          >
-            <div className="h-full flex max-h-52">
-              <AnimatePresence custom={dir} mode="wait">
-                <motion.div
-                  key={`content-0-${globalIndex}`}
-                  custom={dir}
-                  variants={slide}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                >
+        <GridItem
+          colStart={4}
+          colSpan={4}
+          rowStart={2}
+          className="relative h-full flex items-center xl:col-start-2! xl:col-span-2! 2xl:col-start-3!"
+        >
+          <div className="h-full flex max-h-52">
+            <AnimatePresence custom={dir} mode="wait">
+              <motion.div
+                key={`content-0-${globalIndex}`}
+                custom={dir}
+                variants={slide}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                {currentSlideData.content[0] && (
                   <div className="space-y-2">
                     {currentSlideData.content[0].map((paragraph: string, idx: number) => (
                       <p
@@ -239,30 +239,30 @@ export default function ServicesPreview({
                       />
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </GridItem>
-        )}
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </GridItem>
 
         {/* Terceira coluna - Segundo conteúdo */}
-        {currentSlideData.content[1] && (
-          <GridItem
-            colStart={9}
-            colSpan={4}
-            rowStart={2}
-            className="relative h-full flex items-center xl:col-start-5! xl:col-span-2!"
-          >
-            <div className="h-full flex max-h-52">
-              <AnimatePresence custom={dir} mode="wait">
-                <motion.div
-                  key={`content-1-${globalIndex}`}
-                  custom={dir}
-                  variants={slide}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                >
+        <GridItem
+          colStart={9}
+          colSpan={4}
+          rowStart={2}
+          className="relative h-full flex items-center xl:col-start-5! xl:col-span-2!"
+        >
+          <div className="h-full flex max-h-52">
+            <AnimatePresence custom={dir} mode="wait">
+              <motion.div
+                key={`content-1-${globalIndex}`}
+                custom={dir}
+                variants={slide}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                {currentSlideData.content[1] && (
                   <div className="space-y-2">
                     {currentSlideData.content[1].map((paragraph: string, idx: number) => (
                       <p
@@ -272,11 +272,11 @@ export default function ServicesPreview({
                       />
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </GridItem>
-        )}
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </GridItem>
 
         {/* Botões de navegação do carousel */}
         <motion.div

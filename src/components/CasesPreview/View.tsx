@@ -26,13 +26,13 @@ export default function View() {
 
   const requestRef = useRef<number | null>(null);
   const targetPosition = useRef({
-    x: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
-    y: typeof window !== 'undefined' ? window.innerHeight / 2 : 0
+    x: typeof window !== "undefined" ? window.innerWidth / 2 : 0,
+    y: typeof window !== "undefined" ? window.innerHeight / 2 : 0,
   });
   const menuCloseTimer = useRef<NodeJS.Timeout | null>(null);
   const [position, setPosition] = useState(() => ({
-    x: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
-    y: typeof window !== 'undefined' ? window.innerHeight / 2 : 0
+    x: typeof window !== "undefined" ? window.innerWidth / 2 : 0,
+    y: typeof window !== "undefined" ? window.innerHeight / 2 : 0,
   }));
 
   useEffect(() => {
@@ -41,15 +41,16 @@ export default function View() {
 
   useEffect(() => {
     const checkMobile = () => {
-      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
       const isSmallScreen = window.innerWidth < 768;
       setIsMobile(isTouchDevice || isSmallScreen);
     };
 
     checkMobile();
-    window.addEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
 
-    return () => window.removeEventListener('resize', checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   useEffect(() => {
@@ -125,9 +126,10 @@ export default function View() {
     };
   }, [hasMovedMouse]);
 
-  if (!mounted || !visible || !shouldShow || isMobile || !hasMovedMouse) return null;
-
   const showView = shouldShow && !isNearMenuButton;
+
+  if (!mounted || !visible || !shouldShow || isMobile || !hasMovedMouse)
+    return null;
 
   return createPortal(
     <AnimatePresence>

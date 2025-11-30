@@ -88,7 +88,7 @@ export default function Home() {
               </Section>
 
               {/* SLIDE 2 – VÍDEO */}
-              <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/Soteria+-+Video+Institucional+V1.mp4" />
+              <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/Soteria_-_Video_Institucional_V2.mp4" />
 
               {/* SLIDE 3 – MANIFESTO */}
               <Section variant="secondary">

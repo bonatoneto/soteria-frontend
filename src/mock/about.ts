@@ -102,7 +102,7 @@ export const SERVICE_MORE_INFORMATIONS = {
   categories: [
     {
       name: "Estratégia",
-      cover: "/assets/images/hands-image.png",
+      cover: "/assets/images/strategia.png",
       slides: [
         {
           content: [
@@ -164,7 +164,7 @@ export const SERVICE_MORE_INFORMATIONS = {
     },
     {
       name: "Cultura",
-      cover: "/assets/images/hands-image.png",
+      cover: "/assets/images/cultura.png",
       slides: [
         {
           content: [`
@@ -203,7 +203,7 @@ export const SERVICE_MORE_INFORMATIONS = {
     },
     {
       name: "Tecnologia",
-      cover: "/assets/images/hands-image.png",
+      cover: "/assets/images/tecnologia.png",
       slides: [
         {
           content: [

@@ -240,7 +240,7 @@ export default function AnimatedMenu() {
       {showMenuButton && (
         <div
           onClick={() => setIsActive(true)}
-          className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer z-1000 transition-all duration-500
+          className={`fixed top-8 right-4 md:top-14 md:right-11 cursor-pointer! z-1000 transition-all duration-500
             ${
               showBackToTop
                 ? "opacity-0 pointer-events-none"

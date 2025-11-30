@@ -1,9 +1,12 @@
-import Link from "next/link";
+"use client";
+
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import { useDividers } from "@/contexts/DividersContext";
-import { motion, cubicBezier } from "framer-motion";
-import View from "./View";
+import { cubicBezier, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import View from "./View";
 
 export type CasePreviewProps = {
   title?: string;
@@ -47,11 +50,33 @@ export default function CasePreview({
   uid,
 }: CasePreviewProps) {
   const { hasPlayedIntro } = useDividers();
+  const [isNearMenuButton, setIsNearMenuButton] = useState(false);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const menuButtonX = window.innerWidth - 48 - 48;
+      const menuButtonY = 56;
+      const menuButtonWidth = 48;
+      const menuButtonHeight = 48;
+      const proximityMargin = 48;
+
+      const isNear =
+        e.clientX >= menuButtonX - proximityMargin &&
+        e.clientX <= menuButtonX + menuButtonWidth + proximityMargin &&
+        e.clientY >= menuButtonY - proximityMargin &&
+        e.clientY <= menuButtonY + menuButtonHeight + proximityMargin;
+
+      setIsNearMenuButton(isNear);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
     <>
       <div className="hidden lg:block">
-        <Link href={`/cases/${uid}`}>
+        <Link href={`/cases/${uid}`} className={isNearMenuButton ? "" : "cursor-none"}>
           <div className="relative">
             <GridContainer
               cover={cover}
@@ -131,7 +156,7 @@ export default function CasePreview({
                     href={`/cases/${uid}`}
                     className="flex items-center gap-2 p-3 text-lg"
                   >
-                    Ver Case
+                    ver Case
                     <Image
                       src="/assets/icons/top-right-arrow.svg"
                       alt="Top right arrow"

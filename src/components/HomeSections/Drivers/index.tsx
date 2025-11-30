@@ -233,7 +233,7 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                 coverOpacity={1}
               >
                 <GridItem rowStart={1} colStart={1} colSpan={2}>
-                  <h3 className="text-lg-title leading-lg-title right-0.5 lg:right-3 relative">
+                  <h3 className="text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative right-0.5 lg:right-3">
                     Drivers
                   </h3>
                 </GridItem>

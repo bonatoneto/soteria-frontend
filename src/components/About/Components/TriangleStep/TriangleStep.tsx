@@ -1,22 +1,47 @@
 "use client";
 
+import gsap from "gsap";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 type TriangleStepProps = {
-  src: string;
+  src?: string;
+  index?: number;
+  currentIndex?: number;
+  nextIndex?: number;
 };
 
-const easeExpo = [0.22, 1, 0.36, 1] as const;
+export default function TriangleStep({ src, index = 0, currentIndex = 0, nextIndex = 0 }: TriangleStepProps) {
+  const imageRef = useRef<HTMLDivElement>(null);
 
-export default function TriangleStep({ src }: TriangleStepProps) {
+  // Calcula o scale baseado no nextIndex ou currentIndex
+  // Usa nextIndex se for diferente de currentIndex (durante transição)
+  const baseScale = 0.5;
+  const scaleIncrement = 0.1;
+  const activeIndex = nextIndex !== currentIndex ? nextIndex : currentIndex;
+  const calculatedScale = Math.min(1, baseScale + (activeIndex * scaleIncrement));
+
+  useEffect(() => {
+    if (!imageRef.current) return;
+
+    gsap.to(imageRef.current, {
+      scale: calculatedScale,
+      duration: 0.8,
+      ease: "expo.out",
+    });
+  }, [calculatedScale]);
+
+  // Se não houver src, retorna apenas um div vazio (tela limpa)
+  if (!src) {
+    return <div className="absolute inset-0 top-1 md:top-3 flex items-center justify-center overflow-hidden" />;
+  }
+
   return (
     <div className="absolute inset-0 top-1 md:top-3 flex items-center justify-center overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0.6 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: easeExpo }}
-        className="relative h-[85vh] max-w-full scale-90 md:scale-100"
+      <div
+        ref={imageRef}
+        className="relative h-[85vh] max-w-full"
+        style={{ opacity: 1 }}
       >
         <Image
           src={src}
@@ -27,7 +52,7 @@ export default function TriangleStep({ src }: TriangleStepProps) {
           className="object-contain md:object-cover w-full h-full"
           priority
         />
-      </motion.div>
+      </div>
     </div>
   );
 }

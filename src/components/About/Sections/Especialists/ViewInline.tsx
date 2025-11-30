@@ -25,6 +25,7 @@ export default function ViewInline({
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [hasMovedMouse, setHasMovedMouse] = useState(false);
   const { isMenuOpen } = useMenu();
 
   const requestRef = useRef<number | null>(null);
@@ -73,6 +74,10 @@ export default function ViewInline({
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
+      if (!hasMovedMouse) {
+        setHasMovedMouse(true);
+      }
+
       targetPosition.current = { x: e.clientX, y: e.clientY };
 
       const menuButtonX = window.innerWidth - 48 - 48;
@@ -167,7 +172,7 @@ export default function ViewInline({
   return (
     <>
       <div
-        className={className}
+        className={`${className} ${isNearMenuButton ? '' : 'cursor-none'}`}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
       >

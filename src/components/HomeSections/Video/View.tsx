@@ -4,7 +4,7 @@ import { useFooter } from "@/contexts/FooterContext";
 import { useMenu } from "@/contexts/MenuContext";
 import { useVideo } from "@/contexts/VideoContext";
 import { AnimatePresence, motion } from "framer-motion";
-import { Play, Pause } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 

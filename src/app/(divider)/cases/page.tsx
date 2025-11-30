@@ -23,9 +23,9 @@ function CasesPageContent() {
   const getLabels = () => {
     if (isFooter) {
       return {
-        topLabel: "orchestrating",
-        middleLabel: "the transition",
-        bottomLabel: "to the future",
+        topLabel: "think",
+        middleLabel: "build",
+        bottomLabel: "scale",
       };
     } else {
       const currentCase = CASES[active];

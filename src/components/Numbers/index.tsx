@@ -109,7 +109,7 @@ export default function Numbers({
                   isActive={isActive}
                 />
                 <p
-                  className={`text-rp-text leading-rp-text md:text-[0.938vw] text-center ${
+                  className={`text-rp-text leading-rp-text md:text-[0.938vw] text-center max-w-26 ${
                     titleGray ? "text-[#737373]" : ""
                   }`}
                 >

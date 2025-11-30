@@ -32,7 +32,7 @@ export default function Footer({
       window.dispatchEvent(new CustomEvent("navigate-to-form"));
     } else {
       // Marca no sessionStorage que queremos ir para o form
-      sessionStorage.setItem('scrollToForm', 'true');
+      sessionStorage.setItem("scrollToForm", "true");
       // Navega para a página de contato
       router.push("/contato");
     }
@@ -90,18 +90,21 @@ export default function Footer({
           </div>
         </GridItem>
 
-        {/* desktop */}
+        {/* Menu - desktop */}
         <GridItem
           rowStart={1}
+          colStart={9}
           colSpan={1}
-          colStart={8}
-          className="hidden md:flex h-full items-end mb-6 xl:col-start-9!"
+          className="hidden md:flex h-full mb-[2.083vw]"
         >
-          <div className="flex gap-5 lg:gap-36 max-h-[460px]">
-            <div className="flex flex-col gap-26 text-rp-text leading-rp-text justify-between">
-              <div className="flex flex-col gap-8">
+          {/* Wrapper: altura total da row */}
+          <div className="w-full h-full flex flex-col justify-end">
+            {/* Container: da metade até o final */}
+            <div className="h-[60%] flex flex-col justify-between text-rp-text leading-rp-text">
+              {/* Items do topo */}
+              <div className="flex flex-col" style={{ gap: '0.625vw' }}>
                 <span className="uppercase">Menu</span>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col" style={{ gap: '0.156vw' }}>
                   <li>
                     <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
@@ -144,8 +147,9 @@ export default function Footer({
                   </li>
                 </ul>
               </div>
+              {/* Item do fundo */}
               <a
-                className="hover:underline hover:text-basic-off-white transition-all duration-200 mt-4 whitespace-nowrap"
+                className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
                 href="/Soteria - Política de Dados.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -153,10 +157,24 @@ export default function Footer({
                 política de privacidade
               </a>
             </div>
-            <div className="flex flex-col gap-6 text-rp-text leading-rp-text justify-between">
-              <div className="flex flex-col gap-8">
+          </div>
+        </GridItem>
+
+        {/* Social - desktop */}
+        <GridItem
+          rowStart={1}
+          colStart={11}
+          colSpan={1}
+          className="hidden md:flex h-full mb-[2.083vw]"
+        >
+          {/* Wrapper: altura total da row */}
+          <div className="w-full h-full flex flex-col justify-end">
+            {/* Container: da metade até o final */}
+            <div className="h-[60%] flex flex-col justify-between text-rp-text leading-rp-text">
+              {/* Items do topo */}
+              <div className="flex flex-col" style={{ gap: '0.625vw' }}>
                 <span className="uppercase">Social</span>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col" style={{ gap: '0.156vw' }}>
                   <li>
                     <a
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
@@ -179,6 +197,7 @@ export default function Footer({
                   </li>
                 </ul>
               </div>
+              {/* Item do fundo */}
               <span className="whitespace-nowrap">curitiba, brasil</span>
             </div>
           </div>

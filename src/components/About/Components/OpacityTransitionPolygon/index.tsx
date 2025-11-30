@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import { ReactElement, ReactNode, useEffect, useRef, useState, cloneElement, isValidElement } from "react";
+import { cloneElement, isValidElement, ReactElement, ReactNode, useEffect, useRef, useState } from "react";
 
 interface Props {
   children: ReactNode[];
@@ -328,11 +328,15 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       {children.map((child, index) => {
         // Clona o child e passa o currentIndex e nextIndex como props
         const childWithProps = isValidElement(child)
-          ? cloneElement(child as ReactElement<any>, {
+          ? cloneElement(child as ReactElement<{
+              index?: number;
+              currentIndex?: number;
+              nextIndex?: number;
+            }>, {
               index,
               currentIndex,
               nextIndex,
-            } as any)
+            })
           : child;
 
         return (

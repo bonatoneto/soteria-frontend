@@ -88,7 +88,7 @@ export const POLYGON_INFORMATIONS = {
 
 export const SERVICE_INFORMATIONS = {
   uid: "services",
-  title: "Serviços",
+  title: "Soluções",
   description: `
     Nossa metodologia alinha estratégia, cultura e tecnologia com um único objetivo: conectar negócios e pessoas, construindo relacionamentos que redefinem o futuro das organizações.
   `,
@@ -97,7 +97,7 @@ export const SERVICE_INFORMATIONS = {
 
 export const SERVICE_MORE_INFORMATIONS = {
   uid: "servicMoreInformations",
-  title: "Serviços",
+  title: "Soluções",
 
   categories: [
     {
@@ -130,12 +130,12 @@ export const SERVICE_MORE_INFORMATIONS = {
           content: [
             `Verbal Identity
             — Naming e tagline
-            — Tom de voz e mensagens-chave
+            — Tom de voz e<br />mensagens-chave
             — Narrativa da marca e manifesto`,
             `Visual Identity
             — Logo e sistema de identidade visual
             — Motion identity
-            — Toolkit e diretrizes<br />de marca`,
+            — Toolkit e<br />diretrizes de marca`,
           ],
         },
         {

@@ -126,14 +126,20 @@ function AboutPageContent() {
     //     />
     //   </Section>
     // ),
-    !isMobile && (
-      <ServicesPreview
-        key={SERVICE_MORE_INFORMATIONS.uid}
-        uid={SERVICE_MORE_INFORMATIONS.uid}
-        title={SERVICE_MORE_INFORMATIONS.title}
-        categories={SERVICE_MORE_INFORMATIONS.categories}
-      />
-    ),
+    ...(!isMobile
+      ? SERVICE_MORE_INFORMATIONS.categories.map((category, idx) => (
+          <Section
+            variant="secondary"
+            key={`${SERVICE_MORE_INFORMATIONS.uid}-desktop-${idx}`}
+          >
+            <ServicesPreview
+              uid={`${SERVICE_MORE_INFORMATIONS.uid}-${idx}`}
+              title={SERVICE_MORE_INFORMATIONS.title}
+              categories={[category]}
+            />
+          </Section>
+        ))
+      : []),
     isMobile && (
       <Section variant="secondary" key={SERVICE_INFORMATIONS.uid}>
         <InitialPreview

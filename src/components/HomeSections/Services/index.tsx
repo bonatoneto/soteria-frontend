@@ -217,7 +217,7 @@ export default function Services() {
                   xl:col-start-9 xl:col-span-3"
             >
               <p className="text-rp-text leading-rp-text">
-                Em um mundo de rápidas mudanças, existimos como um ecossistema vivo que se adapta constantemente para reinventar negócios e transformar futuros em realidade.
+                Nossa metodologia alinha estratégia, cultura e tecnologia com um único objetivo: conectar negócios e pessoas, construindo relacionamentos que redefinem o futuro das organizações.
               </p>
             </GridItem>
           </GridContainer>

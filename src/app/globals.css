@@ -32,6 +32,7 @@
   --text-rp-text: clamp(0.75rem, 0.938vw, 2.25rem);
   --text-rp-label: clamp(0.625rem, 0.833vw, 1.875rem);
   --text-rp-form: clamp(0.75rem, 1.25vw, 2.5rem);
+  --text-rp-drive: clamp(1.75rem, 4.167vw, 4rem);
   --leading-rp-text: 120%;
   --leading-lg-title: 95%;
   --leading-lg-text: 109%;
@@ -68,6 +69,7 @@
   --text-rp-text: var(--text-rp-text);
   --text-rp-label: var(--text-rp-label);
   --text-rp-form: var(--text-rp-form);
+  --text-rp-drive: var(--text-rp-drive);
   --leading-lg-title: var(--leading-lg-title);
   --leading-lg-text: var(--leading-lg-text);
   --leading-sm-text: var(--leading-sm-text);

@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactElement, ReactNode, useEffect, useRef, useState, cloneElement, isValidElement } from "react";
 
 interface Props {
   children: ReactNode[];
@@ -11,6 +11,8 @@ export default function OpacityTransitionPolygon({ children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isTransitioning = useRef(false);
   const currentIndexRef = useRef(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [nextIndex, setNextIndex] = useState(0);
   const [hasCompletedOnce, setHasCompletedOnce] = useState(false);
   const hasEnteredOnce = useRef(false);
 
@@ -124,6 +126,10 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       e.preventDefault();
       e.stopPropagation();
+
+      // Atualiza nextIndex IMEDIATAMENTE
+      setNextIndex(nextIndex);
+
       isTransitioning.current = true;
       blockFullpageScroll();
       performTransition(nextIndex);
@@ -181,6 +187,9 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       // Valida o próximo índice
       if (nextIndex < 0 || nextIndex >= children.length) return;
+
+      // Atualiza nextIndex IMEDIATAMENTE para que o scale comece a mudar
+      setNextIndex(nextIndex);
 
       // Marca como transitando IMEDIATAMENTE
       isTransitioning.current = true;
@@ -246,6 +255,7 @@ export default function OpacityTransitionPolygon({ children }: Props) {
       }
 
       currentIndexRef.current = nextIndex;
+      setCurrentIndex(nextIndex);
       isTransitioning.current = false;
 
       // Se chegou no último step, marca como completado e desbloqueia
@@ -315,23 +325,46 @@ export default function OpacityTransitionPolygon({ children }: Props) {
         WebkitOverflowScrolling: "touch",
       }}
     >
-      {children.map((child, index) => (
-        <div
-          key={index}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            opacity: hasCompletedOnce ? (index === children.length - 1 ? 1 : 0) : (index === 0 ? 1 : 0),
-            display: hasCompletedOnce ? (index === children.length - 1 ? "block" : "none") : (index === 0 ? "block" : "none"),
-            willChange: "opacity, transform",
-            touchAction: hasCompletedOnce ? "auto" : "none",
-          }}
-        >
-          {child}
-        </div>
-      ))}
+      {children.map((child, index) => {
+        // Clona o child e passa o currentIndex e nextIndex como props
+        const childWithProps = isValidElement(child)
+          ? cloneElement(child as ReactElement<any>, {
+              index,
+              currentIndex,
+              nextIndex,
+            } as any)
+          : child;
+
+        return (
+          <div
+            key={index}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              opacity: hasCompletedOnce
+                ? index === children.length - 1
+                  ? 1
+                  : 0
+                : index === 0
+                  ? 1
+                  : 0,
+              display: hasCompletedOnce
+                ? index === children.length - 1
+                  ? "block"
+                  : "none"
+                : index === 0
+                  ? "block"
+                  : "none",
+              willChange: "opacity, transform",
+              touchAction: hasCompletedOnce ? "auto" : "none",
+            }}
+          >
+            {childWithProps}
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function ManifestSection() {
         className="
           mb-2 col-start-1 row-start-2 col-span-11
           sm:col-start-1 md:mb-5
-          lg:mb-14 md:col-span-4
+          lg:mb-8 md:col-span-4
           xl:col-start-9
         "
       >
@@ -28,7 +28,7 @@ export default function ManifestSection() {
             {paragraphs.map((text, index) => (
               <p
                 key={index}
-                className="text-rp-text leading-[120%] text-[#737373]"
+                className="text-rp-text leading-rp-text text-[#737373]"
               >
                 {text}
               </p>

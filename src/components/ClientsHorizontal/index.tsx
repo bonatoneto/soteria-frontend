@@ -270,7 +270,7 @@ export default function ClientsHorizontal({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className={`text-lg-title leading-lg-title ${
+                    className={`text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title relative ${
                       current?.uid === "gazin" ? "lg:-ml-[0.4rem]" : ""
                     }`}
                   >

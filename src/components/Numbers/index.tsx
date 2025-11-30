@@ -50,7 +50,7 @@ export default function Numbers({
         colStart={titleContent.colStart}
       >
         <h3
-          className={`z-[9999px] text-lg-title leading-[95%] lg:whitespace-nowrap lg:right-3 relative ${
+          className={`z-[9999px] text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative ${
             titleGray ? "text-[#737373]" : ""
           }`}
         >

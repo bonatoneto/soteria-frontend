@@ -114,7 +114,7 @@ export const CASES = [
     title: "Gazin",
     description: "Da intenção à ação em 20 dias: como a personalização em escala transformou fricção em crescimento real 2,2x acima da média do mercado.",
     overviewText: "A Gazin enfrentava um problema crítico: carrinhos abandonados estavam custando milhões em receita perdida. Como uma das maiores redes varejistas do Brasil, a empresa precisava de uma solução que acompanhasse a velocidade do comércio eletrônico. Em 20 dias, a Soteria orquestrou uma jornada automatizada via WhatsApp integrada ao Salesforce Marketing Cloud que gerou 23,7% de crescimento nas vendas da Black Friday 2024 — 2,2x acima da média do e-commerce brasileiro.",
-    cover: "/assets/images/bg-gazin-preview.png",
+    cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+1+Gazin+00+Thumb.png",
     category: "Varejo",
     about: {
       cover: "/assets/images/bg-gazin-preview.png",
@@ -166,60 +166,6 @@ export const CASES = [
       text: "Automação que converte<br />WhatsApp + Marketing Cloud impulsionou as vendas em 23,7%.<br /><br />Velocidade de execução<br />Estratégia implantada em 20 dias.<br /><br />Segmentação inteligente<br />Comunicação personalizada baseada em comportamento e histórico.<br /><br />Escalabilidade comprovada<br />Automação de e-commerce com atuação em todo território nacional.",
       coverImage:
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/gazin/Soteria+-+Case+1+Gazin+05.png",
-    },
-  },
-  {
-    uid: "BM2",
-    title: "BM2",
-    description: "Escala sem fricção: mais de 360 mil confirmações de agendamentos automáticos e redução de 50% no tempo de atendimento do time comercial.",
-    overviewText: "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
-    cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-2-BM2-00-Thumb.png",
-    category: "Assistência familiar",
-    about: {
-      title: "BM2",
-      description:
-        "Escala sem fricção: mais de 360 mil confirmações de agendamentos automáticos e redução de 50% no tempo de atendimento do time comercial.",
-      whatWeDid: [
-        "Salesforce Sales, Service e Marketing Cloud implementados ",
-        "Processos comerciais e de relacionamento redesenhados",
-        "Confirmações de agendamentos automatizadas via WhatsApp",
-        "Integração com ERP (ClinicWeb, GSAdmin e Protheus)",
-      ],
-    },
-    problem: {
-      title:
-        "O problema:<br />operação manual<br /> que limitava o<br />crescimento",
-      text: "O Grupo BM2 estava crescendo, mas seus processos não acompanhavam essa expansão. Com cerca de 30 mil agendamentos a serem confirmados manualmente a cada mês, a equipe dedicava tempo excessivo a tarefas operacionais em detrimento de atividades estratégicas.<br /><br />Segundo dados do setor de saúde digital no Brasil, empresas que mantêm processos manuais de agendamento podem ter até 82% de absenteísmo, representando perda significativa de receita. A ausência de integração entre sistemas também impedia uma compreensão completa do cliente, fundamental para a tomada de decisões estratégicas.",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+02.png",
-    },
-    solution: {
-      title:
-        "A solução:<br />ecossistema<br />integrado para<br />escala sem fricção",
-      text: "Nossa abordagem foi direta: transformar processos manuais em fluxos automatizados sem perder a personalização do atendimento. Mapeamos o ciclo de agendamento, identificando onde exatamente o tempo da equipe estava sendo consumido.<br /><br />O WhatsApp foi determinante: utilizado por 92% da população adulta brasileira (Canaltech/IBGE), o canal oferece taxas de abertura superiores a canais tradicionais, além de conversas mais naturais. A automação via Marketing Cloud personalizou cada mensagem baseada no perfil do cliente e no tipo de serviço solicitado.<br /><br />Integramos os três sistemas (ClinicWeb, GSAdmin e Protheus) ao Salesforce, criando uma base única e sólida para a tomada de decisões estratégicas.",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+03.png",
-    },
-    result: {
-      title: "O resultado:<br />automação<br/> completa,<br />equipe liberada",
-      text: "A automação de 100% das confirmações de agendamento liberou a equipe para focar em relacionamento e vendas consultivas. A redução de 50% no tempo de atendimento comercial permitiu interações mais estratégicas e personalizadas.<br /><br />A BM2 agora confirma 100% de seus agendamentos de forma automatizada (mais de 360 mil somente no primeiro ano), possuindo dados unificados em tempo real, facilitando a replicação de melhores práticas e a otimização contínua de processos.",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+04.png",
-    },
-    highlights: {
-      title: "Highlights",
-      numbers: [
-        { label: "aumento na produtividade", value: "77%" },
-        { label: "redução no tempo de atendimento", value: "45%" },
-        { label: "melhoria na satisfação", value: "92%" },
-      ],
-      coverImage: "/assets/images/bg-drivers.png",
-    },
-    keyMoments: {
-      title: "Key-Moments",
-      text: "Escala com personalização<br />100% das confirmações automatizadas via WhatsApp e personalizadas por cliente.<br /><br />Integração sistêmica<br />ClinicWeb, GSAdmin e Protheus unificados com o Salesforce.<br /><br />Dados em tempo real<br />Inteligência unificada para monitoramento do desempenho dos times comerciais.<br /><br />Eficiência comprovada<br />50% de redução no tempo de atendimento — equipe liberada para vendas estratégicas.",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+05.png",
     },
   },
   {
@@ -373,6 +319,106 @@ export const CASES = [
     },
   },
   {
+    uid: "BM2",
+    title: "BM2",
+    description: "Escala sem fricção: mais de 360 mil confirmações de agendamentos automáticos e redução de 50% no tempo de atendimento do time comercial.",
+    overviewText: "O Grupo BM2 operava com um desafio complexo: confirmar manualmente milhares de agendamentos mensais consumia recursos estratégicos e criava gargalos na operação. Como líder em assistência familiar do Mato Grosso, a empresa precisava de uma solução que mantivesse a qualidade do atendimento enquanto otimizava seus processos. A Soteria implementou um ecossistema integrado de CRM e WhatsApp que automatizou 100% das confirmações de agendamentos médicos e redesenhou fluxos comerciais, reduzindo em 50% o tempo de atendimento.",
+    cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Case-2-BM2-00-Thumb.png",
+    category: "Assistência familiar",
+    about: {
+      title: "BM2",
+      description:
+        "Escala sem fricção: mais de 360 mil confirmações de agendamentos automáticos e redução de 50% no tempo de atendimento do time comercial.",
+      whatWeDid: [
+        "Salesforce Sales, Service e Marketing Cloud implementados ",
+        "Processos comerciais e de relacionamento redesenhados",
+        "Confirmações de agendamentos automatizadas via WhatsApp",
+        "Integração com ERP (ClinicWeb, GSAdmin e Protheus)",
+      ],
+    },
+    problem: {
+      title:
+        "O problema:<br />operação manual<br /> que limitava o<br />crescimento",
+      text: "O Grupo BM2 estava crescendo, mas seus processos não acompanhavam essa expansão. Com cerca de 30 mil agendamentos a serem confirmados manualmente a cada mês, a equipe dedicava tempo excessivo a tarefas operacionais em detrimento de atividades estratégicas.<br /><br />Segundo dados do setor de saúde digital no Brasil, empresas que mantêm processos manuais de agendamento podem ter até 82% de absenteísmo, representando perda significativa de receita. A ausência de integração entre sistemas também impedia uma compreensão completa do cliente, fundamental para a tomada de decisões estratégicas.",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+02.png",
+    },
+    solution: {
+      title:
+        "A solução:<br />ecossistema<br />integrado para<br />escala sem fricção",
+      text: "Nossa abordagem foi direta: transformar processos manuais em fluxos automatizados sem perder a personalização do atendimento. Mapeamos o ciclo de agendamento, identificando onde exatamente o tempo da equipe estava sendo consumido.<br /><br />O WhatsApp foi determinante: utilizado por 92% da população adulta brasileira (Canaltech/IBGE), o canal oferece taxas de abertura superiores a canais tradicionais, além de conversas mais naturais. A automação via Marketing Cloud personalizou cada mensagem baseada no perfil do cliente e no tipo de serviço solicitado.<br /><br />Integramos os três sistemas (ClinicWeb, GSAdmin e Protheus) ao Salesforce, criando uma base única e sólida para a tomada de decisões estratégicas.",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+03.png",
+    },
+    result: {
+      title: "O resultado:<br />automação<br/> completa,<br />equipe liberada",
+      text: "A automação de 100% das confirmações de agendamento liberou a equipe para focar em relacionamento e vendas consultivas. A redução de 50% no tempo de atendimento comercial permitiu interações mais estratégicas e personalizadas.<br /><br />A BM2 agora confirma 100% de seus agendamentos de forma automatizada (mais de 360 mil somente no primeiro ano), possuindo dados unificados em tempo real, facilitando a replicação de melhores práticas e a otimização contínua de processos.",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+04.png",
+    },
+    highlights: {
+      title: "Highlights",
+      numbers: [
+        { label: "aumento na produtividade", value: "77%" },
+        { label: "redução no tempo de atendimento", value: "45%" },
+        { label: "melhoria na satisfação", value: "92%" },
+      ],
+      coverImage: "/assets/images/bg-drivers.png",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      text: "Escala com personalização<br />100% das confirmações automatizadas via WhatsApp e personalizadas por cliente.<br /><br />Integração sistêmica<br />ClinicWeb, GSAdmin e Protheus unificados com o Salesforce.<br /><br />Dados em tempo real<br />Inteligência unificada para monitoramento do desempenho dos times comerciais.<br /><br />Eficiência comprovada<br />50% de redução no tempo de atendimento — equipe liberada para vendas estratégicas.",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/bm2/Soteria+-+Case+2+BM2+05.png",
+    },
+  },
+  {
+    uid: "china-gate",
+    title: "China Gate",
+    description: "Dados unificados, CRM e financeiro integrados: como a visão ponta a ponta acelerou a conversão, encurtou o ciclo de faturamento e trouxe visibilidade em tempo real.",
+    overviewText: "A China Gate, referência nacional em educação e serviços de importação B2B/B2C da China para o Brasil, buscava previsibilidade comercial, menos retrabalho e visão do lead ao recebimento. A jornada se quebrava entre Marketing, Comercial, CX e Financeiro, multiplicando fricções operacionais e atrasando o faturamento. A Soteria liderou a transformação com CRM orquestrado, automações por estágio e integrações financeiras, padronizando processos, acelerando o ciclo de receita e estabelecendo governança de dados em tempo real.",
+    cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria+-+Case+7+China+Gate+00+Thumb.png",
+    category: "importação",
+    about: {
+      title: "China Gate",
+      description:
+        "Dados unificados, CRM e financeiro integrados: como a visão ponta a ponta acelerou a conversão, encurtou o ciclo de faturamento e trouxe visibilidade em tempo real.",
+      whatWeDid: [
+        "Dados unificados: captura de origem, enriquecimento e funis",
+        "CRM padronizado entre áreas com validações, checklists, aprovações e auditoria",
+        "Lead-to-Cash integrado: oportunidade, cotações, pedidos e faturamento automatizado",
+        "Painéis executivos: conversão, pipeline e receita em tempo real",
+      ],
+    },
+    problem: {
+      title:
+        "O problema:<br />jornada quebrada<br />custava velocidade<br />e receita",
+      text: "A China Gate crescia em um ritmo acelerado, mas enfrentava um obstáculo estrutural: a jornada do lead ao recebimento se fragmentava entre Marketing, Comercial, Customer Success e Financeiro. Sem dados unificados, roteamento claro e integrações financeiras, o resultado era inevitável — retrabalho contínuo, atrasos no faturamento e previsibilidade comercial impossível.<br /><br />Para crescer de forma estruturada, a empresa precisava mais que automação isolada — precisava de orquestração capaz de conectar visão comercial, experiência do cliente e inteligência financeira em tempo real",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-02.png",
+    },
+    solution: {
+      title:
+        "A solução:<br />ecossistema<br />integrado do funil<br />ao faturamento",
+      text: "Implementamos um CRM orquestrado: capturamos a origem de cada lead, removemos duplicidades e enriquecemos contatos. Em seguida, estruturamos funis por produto com roteamento automático e desenhamos cadências personalizadas de email e WhatsApp por estágio, padronizando o trabalho de todas as áreas no mesmo ambiente com checklists, aprovações e trilhas de tarefas.<br /><br />O próximo passo foi fechar o circuito Lead-to-Cash, conectando todas as etapas. O Salesforce operou como ERP central, integrando sistemas financeiros e meios de pagamento, com cada transação conciliada automaticamente e visualizada em tempo real. Componentes customizados — vigências, cotações, árvores de anexos, totalizadores, fretes e impostos — transformaram operações críticas em processos rápidos e acessíveis para o usuário.",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-03.png",
+    },
+    result: {
+      title:
+        "O resultado:<br />operação<br />escalável com<br />visibilidade total",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-04.png",
+      text: "Com dados consistentes e processos orquestrados, a China Gate ganhou velocidade de resposta, taxas de conversão maiores e previsibilidade de receita. O backoffice passou a faturar e conciliar com menos fricção, encurtando o ciclo de caixa.<br /><br />A transformação foi estrutural: de jornada fragmentada a operação integrada, de retrabalho contínuo a processos guiados, de receita imprecisa a visibilidade ponta a ponta. A empresa conquistou capacidade de crescimento previsível e controlado.",
+    },
+    keyMoments: {
+      title: "Key-Moments",
+      coverImage:
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-05.png",
+      text: "Padronização no CRM<br />Validações, checklists, aprovações e auditoria completa entre áreas.<br /><br />Automação por estágio<br />Cadências por estágio e roteamento automático para primeiro contato mais rápido.<br /><br />Lead-to-Cash integrado <br />Salesforce + Omie/Hotmart/Vindi com conciliação automática.<br/><br />Visão executiva em tempo real<br />Painéis de conversão, pipeline e indicadores financeiros para previsibilidade.",
+    },
+  },
+  {
     uid: "reviver",
     title: "Reviver",
     description: "De obrigação regulatória a vantagem competitiva: como a automação transformou compliance regulatório em diferencial estratégico.",
@@ -417,52 +463,7 @@ export const CASES = [
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/reviver/Soteria---Case-6-Reviver-05.png",
     },
   },
-  {
-    uid: "china-gate",
-    title: "China Gate",
-    description: "Dados unificados, CRM e financeiro integrados: como a visão ponta a ponta acelerou a conversão, encurtou o ciclo de faturamento e trouxe visibilidade em tempo real.",
-    overviewText: "A China Gate, referência nacional em educação e serviços de importação B2B/B2C da China para o Brasil, buscava previsibilidade comercial, menos retrabalho e visão do lead ao recebimento. A jornada se quebrava entre Marketing, Comercial, CX e Financeiro, multiplicando fricções operacionais e atrasando o faturamento. A Soteria liderou a transformação com CRM orquestrado, automações por estágio e integrações financeiras, padronizando processos, acelerando o ciclo de receita e estabelecendo governança de dados em tempo real.",
-    cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-01.png",
-    category: "importação",
-    about: {
-      title: "China Gate",
-      description:
-        "Dados unificados, CRM e financeiro integrados: como a visão ponta a ponta acelerou a conversão, encurtou o ciclo de faturamento e trouxe visibilidade em tempo real.",
-      whatWeDid: [
-        "Dados unificados: captura de origem, enriquecimento e funis",
-        "CRM padronizado entre áreas com validações, checklists, aprovações e auditoria",
-        "Lead-to-Cash integrado: oportunidade, cotações, pedidos e faturamento automatizado",
-        "Painéis executivos: conversão, pipeline e receita em tempo real",
-      ],
-    },
-    problem: {
-      title:
-        "O problema:<br />jornada quebrada<br />custava velocidade<br />e receita",
-      text: "A China Gate crescia em um ritmo acelerado, mas enfrentava um obstáculo estrutural: a jornada do lead ao recebimento se fragmentava entre Marketing, Comercial, Customer Success e Financeiro. Sem dados unificados, roteamento claro e integrações financeiras, o resultado era inevitável — retrabalho contínuo, atrasos no faturamento e previsibilidade comercial impossível.<br /><br />Para crescer de forma estruturada, a empresa precisava mais que automação isolada — precisava de orquestração capaz de conectar visão comercial, experiência do cliente e inteligência financeira em tempo real",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-02.png",
-    },
-    solution: {
-      title:
-        "A solução:<br />ecossistema<br />integrado do funil<br />ao faturamento",
-      text: "Implementamos um CRM orquestrado: capturamos a origem de cada lead, removemos duplicidades e enriquecemos contatos. Em seguida, estruturamos funis por produto com roteamento automático e desenhamos cadências personalizadas de email e WhatsApp por estágio, padronizando o trabalho de todas as áreas no mesmo ambiente com checklists, aprovações e trilhas de tarefas.<br /><br />O próximo passo foi fechar o circuito Lead-to-Cash, conectando todas as etapas. O Salesforce operou como ERP central, integrando sistemas financeiros e meios de pagamento, com cada transação conciliada automaticamente e visualizada em tempo real. Componentes customizados — vigências, cotações, árvores de anexos, totalizadores, fretes e impostos — transformaram operações críticas em processos rápidos e acessíveis para o usuário.",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-03.png",
-    },
-    result: {
-      title:
-        "O resultado:<br />operação<br />escalável com<br />visibilidade total",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-04.png",
-      text: "Com dados consistentes e processos orquestrados, a China Gate ganhou velocidade de resposta, taxas de conversão maiores e previsibilidade de receita. O backoffice passou a faturar e conciliar com menos fricção, encurtando o ciclo de caixa.<br /><br />A transformação foi estrutural: de jornada fragmentada a operação integrada, de retrabalho contínuo a processos guiados, de receita imprecisa a visibilidade ponta a ponta. A empresa conquistou capacidade de crescimento previsível e controlado.",
-    },
-    keyMoments: {
-      title: "Key-Moments",
-      coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/china-gate/Soteria---Case-7-China-Gate-05.png",
-      text: "Padronização no CRM<br />Validações, checklists, aprovações e auditoria completa entre áreas.<br /><br />Automação por estágio<br />Cadências por estágio e roteamento automático para primeiro contato mais rápido.<br /><br />Lead-to-Cash integrado <br />Salesforce + Omie/Hotmart/Vindi com conciliação automática.<br/><br />Visão executiva em tempo real<br />Painéis de conversão, pipeline e indicadores financeiros para previsibilidade.",
-    },
-  },
+
   {
     uid: "yoshii",
     title: "A.Yoshii",

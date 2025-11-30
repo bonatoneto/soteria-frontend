@@ -187,7 +187,7 @@ export default function EspecialistPreview({
               href={linkLinkedin || ""}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full h-full mt-18"
+              className="block w-full h-full mt-18 cursor-none"
             >
               <Image
                 src={cover}

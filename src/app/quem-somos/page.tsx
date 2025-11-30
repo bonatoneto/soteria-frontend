@@ -17,6 +17,7 @@ import MessagePreview from "@/components/About/Sections/Message/MessagePreview";
 import ServicesPreview from "@/components/About/Sections/Services/ServicesPreview";
 import TechPreview from "@/components/About/Sections/Tech/TechPreview";
 // import Transformacao from "@/components/About/Sections/Transformacao";
+import Especialists from "@/components/About/Sections/Especialists";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
 import Section from "@/components/Section";
@@ -28,7 +29,6 @@ import {
   SERVICE_MORE_INFORMATIONS,
   TECH_INFORMATIONS,
 } from "@/mock/about";
-import Especialists from "@/components/About/Sections/Especialists";
 
 function AboutPageContent() {
   const [active, setActive] = useState(0);
@@ -86,6 +86,7 @@ function AboutPageContent() {
       </Section>
     ),
     <OpacityTransitionPolygon key="polygon">
+      <TriangleStep />
       <TriangleStep src="/assets/images/polygon-1.svg" />
       <TriangleStep src="/assets/images/polygon-2.svg" />
       <TriangleStep src="/assets/images/polygon-3.svg" />

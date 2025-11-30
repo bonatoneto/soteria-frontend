@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useVideo } from "@/contexts/VideoContext";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import View from "./View";
 
 export default function VideoSection({ videoPath }: { videoPath: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showRipple, setShowRipple] = useState(false);
+  const [isNearMenuButton, setIsNearMenuButton] = useState(false);
   const { setIsPlaying: setGlobalIsPlaying } = useVideo();
 
   // Sincroniza estado local com contexto global
@@ -46,6 +47,28 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
     };
   }, [isPlaying]);
 
+  // Detecta proximidade do botão de menu
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const menuButtonX = window.innerWidth - 48 - 48;
+      const menuButtonY = 56;
+      const menuButtonWidth = 48;
+      const menuButtonHeight = 48;
+      const proximityMargin = 48;
+
+      const isNear =
+        e.clientX >= menuButtonX - proximityMargin &&
+        e.clientX <= menuButtonX + menuButtonWidth + proximityMargin &&
+        e.clientY >= menuButtonY - proximityMargin &&
+        e.clientY <= menuButtonY + menuButtonHeight + proximityMargin;
+
+      setIsNearMenuButton(isNear);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   const handleVideoClick = (e: React.MouseEvent<HTMLDivElement>) => {
     // 👇 Ignora cliques no próprio elemento <video> (controles nativos)
     if (e.target === videoRef.current) {
@@ -66,13 +89,13 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
 
   return (
     <section
-      className="w-full h-dvh relative snap"
+      className={`w-full h-dvh relative snap ${isNearMenuButton ? '' : 'cursor-none'}`}
       data-show-view-cursor="true"
       data-hide-dividers="true"
     >
       <View />
       <div
-        className="relative w-full h-full cursor-pointer"
+        className={`relative w-full h-full ${isNearMenuButton ? '' : 'cursor-none'}`}
         onClick={handleVideoClick}
       >
         <video
@@ -84,10 +107,10 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
           playsInline
           className="w-full h-full object-contain"
         />
-        
+
         {/* Gradient fade overlays for edges */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-linear-to-r from-black to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-l from-black to-transparent pointer-events-none" />
 
         {/* Overlay + Botão Play */}
         <AnimatePresence>
@@ -132,7 +155,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
                       animate={{ scale: 2.5, opacity: 0 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="absolute inset-0 rounded-full border-4 border-white"
+                      className="absolute inset-0 rounded-full border-4"
                     />
                   )}
                 </AnimatePresence>

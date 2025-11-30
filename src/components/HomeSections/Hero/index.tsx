@@ -7,7 +7,7 @@ export default function Hero() {
 
   return (
     <GridContainer
-      cover="https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Escada_10segundos.mp4"
+      cover="https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Escada_10segundosV2.mp4"
       coverType="video"
       cols={12}
       rows={2}

@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import gsap from "gsap";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 type TriangleStepProps = {
@@ -33,35 +33,31 @@ export default function TriangleStep({ src, index = 0, currentIndex = 0, nextInd
 
   // Se não houver src, retorna apenas um div vazio (tela limpa)
   if (!src) {
-    return <div className="absolute inset-0 top-1 md:top-3 flex items-center justify-center overflow-hidden" />;
+    return <div className="absolute inset-0 top-1 md:top-3 flex items-center justify-center" style={{overflow: 'visible'}} />;
   }
 
   return (
-    <div className="absolute inset-0 top-1 md:top-3 flex items-center justify-center overflow-hidden">
+    <div className="absolute inset-0 flex items-center justify-center" style={{overflow: 'visible', padding: '2rem 0'}}>
       <div
         ref={imageRef}
-        className="relative h-[85vh] max-w-full"
-        style={{ 
-          opacity: 1, 
-          willChange: "transform", 
-          transformOrigin: "center center", 
-          WebkitBackfaceVisibility: "hidden", 
-          backfaceVisibility: "hidden", 
-          transformStyle: "preserve-3d" 
+        className="relative w-full h-full flex items-center justify-center"
+        style={{
+          opacity: 1,
+          transformOrigin: "center center",
+          overflow: 'visible',
+          padding: '2rem 0'
         }}
       >
-        <Image
+        <img
           src={src}
           alt="triangle"
-          width={0}
-          height={0}
-          sizes="100vw"
-          className="object-contain md:object-cover w-full h-full"
-          style={{ 
-            WebkitBackfaceVisibility: "hidden", 
-            backfaceVisibility: "hidden" 
+          className="w-full h-auto scale-85 mt-2"
+          style={{
+            maxHeight: '85vh',
+            objectFit: 'contain',
+            display: 'block',
+            overflow: 'visible',
           }}
-          priority
         />
       </div>
     </div>

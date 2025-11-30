@@ -9,7 +9,7 @@ import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { useEffect, useRef, useState } from "react";
 
-import ContactUs from "@/components/Contact/InitialPreview";
+import ContactUs from "@/components/Contact/Form";
 import Footer from "@/components/Footer";
 import Section from "@/components/Section";
 import dynamic from "next/dynamic";

@@ -41,7 +41,14 @@ export default function TriangleStep({ src, index = 0, currentIndex = 0, nextInd
       <div
         ref={imageRef}
         className="relative h-[85vh] max-w-full"
-        style={{ opacity: 1 }}
+        style={{ 
+          opacity: 1, 
+          willChange: "transform", 
+          transformOrigin: "center center", 
+          WebkitBackfaceVisibility: "hidden", 
+          backfaceVisibility: "hidden", 
+          transformStyle: "preserve-3d" 
+        }}
       >
         <Image
           src={src}
@@ -49,7 +56,11 @@ export default function TriangleStep({ src, index = 0, currentIndex = 0, nextInd
           width={0}
           height={0}
           sizes="100vw"
-          className="object-contain md:object-cover w-full h-full scale-85"
+          className="object-contain md:object-cover w-full h-full"
+          style={{ 
+            WebkitBackfaceVisibility: "hidden", 
+            backfaceVisibility: "hidden" 
+          }}
           priority
         />
       </div>

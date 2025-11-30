@@ -245,10 +245,11 @@ export default function ContactUs({
                   <option value="selecione a quantidade">
                     selecione a quantidade
                   </option>
-                  <option value="1-10">1-10</option>
-                  <option value="11-50">11-50</option>
+                  <option value="25">25</option>
+                  <option value="26-50">26-50</option>
                   <option value="51-100">51-100</option>
-                  <option value="100+">100+</option>
+                  <option value="101-250">101-250</option>
+                  <option value="251+">251+</option>
                 </select>
               </div>
             </motion.div>

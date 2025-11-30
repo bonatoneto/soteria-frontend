@@ -230,7 +230,7 @@ export default function MessagePreview({
                     });
                   }
                 }}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                className={`w-1 h-1 rounded-full transition-all duration-300 ${
                   idx === currentIndex
                     ? "bg-basic-off-white"
                     : "bg-basic-gray-02"

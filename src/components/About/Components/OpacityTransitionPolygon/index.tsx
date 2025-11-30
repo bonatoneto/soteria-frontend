@@ -210,8 +210,8 @@ export default function OpacityTransitionPolygon({ children }: Props) {
 
       const goingToLast = nextIndex === children.length - 1;
 
-      // Preparar o próximo slide
-      gsap.set(nextEl, { opacity: 0, display: "block", zIndex: 2 });
+      // Preparar o próximo slide (mantemos display:block para evitar repaints)
+      gsap.set(nextEl, { opacity: 0, zIndex: 2, pointerEvents: "none" });
       gsap.set(nextTexts, { scale: 0.85, opacity: 0, y: 20 });
 
       const animations: gsap.core.Tween[] = [
@@ -244,14 +244,18 @@ export default function OpacityTransitionPolygon({ children }: Props) {
             ease: "power2.inOut",
           })
         );
+        // Após a animação, deixamos o elemento visível mas invisível ao ponteiro
+        gsap.set(currentEl, { pointerEvents: "none", zIndex: 1 });
       } else {
-        gsap.set(currentEl, { zIndex: 1, pointerEvents: "none", opacity: 1 });
+        // No caso do último, mantemos opacidade como estava e desativamos ponteiros
+        gsap.set(currentEl, { zIndex: 1, pointerEvents: "none" });
       }
 
       await Promise.all(animations);
 
+      // Evita alterar `display` para não forçar reflow/repaint — mantemos block e controlamos via opacity/pointerEvents
       if (!goingToLast) {
-        gsap.set(currentEl, { display: "none", zIndex: 1 });
+        gsap.set(currentEl, { display: "block", zIndex: 1 });
       }
 
       currentIndexRef.current = nextIndex;
@@ -347,21 +351,26 @@ export default function OpacityTransitionPolygon({ children }: Props) {
               inset: 0,
               width: "100%",
               height: "100%",
-              opacity: hasCompletedOnce
-                ? index === children.length - 1
-                  ? 1
-                  : 0
-                : index === 0
-                  ? 1
-                  : 0,
-              display: hasCompletedOnce
-                ? index === children.length - 1
-                  ? "block"
-                  : "none"
-                : index === 0
-                  ? "block"
-                  : "none",
+                // Sempre mantemos display block para evitar repaints; controlamos visibilidade por opacity e pointerEvents
+                opacity: hasCompletedOnce
+                  ? index === children.length - 1
+                    ? 1
+                    : 0
+                  : index === 0
+                    ? 1
+                    : 0,
+                display: "block",
+                pointerEvents: hasCompletedOnce
+                  ? index === children.length - 1
+                    ? "auto"
+                    : "none"
+                  : index === 0
+                    ? "auto"
+                    : "none",
               willChange: "opacity, transform",
+                transformStyle: "preserve-3d",
+                WebkitBackfaceVisibility: "hidden",
+                backfaceVisibility: "hidden",
               touchAction: hasCompletedOnce ? "auto" : "none",
             }}
           >

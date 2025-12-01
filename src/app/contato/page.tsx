@@ -173,6 +173,7 @@ export default function ContactPage() {
 
   return (
     <MenuProvider>
+      <h1 className="sr-only">Contato - Soteria Consultoria</h1>
       <AnimatedMenu />
       <HorizontalGrid activeIndex={active} topLabel="challenge" middleLabel="solution" bottomLabel="revolution">
         <FullpageScroller activeIndex={active} onIndexChange={setActive}>

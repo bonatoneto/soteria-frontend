@@ -190,6 +190,7 @@ function AboutPageContent() {
 
   return (
     <MenuProvider>
+      <h1 className="sr-only">Quem Somos - Soteria Consultoria</h1>
       <AnimatedMenu />
       <HorizontalGrid
         activeIndex={active}

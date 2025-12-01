@@ -80,6 +80,7 @@ function CasesPageContent() {
   return (
     <MenuProvider>
       <AnimatedMenu />
+      <h1 className="sr-only">Cases - Projetos de Transformação Digital</h1>
       <HorizontalGrid
         activeIndex={active}
         topLabel={labels.topLabel}

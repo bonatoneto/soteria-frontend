@@ -70,6 +70,9 @@ export default function Home() {
         <AnimatedMenu />
 
         <main className="font-primary">
+          <h1 className="sr-only">
+            Soteria - Transformação Digital: Conectamos estratégia, cultura e tecnologia para transformar empresas
+          </h1>
           <HorizontalGrid
             activeIndex={active}
             isHidden={active === 1}

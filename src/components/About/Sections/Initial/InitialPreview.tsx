@@ -1,7 +1,6 @@
 import GridContainer from "@/components/GridContainer";
 import { useDividers } from "@/contexts/DividersContext";
-import { motion } from "framer-motion";
-import { cubicBezier } from "framer-motion";
+import { cubicBezier, motion } from "framer-motion";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 

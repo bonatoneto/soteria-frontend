@@ -231,6 +231,7 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
                 coverType="image"
                 cover="/assets/images/bg-drivers.png"
                 coverOpacity={1}
+                noCoverTransition={true}
               >
                 <GridItem rowStart={1} colStart={1} colSpan={2}>
                   <h3 className="text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative right-0.5 lg:right-3">

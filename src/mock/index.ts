@@ -441,7 +441,7 @@ export const CASES = [
         "O problema:<br />pressão regulatória,<br />potencial tecnológico<br />desperdiçado",
       text: "A Reviver operava sob dois imperativos interconectados: a nova regulamentação do setor exigia digitalizar todo o acervo físico de jazigos, um processo manual e demorado que elevava custos e riscos de compliance. Ao mesmo tempo, investimentos anteriores em WhatsApp e automações de marketing ainda não tinham sido explorados em todo o seu potencial.<br /><br />Diante das multas e restrições para quem não se adaptasse, a empresa transformou obrigação legal em diferencial estratégico.",
       coverImage:
-        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/reviver/Soteria---Case-6-Reviver-02.png",
+        "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/Soteria---Cases-Reviver-02.png",
     },
     solution: {
       title: "A solução:<br />migração digital<br />com reengajamento<br />comercial",

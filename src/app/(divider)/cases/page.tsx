@@ -2,19 +2,19 @@
 
 import CasePreview from "@/components/CasesPreview/CasePreview";
 import Footer from "@/components/Footer";
+import FullpageScroller from "@/components/FullpageScroller";
 import HorizontalGrid from "@/components/HorizontalGrid";
 import AnimatedMenu from "@/components/Menu";
 import AnimatedIndex from "@/components/Numbers/AnimatedIndex";
 import Section from "@/components/Section";
-import FullpageScroller from "@/components/FullpageScroller";
-import { FooterProvider, useFooter } from "@/contexts/FooterContext";
+import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { CASES } from "@/mock";
 import { useEffect, useState } from "react";
 
 function CasesPageContent() {
   const [active, setActive] = useState(0);
-  const { setShowBackToTop, setScrollToTopHandler } = useFooter();
+  const { setShowBackToTop, setScrollToTopHandler, setIsFooterVisible } = useFooter();
 
   const totalSlides = CASES.length + 1; // cases + footer
   const isFooter = active === totalSlides - 1;
@@ -58,7 +58,8 @@ function CasesPageContent() {
   useEffect(() => {
     const isLastSlide = active === totalSlides - 1;
     setShowBackToTop(isLastSlide);
-  }, [active, totalSlides, setShowBackToTop]);
+    setIsFooterVisible(isLastSlide);
+  }, [active, totalSlides, setShowBackToTop, setIsFooterVisible]);
 
   const slides = [
     ...CASES.map((caseItem) => (
@@ -98,9 +99,5 @@ function CasesPageContent() {
 }
 
 export default function CasesPage() {
-  return (
-    <FooterProvider>
-      <CasesPageContent />
-    </FooterProvider>
-  );
+  return <CasesPageContent />;
 }

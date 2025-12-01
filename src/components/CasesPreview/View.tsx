@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useFooter } from "@/contexts/FooterContext";
@@ -15,14 +16,7 @@ export default function View() {
   const [isMobile, setIsMobile] = useState(false);
   const [hasMovedMouse, setHasMovedMouse] = useState(false);
   const { isMenuOpen } = useMenu();
-
-  let isFooterVisible = false;
-  try {
-    const footerContext = useFooter();
-    isFooterVisible = footerContext.isFooterVisible;
-  } catch {
-    // FooterContext não está disponível
-  }
+  const { isFooterVisible } = useFooter();
 
   const requestRef = useRef<number | null>(null);
   const targetPosition = useRef({
@@ -59,7 +53,7 @@ export default function View() {
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen || isFooterVisible) {
+    if (isMenuOpen) {
       if (menuCloseTimer.current) {
         clearTimeout(menuCloseTimer.current);
       }
@@ -73,7 +67,7 @@ export default function View() {
         clearTimeout(menuCloseTimer.current);
       }
     };
-  }, [isMenuOpen, isFooterVisible]);
+  }, [isMenuOpen]);
 
   // Rastreia o mouse e atualiza a posição alvo
   useEffect(() => {
@@ -128,7 +122,7 @@ export default function View() {
 
   const showView = shouldShow && !isNearMenuButton;
 
-  if (!mounted || !visible || !shouldShow || isMobile || !hasMovedMouse)
+  if (!mounted || !visible || !shouldShow || isMobile || !hasMovedMouse || isFooterVisible)
     return null;
 
   return createPortal(

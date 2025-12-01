@@ -6,6 +6,7 @@ import { VideoProvider } from "@/contexts/VideoContext";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const soteriaDiatype = localFont({
   src: [
@@ -25,10 +26,10 @@ const soteriaDiatype = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Soteria | Transformação Digital, CRM e Estratégia Empresarial",
-  description: "Consultoria estratégica especializada em transformação digital, implementação de CRM Salesforce, cultura organizacional e tecnologia. Conectamos estratégia, pessoas e tecnologia para gerar crescimento sustentável.",
+  title: "Soteria - Orquestradores de Mudanças para o Futuro",
+  description: "Consultoria boutique que transforma empresas através de estratégia, tecnologia e pessoas. Orquestramos sua jornada para o futuro com profundidade e maestria.",
   appleWebApp: {
-    title: "Soteria | Transformação Digital",
+    title: "Soteria - Orquestradores de Mudanças para o Futuro",
     statusBarStyle: "black",
     capable: true,
   },
@@ -65,16 +66,16 @@ export const metadata: Metadata = {
     title: 'Soteria | Transformação Digital, CRM e Estratégia Empresarial',
     description:
       'Consultoria estratégica que conecta estratégia, cultura e tecnologia. Especialistas em Salesforce, transformação digital e crescimento sustentável para empresas de alto impacto.',
-    url: 'https://soteria.com.br',
+    // url: 'https://soteria.com.br',
     siteName: 'Soteria',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Soteria - Transformação Digital e Estratégia Empresarial',
-      },
-    ],
+    // images: [
+    //   {
+    //     url: '/og-image.png',
+    //     width: 1200,
+    //     height: 630,
+    //     alt: 'Soteria - Transformação Digital e Estratégia Empresarial',
+    //   },
+    // ],
     locale: 'pt_BR',
     type: 'website',
   },
@@ -166,6 +167,7 @@ export default function RootLayout({
 
   return (
     <html lang="pt-BR" className={soteriaDiatype.variable}>
+      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
       <body className={`font-(family-name:--font-soteria) antialiased`}>
         {/* <Script
           id="schema-org"

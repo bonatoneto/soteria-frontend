@@ -1,16 +1,16 @@
 /* eslint-disable react-hooks/purity */
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import GridContainer, { GridItem } from "@/components/GridContainer";
 import {
   AnimatePresence,
-  motion,
   cubicBezier,
+  motion,
   useMotionValue,
-  useTransform,
   useSpring,
+  useTransform,
 } from "framer-motion";
-import GridContainer, { GridItem } from "@/components/GridContainer";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -702,7 +702,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                       <defs>
                         <path
                           id="circlePath"
-                          d="M 5,25 A 35,39 0 0,1 28,5"
+                          d="M 2,26 A 38,42 0 0,1 31,2"
                           fill="none"
                         />
                       </defs>
@@ -722,7 +722,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             style={{ fontSize: svgFontSize }}
                             className="font-normal whitespace-nowrap text-[0.7rem] md:text-[0.8rem] lg:text-[0.9rem] xl:text-[1rem]"
                           >
-                            <textPath href="#circlePath" startOffset="2%">
+                            <textPath href="#circlePath" startOffset="0%">
                               ciclo virtuoso
                             </textPath>
                           </motion.text>
@@ -751,7 +751,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                     <AnimatePresence>
                       {showDiagnostic && (
                         <motion.div
-                          className="absolute -top-5 left-1/2 transform -translate-x-1/2 -translate-y-full"
+                          className="absolute -top-2 md:-top-5 left-1/2 transform -translate-x-1/2 -translate-y-full"
                           initial={{ opacity: 0, y: 20, scale: 0.8 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           transition={{ duration: 0.5, ease: easeExpo }}

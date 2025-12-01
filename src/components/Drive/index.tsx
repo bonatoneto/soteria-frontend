@@ -21,7 +21,7 @@ export default function Drive({ title, text }: DriveProps) {
         colStart={1}
         className="h-full flex items-center mb-3 md:mb-6 md:col-end-10!"
       >
-        <p className="text-[3.75vw] 3xl:text-[4.167vw] leading-[110%] lg:leading-[100%] text-[#737373] z-90 relative right-1">
+        <p className="text-[1.75rem] 3xl:text-[4.167vw] leading-[110%] lg:leading-[100%] text-[#737373] z-90 relative right-1">
           {text}
         </p>
       </GridItem>

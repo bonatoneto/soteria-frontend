@@ -722,7 +722,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             style={{ fontSize: svgFontSize }}
                             className="font-normal whitespace-nowrap text-[0.7rem] md:text-[0.8rem] lg:text-[0.9rem] xl:text-[1rem]"
                           >
-                            <textPath href="#circlePath" startOffset="0%">
+                            <textPath href="#circlePath" startOffset="2%">
                               ciclo virtuoso
                             </textPath>
                           </motion.text>

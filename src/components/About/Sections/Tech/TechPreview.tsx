@@ -18,7 +18,7 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
         {/* título */}
-        <h2 className="col-span-6 text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title text-[#737373] flex items-end">
+        <h2 className="col-span-6 text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title text-[#737373] flex items-end relative z-40">
           {title}
         </h2>
         <GridItem
@@ -26,7 +26,7 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-between py-[4vh] 3xl:py-[10vh] lg:py-[8vh] h-full items-center"
+          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-evenly py-[4vh] 3xl:py-[10vh] lg:py-[8vh] h-full items-center"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (

@@ -26,10 +26,10 @@ const soteriaDiatype = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Soteria - Orquestradores de Mudanças para o Futuro",
+  title: "Soteria Consulting",
   description: "Consultoria boutique que transforma empresas através de estratégia, tecnologia e pessoas. Orquestramos sua jornada para o futuro com profundidade e maestria.",
   appleWebApp: {
-    title: "Soteria - Orquestradores de Mudanças para o Futuro",
+    title: "Soteria Consulting",
     statusBarStyle: "black",
     capable: true,
   },

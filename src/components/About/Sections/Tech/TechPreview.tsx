@@ -26,7 +26,7 @@ export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
           colEnd={7}
           rowStart={2}
           rowEnd={3}
-          className="relative flex flex-col  mb-4 gap-[5.598vh] justify-center lg:justify-evenly py-[4vh] 3xl:py-[10vh] lg:py-[8vh] h-full items-center"
+          className="relative flex flex-col mb-4 justify-evenly py-[4vh] h-full items-center pointer-events-none"
         >
           <Marquee speed={40} className="flex w-screen" play={true} loop={0}>
             {duplicatedLogos.map((logo, index) => (

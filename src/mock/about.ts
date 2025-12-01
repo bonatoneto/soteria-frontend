@@ -121,7 +121,7 @@ export const SERVICE_MORE_INFORMATIONS = {
             — Inovação e design de modelo de negócios
             — Posicionamento e plataforma de marca
             — Arquitetura de marca e estratégia de portfólio
-            — Produtos e serviços (design de conceito)
+            — Produtos e serviços<br />(design de conceito)
             — Diretrizes estratégicas`,
             "",
           ],
@@ -131,7 +131,7 @@ export const SERVICE_MORE_INFORMATIONS = {
             `Verbal Identity
             — Naming e tagline
             — Tom de voz e<br />mensagens-chave
-            — Narrativa da marca e manifesto`,
+            — Narrativa da marca<br />e manifesto`,
             `Visual Identity
             — Logo e sistema de identidade visual
             — Motion identity
@@ -208,7 +208,7 @@ export const SERVICE_MORE_INFORMATIONS = {
         {
           content: [
             `Discovery
-            — Diagnóstico de estrutura de dados
+            — Diagnóstico de estrutura<br />de dados
             — Diagnóstico de CRM
             — Arquitetura de tecnologia (as is/to be)`,
           ],

@@ -375,7 +375,7 @@ export default function ContactUs({
           >
             Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
             <Link
-              className="underline"
+              className="underline hover:text-basic-off-white transition-colors duration-200"
               href="/Soteria - Política de Dados.pdf"
               target="_blank"
               rel="noopener noreferrer"

@@ -2,7 +2,6 @@
 "use client";
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import Image from "next/image";
 import Marquee from "react-fast-marquee";
 
 type TechPreviewProps = {
@@ -41,7 +40,11 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
               >
-                <img src={logo.src} alt={logo.alt} />
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
+                />
               </div>
             ))}
           </Marquee>
@@ -57,7 +60,11 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(1rem,2.5vw,6rem)]"
               >
-                <img src={logo.src} alt={logo.alt} />
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
+                />
               </div>
             ))}
           </Marquee>
@@ -73,7 +80,11 @@ export default function HomeTechPreview({
                 key={index}
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
               >
-                <img src={logo.src} alt={logo.alt} />
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
+                />
               </div>
             ))}
           </Marquee>

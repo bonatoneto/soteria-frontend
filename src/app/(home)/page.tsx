@@ -96,43 +96,7 @@ export default function Home() {
                 <HomeTechPreview
                   logos={[
                     {
-                      src: "/assets/clients_logos/v4company.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/reviver.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/redebrasil.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/keune.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/gazin.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/fibra-fort.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/china_gate.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/campo.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/BM2.svg",
-                      alt: "Cliente",
-                    },
-                    {
-                      src: "/assets/clients_logos/a-pet.svg",
+                      src: "/assets/clients_logos/aliter.svg",
                       alt: "Cliente",
                     },
                     {
@@ -140,7 +104,43 @@ export default function Home() {
                       alt: "Cliente",
                     },
                     {
-                      src: "/assets/clients_logos/aliter.svg",
+                      src: "/assets/clients_logos/a-pet.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/BM2.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/campo.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/china_gate.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/fibra-fort.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/gazin.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/keune.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/redebrasil.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/reviver.svg",
+                      alt: "Cliente",
+                    },
+                    {
+                      src: "/assets/clients_logos/v4company.svg",
                       alt: "Cliente",
                     },
                   ]}

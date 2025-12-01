@@ -72,7 +72,7 @@ export default function Testimonials() {
               col-start-1 row-start-2 col-span-8
               md:col-start-1
               lg:col-start-2 lg:col-span-6
-              xl:col-start-3 xl:col-span-3 top-0"
+              xl:col-start-3 xl:col-span-4 top-0 mr-8"
           >
             <div className="lg:bg-black/40 lg:rounded-lg backdrop-blur-sm w-full h-full flex items-center">
               <div className="h-full flex max-h-52 w-full">

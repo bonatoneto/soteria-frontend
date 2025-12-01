@@ -198,7 +198,7 @@ export const CASES = [
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+02.png",
     },
     solution: {
-      title: "A solução:<br />ecossistema integrado<br />e mentoria executiva",
+      title: "A solução:<br />ecossistema<br />integrado e<br />mentoria executiva",
       text: "Nossa abordagem combinou transformação tecnológica com desenvolvimento organizacional. Começamos com um diagnóstico dos processos existentes e mapeamento de todos os pontos de contato com clientes.<br /><br />A implementação do ecossistema Salesforce foi acompanhada de uma mentoria executiva, garantindo que a mudança cultural acontecesse simultaneamente à tecnológica. Customizamos soluções específicas para as necessidades do Grupo Angelus, mantendo a integração com sistemas legados críticos.<br /><br />A conexão com parceiros via APIs permitiu centralizar os dados de NPS e tracking em um único repositório, garantindo uma visão consistente e confiável sobre a experiência do cliente.",
       coverImage:
         "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/angelus/Soteria+-+Case+3+Angelus+03.png",
@@ -230,7 +230,7 @@ export const CASES = [
     title: "APet",
     overviewText: "A APet, pioneira em planos de saúde para pets desde 2014, precisava consolidar uma base digital robusta para sustentar a expansão, mas operava com limitações críticas: ausência de arquitetura de sistemas, processos manuais e falta de governança tecnológica. A Soteria desenvolveu uma arquitetura proprietária no-code e fluxos automatizados para vendas e atendimento, permitindo à APet migrar para um modelo ágil e conectado e consolidar a posição de referência tecnológica no setor.",
     cover: "https://prismic-videos.s3.us-east-2.amazonaws.com/soteria/cases-thumb/Soteria+-+Case+4+Apet+00+Thumb.png",
-    category: "Planos de saúde para pets",
+    category: "Planos de saúde pets",
     about: {
       title: "APet",
       description:

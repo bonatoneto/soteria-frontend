@@ -230,7 +230,7 @@ const DividersLayout: React.FC<DividersLayoutProps> = ({
         {topLabelNode}
       </motion.span>
       <motion.span
-        className="divider-label tracking-wide lowercase mt-2.5 md:mt-3 3xl:mt-6"
+        className="divider-label tracking-wide lowercase mt-2.5 md:mt-3 3xl:mt-5"
         variants={labelWrapperVariants}
         initial={hasPlayedIntro ? "show" : "hidden"}
         animate="show"

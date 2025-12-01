@@ -74,6 +74,10 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
   // 🔥 NOVO: bloqueia o FullpageScroller quando este componente está ativo
   useEffect(() => {
     if (isActive) {
+      // Quando a seção se torna ativa, reseta o estado
+      setIndex(0);
+      setDirection(1);
+      animatingRef.current = false;
       window.dispatchEvent(new Event("fullpage:block-scroll"));
     } else {
       window.dispatchEvent(new Event("fullpage:unblock-scroll"));

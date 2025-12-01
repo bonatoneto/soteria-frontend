@@ -95,7 +95,6 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
     };
   }, []);
 
-  // ✅ Controla mensagens (REMOVIDO AUTO-EXIT)
   useEffect(() => {
     const unsubscribe = currentProgress.on("change", (progress) => {
       setShowDiagnostic(progress >= DIAGNOSTIC_THRESHOLD);
@@ -628,7 +627,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                     <motion.svg
                       viewBox="0 0 100 100"
                       style={{ width: circleSize, height: circleSize }}
-                      className="transition-all duration-75 ease-linear"
+                      className="transition-all duration-75 ease-linear overflow-visible"
                     >
                       {/* CÍRCULO BASE CINZA */}
                       {/* <circle
@@ -646,7 +645,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                         cy={cy}
                         r={radius}
                         fill="none"
-                        stroke="#c6c4c4"
+                        stroke="#737373"
                         strokeWidth="0.25"
                         style={{
                           transformOrigin: "50% 50%",

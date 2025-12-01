@@ -325,11 +325,11 @@ export default function ContactUs({
             </motion.div>
 
             {/* Botão Enviar */}
-            <motion.div variants={itemFadeUp} className="flex mt-0 md:mt-2">
+            <motion.div variants={itemFadeUp} className="flex">
               <div>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 3xl:gap-4 text-rp-text leading-rp-text cursor-pointer"
+                  className="group flex items-center gap-2 3xl:gap-4 text-rp-text leading-rp-text cursor-pointer hover:text-basic-off-white transition-colors duration-200"
                   disabled={isSubmitting || isSubmitted}
                 >
                   {isSubmitted
@@ -344,6 +344,7 @@ export default function ContactUs({
                       height="20"
                       viewBox="0 0 24 24"
                       fill="none"
+                      className="group-hover:fill-basic-off-white transition-colors duration-200"
                     >
                       <path
                         fillRule="evenodd"
@@ -359,7 +360,7 @@ export default function ContactUs({
                       width={0}
                       height={0}
                       sizes="100vw"
-                      className="min-h-2 min-w-2 lg:min-h-4 lg:min-w-4 3xl:min-h-8 3xl:min-w-8"
+                      className="min-h-2 min-w-2 lg:min-h-3 lg:min-w-3 4xl:min-h-6 4xl:min-w-6 group-hover:brightness-0 group-hover:invert transition-all duration-200"
                     />
                   )}
                 </button>
@@ -370,7 +371,7 @@ export default function ContactUs({
           {/* Política de Privacidade - fora do form, mas dentro do GridItem */}
           <motion.p
             variants={itemFadeUp}
-            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-4"
+            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-8"
           >
             Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
             <Link

@@ -4,13 +4,23 @@ import { useVideo } from "@/contexts/VideoContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import View from "./View";
+import { useHLSVideo } from "@/hooks/useHLSVideo";
 
 export default function VideoSection({ videoPath }: { videoPath: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showRipple, setShowRipple] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const { setIsPlaying: setGlobalIsPlaying } = useVideo();
+
+  // Hook HLS para streaming adaptativo
+  const { currentQuality, isBuffering, error } = useHLSVideo({
+    videoRef,
+    src: videoPath,
+    isInView,
+  });
 
   // Sincroniza estado local com contexto global
   useEffect(() => {
@@ -47,9 +57,35 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
     };
   }, [isPlaying]);
 
-  // Detecta proximidade do botão de menu
+  // Intersection Observer para lazy loading do vídeo
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsInView(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Detecta proximidade do botão de menu (otimizado com throttle)
+  useEffect(() => {
+    let throttleTimeout: NodeJS.Timeout | null = null;
+
     const handleMouseMove = (e: MouseEvent) => {
+      if (throttleTimeout) return;
+
+      throttleTimeout = setTimeout(() => {
+        throttleTimeout = null;
+      }, 100); // Throttle de 100ms
+
       const menuButtonX = window.innerWidth - 48 - 48;
       const menuButtonY = 56;
       const menuButtonWidth = 48;
@@ -65,8 +101,11 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
       setIsNearMenuButton(isNear);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (throttleTimeout) clearTimeout(throttleTimeout);
+    };
   }, []);
 
   const handleVideoClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -89,6 +128,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
 
   return (
     <section
+      ref={sectionRef}
       className={`w-full h-dvh relative snap ${isNearMenuButton ? '' : 'cursor-none'}`}
       data-show-view-cursor="true"
       data-hide-dividers="true"
@@ -98,15 +138,61 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
         className={`relative w-full h-full ${isNearMenuButton ? '' : 'cursor-none'}`}
         onClick={handleVideoClick}
       >
-        <video
-          ref={videoRef}
-          src={`${videoPath}#t=0.001`}
-          loop
-          controls
-          preload="auto"
-          playsInline
-          className="w-full h-full object-contain"
-        />
+        {isInView ? (
+          <>
+            <video
+              ref={videoRef}
+              loop
+              controls
+              preload="metadata"
+              playsInline
+              className="w-full h-full object-contain will-change-auto"
+              poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23000000' width='1920' height='1080'/%3E%3C/svg%3E"
+            />
+
+            {/* Indicador de qualidade e buffering */}
+            <AnimatePresence>
+              {(isBuffering || currentQuality) && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  className="absolute top-4 left-4 z-10 pointer-events-none"
+                >
+                  {isBuffering && (
+                    <div className="bg-black/70 backdrop-blur-sm px-3 py-2 rounded-lg flex items-center gap-2 mb-2">
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span className="text-white text-sm font-medium">
+                        Carregando...
+                      </span>
+                    </div>
+                  )}
+
+                  {currentQuality && !isBuffering && (
+                    <div className="bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-lg">
+                      <span className="text-white/70 text-xs font-medium">
+                        Qualidade: {currentQuality}
+                      </span>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Indicador de erro */}
+            {error && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/80">
+                <div className="bg-red-500/20 backdrop-blur-sm px-6 py-4 rounded-lg border border-red-500/50">
+                  <p className="text-red-200 text-sm">{error}</p>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full bg-black flex items-center justify-center">
+            <div className="animate-pulse text-white/50">Carregando vídeo...</div>
+          </div>
+        )}
 
         {/* Gradient fade overlays for edges */}
         <div className="absolute inset-y-0 left-0 w-32 bg-linear-to-r from-black to-transparent pointer-events-none" />

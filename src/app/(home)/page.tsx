@@ -89,7 +89,7 @@ export default function Home() {
                 <Hero />
               </Section>
 
-              <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/Soteria_-_Video_Institucional_V2.mp4" />
+              <VideoSection videoPath="https://prismic-videos.s3.us-east-2.amazonaws.com/hls/soteria/Soteria_-_Video_Institucional_V2master.m3u8" />
 
               <Section variant="secondary">
                 <ManifestSection />

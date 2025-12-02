@@ -150,34 +150,6 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
               poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23000000' width='1920' height='1080'/%3E%3C/svg%3E"
             />
 
-            {/* Indicador de qualidade e buffering */}
-            <AnimatePresence>
-              {(isBuffering || currentQuality) && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  className="absolute top-4 left-4 z-10 pointer-events-none"
-                >
-                  {isBuffering && (
-                    <div className="bg-black/70 backdrop-blur-sm px-3 py-2 rounded-lg flex items-center gap-2 mb-2">
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span className="text-white text-sm font-medium">
-                        Carregando...
-                      </span>
-                    </div>
-                  )}
-
-                  {currentQuality && !isBuffering && (
-                    <div className="bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-lg">
-                      <span className="text-white/70 text-xs font-medium">
-                        Qualidade: {currentQuality}
-                      </span>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
 
             {/* Indicador de erro */}
             {error && (

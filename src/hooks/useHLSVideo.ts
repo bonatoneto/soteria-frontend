@@ -44,15 +44,8 @@ export function useHLSVideo({
       return;
     }
 
-    // Verifica suporte nativo a HLS (Safari)
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = src;
-      setIsHLSSupported(true);
-      setCurrentQuality("auto (nativo)");
-      return;
-    }
-
-    // Usa hls.js para outros navegadores
+    // Usa hls.js para TODOS os navegadores (incluindo Safari)
+    // Motivo: hls.js tem controle adaptativo muito melhor que o suporte nativo do Safari
     if (Hls.isSupported()) {
       const hls = new Hls({
         enableWorker: true,
@@ -60,8 +53,12 @@ export function useHLSVideo({
         backBufferLength: 90,
         maxBufferLength: 30,
         maxMaxBufferLength: 60,
-        startLevel: -1, // Auto quality inicial
-        capLevelToPlayerSize: true, // Limita qualidade ao tamanho do player
+        startLevel: 0, // Começa na qualidade mais baixa (360p)
+        capLevelToPlayerSize: true,
+        abrEwmaDefaultEstimate: 500000, // Estimativa conservadora (500kbps)
+        abrBandWidthFactor: 0.7, // Mais conservador (usa 70% da banda estimada)
+        abrBandWidthUpFactor: 0.6, // Muito conservador para subir (precisa 60% de margem)
+        abrMaxWithRealBitrate: true, // Usa bitrate real dos segmentos
       });
 
       hlsRef.current = hls;
@@ -85,20 +82,20 @@ export function useHLSVideo({
       hls.on(Hls.Events.BUFFER_APPENDING, () => setIsBuffering(false));
       hls.on(Hls.Events.BUFFER_APPENDED, () => setIsBuffering(false));
 
-      // Erros
+      // Tratamento de erros
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (data.fatal) {
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
-              setError("Erro de rede ao carregar vídeo");
+              setError("Erro ao carregar vídeo");
               hls.startLoad();
               break;
             case Hls.ErrorTypes.MEDIA_ERROR:
-              setError("Erro de mídia");
+              setError("Erro de reprodução");
               hls.recoverMediaError();
               break;
             default:
-              setError("Erro fatal no player");
+              setError("Erro ao reproduzir vídeo");
               hls.destroy();
               break;
           }
@@ -113,8 +110,28 @@ export function useHLSVideo({
           hlsRef.current = null;
         }
       };
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      // Fallback para Safari (iOS/macOS) com suporte nativo a HLS
+      video.src = src;
+      setIsHLSSupported(true);
+      setCurrentQuality("auto");
+
+      // Monitora resolução no Safari nativo
+      const updateQuality = () => {
+        if (video.videoWidth && video.videoHeight) {
+          setCurrentQuality(`${video.videoHeight}p`);
+        }
+      };
+
+      video.addEventListener('loadedmetadata', updateQuality);
+      video.addEventListener('resize', updateQuality);
+
+      return () => {
+        video.removeEventListener('loadedmetadata', updateQuality);
+        video.removeEventListener('resize', updateQuality);
+      };
     } else {
-      setError("Navegador não suporta HLS");
+      setError("Seu navegador não suporta reprodução de vídeo");
     }
   }, [videoRef, src, isInView]);
 

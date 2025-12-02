@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
+import { useEffect, useRef, useState } from "react";
 
 interface UseHLSVideoOptions {
   videoRef: React.RefObject<HTMLVideoElement | null>;
@@ -38,9 +38,14 @@ export function useHLSVideo({
 
     if (!isHLS) {
       // Se não for HLS, usa o vídeo normal (MP4)
-      video.src = src;
+      // Adiciona #t=0.1 para carregar o primeiro frame como thumbnail
+      video.src = src.includes('#') ? src : `${src}#t=0.1`;
       setIsHLSSupported(false);
       setCurrentQuality("Original (MP4)");
+
+      // Garante que o primeiro frame seja carregado
+      video.load();
+
       return;
     }
 

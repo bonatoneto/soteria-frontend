@@ -1,10 +1,10 @@
 "use client";
 
 import { useVideo } from "@/contexts/VideoContext";
+import { useHLSVideo } from "@/hooks/useHLSVideo";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import View from "./View";
-import { useHLSVideo } from "@/hooks/useHLSVideo";
 
 export default function VideoSection({ videoPath }: { videoPath: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -147,7 +147,6 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
               preload="metadata"
               playsInline
               className="w-full h-full object-contain will-change-auto"
-              poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23000000' width='1920' height='1080'/%3E%3C/svg%3E"
             />
 
 

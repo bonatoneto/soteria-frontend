@@ -30,19 +30,22 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
   // Escuta eventos nativos do vídeo para sincronizar o estado
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !isInView) return;
 
     const handlePlay = () => setIsPlaying(true);
+    const handlePlaying = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
 
     video.addEventListener("play", handlePlay);
+    video.addEventListener("playing", handlePlaying);
     video.addEventListener("pause", handlePause);
 
     return () => {
       video.removeEventListener("play", handlePlay);
+      video.removeEventListener("playing", handlePlaying);
       video.removeEventListener("pause", handlePause);
     };
-  }, []);
+  }, [isInView]);
 
   // Bloqueia/desbloqueia o FullpageScroller baseado no estado do vídeo
   useEffect(() => {

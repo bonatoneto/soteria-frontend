@@ -1,4 +1,3 @@
-// components/HorizontalGrid.tsx
 "use client";
 
 import DividersLayout from "@/components/DividersLayout";
@@ -26,8 +25,10 @@ export default function HorizontalGrid({
 }: HorizontalGridProps) {
   // Estados para armazenar os labels com delay
   const [displayedTopLabel, setDisplayedTopLabel] = useState(topLabelProp);
-  const [displayedMiddleLabel, setDisplayedMiddleLabel] = useState(middleLabelProp);
-  const [displayedBottomLabel, setDisplayedBottomLabel] = useState(bottomLabelProp);
+  const [displayedMiddleLabel, setDisplayedMiddleLabel] =
+    useState(middleLabelProp);
+  const [displayedBottomLabel, setDisplayedBottomLabel] =
+    useState(bottomLabelProp);
 
   // Atualiza os labels com delay quando as props mudam
   useEffect(() => {
@@ -44,9 +45,11 @@ export default function HorizontalGrid({
   const topLabel =
     displayedTopLabel ?? (activeIndex === 0 ? "orchestrating" : "crafted");
   const middleLabel =
-    displayedMiddleLabel ?? (activeIndex === 0 ? "the transition" : "experiences");
+    displayedMiddleLabel ??
+    (activeIndex === 0 ? "the transition" : "experiences");
   const bottomLabel =
-    displayedBottomLabel ?? (activeIndex === 0 ? "to the future" : "that matter");
+    displayedBottomLabel ??
+    (activeIndex === 0 ? "to the future" : "that matter");
 
   return (
     <DividersProvider>
@@ -54,9 +57,21 @@ export default function HorizontalGrid({
         <div className="absolute inset-0 h-dvh w-screen">
           <div className="relative h-full w-full">
             <DividersLayout
-              topLabel={<span className="tracking-wide text-rp-label lowercase whitespace-nowrap">{topLabel}</span>}
-              middleLabel={<span className="tracking-wide text-rp-label lowercase whitespace-nowrap">{middleLabel}</span>}
-              bottomLabel={<span className="tracking-wide text-rp-label leading-[100%] lg:top-0.5 3xl:top-2 4xl:top-4 relative lowercase whitespace-nowrap">{bottomLabel}</span>}
+              topLabel={
+                <span className="tracking-wide text-rp-label lowercase whitespace-nowrap">
+                  {topLabel || ""}
+                </span>
+              }
+              middleLabel={
+                <span className="tracking-wide text-rp-label lowercase whitespace-nowrap">
+                  {middleLabel || ""}
+                </span>
+              }
+              bottomLabel={
+                <span className="tracking-wide text-rp-label leading-[100%] lg:top-0.5 3xl:top-2 4xl:top-4 relative lowercase whitespace-nowrap">
+                  {bottomLabel || ""}
+                </span>
+              }
               isHidden={isHidden}
             >
               <div className="h-dvh w-screen" />

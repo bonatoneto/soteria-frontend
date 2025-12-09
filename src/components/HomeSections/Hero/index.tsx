@@ -2,12 +2,17 @@ import GridContainer, { GridItem } from "@/components/GridContainer";
 import { useDividers } from "@/contexts/DividersContext";
 import { motion } from "framer-motion";
 
-export default function Hero() {
+type HeroProps = {
+  text: string;
+  cover: string;
+}
+
+export default function Hero({ text, cover }: HeroProps) {
   const { hasPlayedIntro } = useDividers();
 
   return (
     <GridContainer
-      cover="https://prismic-videos.s3.us-east-2.amazonaws.com/Video_em_Loop_Infinito_Gerado.mp4"
+      cover={cover}
       coverType="video"
       cols={12}
       rows={2}
@@ -20,12 +25,8 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: hasPlayedIntro ? 1 : 0 }}
           transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
+          dangerouslySetInnerHTML={{ __html: text || "" }}
         >
-          Somos uma consultoria boutique de transformação de negócios que combina
-          profundidade estratégica, visão sistêmica, tecnologia, pessoas e
-          ciência de dados para transformar a experiência entre as marcas e seus
-          clientes, criando conexões autênticas e orquestrando a transição
-          destas organizações para o futuro.
         </motion.p>
       </GridItem>
     </GridContainer>

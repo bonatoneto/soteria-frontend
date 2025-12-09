@@ -254,7 +254,7 @@ export default function ClientsHorizontal({
             cols={12}
             textMiddle={false}
             coverType="image"
-            cover={current?.coverImage}
+            cover={current?.overviewCover?.url}
             coverOpacity={1}
             animateCover={false}
             coverKey={current?.uid}
@@ -274,7 +274,7 @@ export default function ClientsHorizontal({
                       current?.uid === "gazin" ? "lg:-ml-[0.4rem]" : ""
                     }`}
                   >
-                    {current?.title}
+                    {current?.name}
                   </motion.h3>
                 </AnimatePresence>
               </div>
@@ -282,10 +282,10 @@ export default function ClientsHorizontal({
 
             <GridItem
               className="lg:mb-3.5 items-center justify-end
-      col-start-9 row-start-1 col-span-12
-      md:col-start-10
-      lg:col-start-10 lg:col-span-8
-      xl:col-start-9 xl:col-span-3 xl:justify-start"
+              col-start-9 row-start-1 col-span-12
+              md:col-start-10
+              lg:col-start-10 lg:col-span-8
+              xl:col-start-9 xl:col-span-3 xl:justify-start"
             >
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
@@ -298,7 +298,7 @@ export default function ClientsHorizontal({
                     exit="exit"
                     className="text-rp-text leading-rp-text whitespace-nowrap text-end lg:text-start"
                   >
-                    {current?.segment}
+                    {current?.case.name}
                   </motion.h3>
                 </AnimatePresence>
               </div>
@@ -306,10 +306,10 @@ export default function ClientsHorizontal({
 
             <GridItem
               className="h-full flex items-center
-      col-start-1 row-start-2 col-span-9
-      md:col-start-1
-      lg:col-start-2 lg:col-span-8
-      xl:col-start-9 xl:col-span-3"
+              col-start-1 row-start-2 col-span-9
+              md:col-start-1
+              lg:col-start-2 lg:col-span-8
+              xl:col-start-9 xl:col-span-3"
             >
               <div className="relative">
                 <AnimatePresence mode="wait" custom={direction}>
@@ -339,7 +339,7 @@ export default function ClientsHorizontal({
                       exit="exit"
                       className="text-rp-text leading-rp-text mb-10"
                     >
-                      {current?.about?.description}
+                      {current?.overview}
                     </motion.p>
                   )}
                 </AnimatePresence>

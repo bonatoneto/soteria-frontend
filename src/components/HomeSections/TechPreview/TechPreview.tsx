@@ -7,7 +7,7 @@ import Marquee from "react-fast-marquee";
 type TechPreviewProps = {
   uid: string;
   title: string;
-  logos: { src: string; alt: string }[];
+  logos?: { Image: { url: string; alt: string } };
 };
 
 export default function HomeTechPreview({
@@ -15,17 +15,18 @@ export default function HomeTechPreview({
   title,
   logos,
 }: TechPreviewProps) {
-  // Duplica os logos para garantir espaçamento consistente no loop
+  if (!logos || !Array.isArray(logos) || logos.length === 0) {
+    return null;
+  }
+
   const duplicatedLogos = [...logos, ...logos];
-  // Inverte a ordem para o terceiro marquee (evita repetição de logos alinhados)
   const reversedLogos = [...duplicatedLogos].reverse();
 
   return (
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>
-        {/* título */}
         <h2 className="col-span-6 text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title text-[#737373] flex items-end">
-          {title}
+          {title || ""}
         </h2>
         <GridItem
           colStart={1}
@@ -41,8 +42,8 @@ export default function HomeTechPreview({
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
               >
                 <img
-                  src={logo.src}
-                  alt={logo.alt}
+                  src={logo.Image.url}
+                  alt={logo.Image.alt}
                   className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
                 />
               </div>
@@ -61,8 +62,8 @@ export default function HomeTechPreview({
                 className="flex items-center justify-center mx-[clamp(1rem,2.5vw,6rem)]"
               >
                 <img
-                  src={logo.src}
-                  alt={logo.alt}
+                  src={logo.Image.url}
+                  alt={logo.Image.alt}
                   className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
                 />
               </div>
@@ -81,8 +82,8 @@ export default function HomeTechPreview({
                 className="flex items-center justify-center mx-[clamp(3rem,5vw,8rem)]"
               >
                 <img
-                  src={logo.src}
-                  alt={logo.alt}
+                  src={logo.Image.url}
+                  alt={logo.Image.alt}
                   className="max-w-[70%] max-h-[70%] md:max-w-[85%] md:max-h-[85%] 3xl:w-full 3xl:h-full"
                 />
               </div>

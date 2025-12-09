@@ -1,0 +1,184 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { useEffect, useState } from "react";
+
+import AnimatedMenu from "@/components/Menu";
+import { useFooter } from "@/contexts/FooterContext";
+import { MenuProvider } from "@/contexts/MenuContext";
+
+import Footer from "@/components/Footer";
+import Drivers from "@/components/HomeSections/Drivers";
+import Hero from "@/components/HomeSections/Hero";
+import ManifestSection from "@/components/HomeSections/ManifestSection";
+import Services from "@/components/HomeSections/Services";
+import Testimonials from "@/components/HomeSections/Testimonials";
+import VideoSection from "@/components/HomeSections/Video";
+import Section from "@/components/Section";
+
+import { MOCK_DRIVE } from "@/mock";
+
+import ClientsHorizontal from "@/components/ClientsHorizontal";
+import FullpageScroller from "@/components/FullpageScroller";
+import Circle from "@/components/HomeSections/Circle";
+import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
+import HorizontalGrid from "@/components/HorizontalGrid";
+import Numbers from "@/components/Numbers";
+import { ClientApresentationProps } from "../HomeSections/ClientApresentation";
+
+interface HomePageClientProps {
+  homepage: any; // sem tempo para tipar certinho
+}
+
+export default function HomePageClient({ homepage }: HomePageClientProps) {
+  const [active, setActive] = useState(0);
+  const { setScrollToTopHandler } = useFooter();
+
+  const pageTitle = homepage?.pageTitle || "Soteria";
+  const horizontalLabels = homepage?.HorizontalGrid;
+  const heroContent = homepage?.HeroSection;
+  const videoSection =
+    "https://prismic-videos.s3.us-east-2.amazonaws.com/hls/soteria/Soteria_-_Video_Institucional_V2.m3u8";
+  const manifestContent = homepage?.DiscourseSection;
+  const clientsSection = homepage?.BrandsSection;
+  const clientsCasesData = homepage?.casesPreview;
+  const numbersSection = {
+    sectionTitle: {
+      title: homepage.NumbersTitle,
+      colSpan: 8,
+      rowStart: 1,
+      colStart: 1,
+    },
+    numbers: [
+      {
+        number: homepage?.Numbers?.[0]?.Title || "",
+        description: homepage?.Numbers?.[0]?.Description || "",
+        colSpan: 2,
+        rowStart: 2,
+        colStart: 3,
+      },
+      {
+        number: homepage?.Numbers?.[1]?.Title || "",
+        description: homepage?.Numbers?.[1]?.Description || "",
+        colSpan: 2,
+        rowStart: 2,
+        colStart: 5,
+        marginLeft: "mr-14",
+      },
+      {
+        number: homepage?.Numbers?.[2]?.Title || "",
+        description: homepage?.Numbers?.[2]?.Description || "",
+        colSpan: 2,
+        rowStart: 2,
+        colStart: 7,
+        marginLeft: "ml-8",
+      },
+      {
+        number: homepage?.Numbers?.[3]?.Title || "",
+        description: homepage?.Numbers?.[3]?.Description || "",
+        colSpan: 2,
+        rowStart: 2,
+        colStart: 9,
+        marginLeft: "ml-7",
+      },
+    ],
+  };
+  const clientsCases = clientsCasesData.cases.map(
+    (caseItem: ClientApresentationProps) => ({
+      uid: caseItem.uid,
+      name: caseItem.name,
+      case: caseItem.case,
+      overview: caseItem.overview,
+      overviewCover: caseItem.overviewCover,
+    })
+  );
+
+  useEffect(() => {
+    return () => setScrollToTopHandler(null);
+  }, [setScrollToTopHandler]);
+
+  const handleScrollToIndexReady = (scrollToIndex: (index: number) => void) => {
+    setScrollToTopHandler(() => scrollToIndex(0));
+  };
+
+  return (
+    <MenuProvider>
+      <AnimatedMenu />
+
+      <main className="font-primary">
+        <h1 className="sr-only">{pageTitle}</h1>
+        <HorizontalGrid
+          activeIndex={active}
+          isHidden={active === 1}
+          topLabel={horizontalLabels?.top}
+          middleLabel={horizontalLabels?.middle}
+          bottomLabel={horizontalLabels?.bottom}
+        >
+          <FullpageScroller
+            activeIndex={active}
+            onIndexChange={setActive}
+            onScrollToIndexReady={handleScrollToIndexReady}
+          >
+            <Section variant="primary">
+              <Hero text={heroContent?.text} cover={heroContent?.cover.url} />
+            </Section>
+
+            <VideoSection videoPath={videoSection} />
+
+            <Section variant="secondary">
+              <ManifestSection text={manifestContent?.richText} />
+            </Section>
+
+            <Section variant="secondary">
+              <HomeTechPreview
+                logos={clientsSection?.Brands}
+                title={clientsSection?.Title}
+                uid="clientes"
+              />
+            </Section>
+
+            <Section variant="primary">
+              <ClientsHorizontal
+                clients={clientsCases}
+                isActive={active === 4}
+              />
+            </Section>
+
+            <Section variant="secondary">
+              <Numbers
+                variant="primary"
+                titleGray
+                titleContent={numbersSection.sectionTitle}
+                numbers={numbersSection.numbers}
+                isActive={active === 5}
+              />
+            </Section>
+
+            <Section variant="primary">
+              <Drivers drives={MOCK_DRIVE} isActive={active === 6} />
+            </Section>
+
+            <Section variant="primary">
+              <Services />
+            </Section>
+
+            <Section variant="secondary">
+              <Circle
+                key={active === 8 ? "active" : "inactive"}
+                isActive={active === 8}
+              />
+            </Section>
+
+            <Section variant="secondary">
+              <Testimonials />
+            </Section>
+
+            <Section as="footer" variant="secondary">
+              <Footer showBackToTop={true} />
+            </Section>
+          </FullpageScroller>
+        </HorizontalGrid>
+      </main>
+    </MenuProvider>
+  );
+}

@@ -149,7 +149,6 @@ export default function GridContainer({
                   fill
                   priority
                   sizes="100vw"
-                  unoptimized
                 />
               )}
             </motion.div>
@@ -180,7 +179,6 @@ export default function GridContainer({
                 fill
                 priority
                 sizes="100vw"
-                unoptimized
               />
             )}
           </motion.div>

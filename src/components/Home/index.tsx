@@ -1,12 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-
 import { useEffect, useState } from "react";
-
 import AnimatedMenu from "@/components/Menu";
 import { useFooter } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
-
 import Footer from "@/components/Footer";
 import Drivers from "@/components/HomeSections/Drivers";
 import Hero from "@/components/HomeSections/Hero";
@@ -15,9 +12,6 @@ import Services from "@/components/HomeSections/Services";
 import Testimonials from "@/components/HomeSections/Testimonials";
 import VideoSection from "@/components/HomeSections/Video";
 import Section from "@/components/Section";
-
-import { MOCK_DRIVE } from "@/mock";
-
 import ClientsHorizontal from "@/components/ClientsHorizontal";
 import FullpageScroller from "@/components/FullpageScroller";
 import Circle from "@/components/HomeSections/Circle";
@@ -42,6 +36,9 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
   const manifestContent = homepage?.DiscourseSection;
   const clientsSection = homepage?.BrandsSection;
   const clientsCasesData = homepage?.casesPreview;
+  const servicesSection = homepage?.ServicesSection;
+  const driversSection = homepage?.DriversSection;
+  const testimonialsSection = homepage?.DepositionsSection;
   const numbersSection = {
     sectionTitle: {
       title: homepage.NumbersTitle,
@@ -51,31 +48,31 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
     },
     numbers: [
       {
-        number: homepage?.Numbers?.[0]?.Title || "",
-        description: homepage?.Numbers?.[0]?.Description || "",
+        number: homepage?.Number?.[0]?.number || "",
+        description: homepage?.Number?.[0]?.text || "",
         colSpan: 2,
         rowStart: 2,
         colStart: 3,
       },
       {
-        number: homepage?.Numbers?.[1]?.Title || "",
-        description: homepage?.Numbers?.[1]?.Description || "",
+        number: homepage?.Number?.[1]?.number || "",
+        description: homepage?.Number?.[1]?.text || "",
         colSpan: 2,
         rowStart: 2,
         colStart: 5,
         marginLeft: "mr-14",
       },
       {
-        number: homepage?.Numbers?.[2]?.Title || "",
-        description: homepage?.Numbers?.[2]?.Description || "",
+        number: homepage?.Number?.[2]?.number || "",
+        description: homepage?.Number?.[2]?.text || "",
         colSpan: 2,
         rowStart: 2,
         colStart: 7,
         marginLeft: "ml-8",
       },
       {
-        number: homepage?.Numbers?.[3]?.Title || "",
-        description: homepage?.Numbers?.[3]?.Description || "",
+        number: homepage?.Number?.[3]?.number || "",
+        description: homepage?.Number?.[3]?.text || "",
         colSpan: 2,
         rowStart: 2,
         colStart: 9,
@@ -92,6 +89,13 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
       overviewCover: caseItem.overviewCover,
     })
   );
+  function mapDriversSection(driversSection: any[]) {
+    return driversSection.map((driver) => ({
+      uid: driver.uid,
+      title: driver.title,
+      text: driver.text,
+    }));
+  }
 
   useEffect(() => {
     return () => setScrollToTopHandler(null);
@@ -122,13 +126,10 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
             <Section variant="primary">
               <Hero text={heroContent?.text} cover={heroContent?.cover.url} />
             </Section>
-
             <VideoSection videoPath={videoSection} />
-
             <Section variant="secondary">
               <ManifestSection text={manifestContent?.richText} />
             </Section>
-
             <Section variant="secondary">
               <HomeTechPreview
                 logos={clientsSection?.Brands}
@@ -136,14 +137,12 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
                 uid="clientes"
               />
             </Section>
-
             <Section variant="primary">
               <ClientsHorizontal
                 clients={clientsCases}
                 isActive={active === 4}
               />
             </Section>
-
             <Section variant="secondary">
               <Numbers
                 variant="primary"
@@ -153,26 +152,31 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
                 isActive={active === 5}
               />
             </Section>
-
             <Section variant="primary">
-              <Drivers drives={MOCK_DRIVE} isActive={active === 6} />
+              <Drivers
+                drivers={mapDriversSection(driversSection)}
+                isActive={active === 6}
+              />
             </Section>
-
             <Section variant="primary">
-              <Services />
+              <Services
+                title={servicesSection?.title}
+                text={servicesSection?.text}
+              />
             </Section>
-
             <Section variant="secondary">
               <Circle
                 key={active === 8 ? "active" : "inactive"}
                 isActive={active === 8}
               />
             </Section>
-
             <Section variant="secondary">
-              <Testimonials />
+              <Testimonials
+                title={testimonialsSection?.Title}
+                cover={testimonialsSection?.coverMedia.url}
+                testimonials={testimonialsSection?.Depositions}
+              />
             </Section>
-
             <Section as="footer" variant="secondary">
               <Footer showBackToTop={true} />
             </Section>

@@ -41,9 +41,11 @@ export default function Numbers({
   titleGray,
   isActive = false,
 }: NumbersProps) {
+
+  console.log(numbers);
+
   return (
     <GridContainer cols={10} rows={2} textMiddle={false}>
-      {/* Título - sempre na mesma posição */}
       <GridItem
         colSpan={titleContent.colSpan}
         rowStart={titleContent.rowStart}

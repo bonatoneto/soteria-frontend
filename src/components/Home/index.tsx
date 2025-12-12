@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useEffect, useState } from "react";
 import AnimatedMenu from "@/components/Menu";
@@ -21,7 +20,14 @@ import Numbers from "@/components/Numbers";
 import { ClientApresentationProps } from "../HomeSections/ClientApresentation";
 
 interface HomePageClientProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   homepage: any; // sem tempo para tipar certinho
+}
+
+interface DriversSectionProps {
+  uid: string;
+  title: string;
+  text: string;
 }
 
 export default function HomePageClient({ homepage }: HomePageClientProps) {
@@ -89,7 +95,8 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
       overviewCover: caseItem.overviewCover,
     })
   );
-  function mapDriversSection(driversSection: any[]) {
+
+  function mapDriversSection(driversSection: DriversSectionProps[]) {
     return driversSection.map((driver) => ({
       uid: driver.uid,
       title: driver.title,

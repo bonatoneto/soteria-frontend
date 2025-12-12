@@ -181,7 +181,7 @@ export default function ContactPage() {
             <InitialPreview
               key={initialContact.uid}
               title={initialContact.title}
-              text={""}
+              text={[]}
               cover={initialContact.cover}
               uid={initialContact.uid}
             />

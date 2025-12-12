@@ -1,4 +1,6 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
+import RichText from "@/components/RichText";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -37,7 +39,7 @@ export type ServicesPreviewProps = {
     name: string;
     cover: string;
     slides: Array<{
-      content: string[];
+      content: BlocksContent[];
     }>;
   }>;
 };
@@ -58,7 +60,7 @@ export default function ServicesPreview({
       categoryCover: category.cover,
       categoryIndex: catIdx,
       slideIndex: slideIdx,
-      content: slide.content.map((text) => text.split("\n").filter((p) => p.trim())),
+      content: slide.content,
     }))
   );
 
@@ -230,15 +232,10 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 {currentSlideData.content[0] && (
-                  <div className="space-y-2">
-                    {currentSlideData.content[0].map((paragraph: string, idx: number) => (
-                      <p
-                        key={idx}
-                        className="text-basic-gray-02 pl-8 text-rp-text -indent-4.5 leading-rp-text pr-12"
-                        dangerouslySetInnerHTML={{ __html: paragraph }}
-                      />
-                    ))}
-                  </div>
+                  <RichText
+                    className="space-y-2 text-basic-gray-02 pl-8 text-rp-text leading-rp-text pr-12 *:-indent-4.5"
+                    content={currentSlideData.content[0]}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -263,15 +260,10 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 {currentSlideData.content[1] && (
-                  <div className="space-y-2">
-                    {currentSlideData.content[1].map((paragraph: string, idx: number) => (
-                      <p
-                        key={idx}
-                        className="text-basic-gray-02 text-rp-text -indent-4.5 pl-8 leading-rp-text pr-12"
-                        dangerouslySetInnerHTML={{ __html: paragraph }}
-                      />
-                    ))}
-                  </div>
+                  <RichText
+                    className="space-y-2 text-basic-gray-02 pl-8 text-rp-text leading-rp-text pr-12 *:-indent-4.5"
+                    content={currentSlideData.content[1]}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>

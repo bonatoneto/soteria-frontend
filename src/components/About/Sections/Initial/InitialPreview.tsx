@@ -1,5 +1,7 @@
 import GridContainer from "@/components/GridContainer";
+import RichText from "@/components/RichText";
 import { useDividers } from "@/contexts/DividersContext";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
 import { cubicBezier, motion } from "framer-motion";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
@@ -30,9 +32,9 @@ export const itemFadeUp = {
   },
 };
 
-export type CasePreviewProps = {
+export type HeroSectionProps = {
   title: string;
-  text: string;
+  text: BlocksContent;
   cover: string;
   uid: string;
 };
@@ -41,7 +43,7 @@ export default function InitialPreview({
   title,
   text,
   cover,
-}: CasePreviewProps) {
+}: HeroSectionProps) {
   const { hasPlayedIntro } = useDividers();
 
   return (
@@ -65,11 +67,12 @@ export default function InitialPreview({
           {title}
         </motion.h2>
 
-        <motion.p
+        <motion.div
           variants={itemFadeUp}
           className="text-rp-text leading-rp-text mb-10 col-start-1 col-end-12 lg:col-start-7 2xl:col-start-9 row-start-2 row-end-3 place-self-center"
-          dangerouslySetInnerHTML={{ __html: text }}
-        />
+        >
+          <RichText content={text} />
+        </motion.div>
       </motion.div>
     </GridContainer>
   );

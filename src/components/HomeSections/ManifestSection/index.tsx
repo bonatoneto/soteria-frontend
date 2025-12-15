@@ -9,7 +9,7 @@ export default function ManifestSection({ text }: { text: BlocksContent }) {
         className="
           mb-2 col-start-1 row-start-2 col-span-11
           sm:col-start-1 md:mb-5
-          lg:mb-8 md:col-span-4
+          lg:mb-10 md:col-span-4
           xl:col-start-9
         "
       >

@@ -1,10 +1,12 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import { Fragment } from "react/jsx-runtime";
+import RichText from "@/components/RichText";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
 
 type AboutSectionProps = {
   title: string;
-  description: string;
-  whatWeDid: string[];
+  description?: string;
+  whatWeDid?: string;
+  whatWeDidList: BlocksContent;
   cover?: string;
 };
 
@@ -12,6 +14,7 @@ export default function AboutSection({
   title,
   description,
   whatWeDid,
+  whatWeDidList,
   cover,
 }: AboutSectionProps) {
   return (
@@ -25,7 +28,7 @@ export default function AboutSection({
     >
       <GridItem rowStart={1} colSpan={7} colStart={1}>
         <h1 className="text-[3.75rem] w-full leading-lg-text whitespace-nowrap md:text-lg-title md:leading-lg-title relative z-40">
-          {title}
+          {title || ""}
         </h1>
       </GridItem>
       <GridItem
@@ -47,16 +50,12 @@ export default function AboutSection({
       >
         <div className="flex gap-6">
           <span className="text-rp-text leading-rp-text mt-6 whitespace-nowrap relative right-4">
-            o que fizemos
+            {whatWeDid || ""}
           </span>
-          <ul className="text-rp-text leading-rp-text mt-6">
-            {whatWeDid.map((item, index) => (
-              <Fragment key={`${item}-${index}`}>
-                <li>{item}</li>
-                <br />
-              </Fragment>
-            ))}
-          </ul>
+          <RichText
+            className="text-rp-text leading-rp-text mt-6"
+            content={whatWeDidList || ""}
+          ></RichText>
         </div>
       </GridItem>
       {/* <GridItem

@@ -170,7 +170,6 @@ export default function ServicesPreview({
       viewport={{ amount: 0.6, once: false }}
     >
       <GridContainer cols={12} rows={2} textMiddle={false}>
-        {/* Título no topo (linha 1), ocupando a largura toda */}
         <GridItem
           colStart={1}
           colEnd={13}
@@ -187,8 +186,6 @@ export default function ServicesPreview({
             {title}
           </motion.h2>
         </GridItem>
-
-        {/* Carousel inline: linha 2, usando GridItem para cada coluna */}
         {/* Primeira coluna - Categoria */}
         <GridItem
           colStart={2}
@@ -213,7 +210,6 @@ export default function ServicesPreview({
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Segunda coluna - Primeiro conteúdo */}
         <GridItem
           colStart={4}
@@ -233,7 +229,7 @@ export default function ServicesPreview({
               >
                 {currentSlideData.content[0] && (
                   <RichText
-                    className="space-y-2 text-basic-gray-02 pl-8 text-rp-text leading-rp-text pr-12 *:-indent-4.5"
+                    className="space-y-2 text-basic-gray-02 text-rp-text leading-rp-text pr-12"
                     content={currentSlideData.content[0]}
                   />
                 )}
@@ -261,7 +257,7 @@ export default function ServicesPreview({
               >
                 {currentSlideData.content[1] && (
                   <RichText
-                    className="space-y-2 text-basic-gray-02 pl-8 text-rp-text leading-rp-text pr-12 *:-indent-4.5"
+                    className="space-y-2 text-basic-gray-02 text-rp-text leading-rp-text pr-12"
                     content={currentSlideData.content[1]}
                   />
                 )}

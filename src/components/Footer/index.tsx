@@ -2,12 +2,18 @@
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import { useFooter } from "@/contexts/FooterContext";
+import { useFooterData } from "@/hooks/strapi/useFooter";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import AnimatedSvgLogo from "../AnimatedSvgLogo";
 
+interface SocialItem {
+  id: string;
+  socialName: string;
+  link: string;
+}
 interface FooterProps {
   showBackToTop?: boolean;
   fullWidth?: boolean;
@@ -17,10 +23,12 @@ export default function Footer({
   showBackToTop = false,
   fullWidth = false,
 }: FooterProps) {
+  const footerResponse = useFooterData();
   const { setShowBackToTop } = useFooter();
   const footerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const footerData = footerResponse?.footer;
 
   const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -57,6 +65,8 @@ export default function Footer({
     return () => observer.disconnect();
   }, [showBackToTop, setShowBackToTop]);
 
+  console.log(footerData);
+
   return (
     <div ref={footerRef}>
       <GridContainer rows={2} cols={12} fullWidth={fullWidth}>
@@ -68,17 +78,17 @@ export default function Footer({
           className="md:col-end-6! h-full flex items-center mt-12"
         >
           <div className="flex flex-col gap-2 items-start justify-center h-full">
-            <h3 className="text-4xl md:text-[4.167vw] leading-[100%] xl:leading-lg-text md:pr-10">
-              Let’s orchestrate
-              <br /> the change together
-            </h3>
+            <h3
+              className="text-4xl md:text-[4.167vw] leading-[100%] xl:leading-lg-text md:pr-10"
+              dangerouslySetInnerHTML={{ __html: footerData?.title || "" }}
+            ></h3>
             <div>
               <Link
                 className="flex items-center gap-4 py-2 text-rp-text"
-                href="/contato#form"
+                href={footerData?.ctaUrl || "#"}
                 onClick={handleContactClick}
               >
-                let&apos;s get started
+                {footerData?.ctaText || ""}
                 <Image
                   src="/assets/icons/top-right-arrow.svg"
                   alt="Get Started"
@@ -102,9 +112,9 @@ export default function Footer({
             {/* Container: da metade até o final */}
             <div className="h-[60%] flex flex-col justify-between text-rp-text leading-rp-text">
               {/* Items do topo */}
-              <div className="flex flex-col" style={{ gap: '0.625vw' }}>
+              <div className="flex flex-col" style={{ gap: "0.625vw" }}>
                 <span className="uppercase">Menu</span>
-                <ul className="flex flex-col" style={{ gap: '0.156vw' }}>
+                <ul className="flex flex-col" style={{ gap: "0.156vw" }}>
                   <li>
                     <Link
                       className="hover:underline hover:text-basic-off-white transition-all duration-200"
@@ -150,11 +160,11 @@ export default function Footer({
               {/* Item do fundo */}
               <a
                 className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
-                href="/Soteria - Política de Dados.pdf"
+                href={footerData?.privacyPolicyFile.url || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                política de privacidade
+                {footerData?.privacyPolicyText || ""}
               </a>
             </div>
           </div>
@@ -172,29 +182,21 @@ export default function Footer({
             {/* Container: da metade até o final */}
             <div className="h-[60%] flex flex-col justify-between text-rp-text leading-rp-text">
               {/* Items do topo */}
-              <div className="flex flex-col" style={{ gap: '0.625vw' }}>
+              <div className="flex flex-col" style={{ gap: "0.625vw" }}>
                 <span className="uppercase">Social</span>
-                <ul className="flex flex-col" style={{ gap: '0.156vw' }}>
-                  <li>
-                    <a
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="https://www.linkedin.com/company/soteriaconsulting/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      linkedin
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="https://www.instagram.com/soteria.consulting"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      instagram
-                    </a>
-                  </li>
+                <ul className="flex flex-col" style={{ gap: "0.156vw" }}>
+                  {footerData?.social?.map((socialItem: SocialItem) => (
+                    <li key={socialItem.id}>
+                      <a
+                        className="hover:underline hover:text-basic-off-white transition-all duration-200 lowercase"
+                        href={socialItem.link || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {socialItem.socialName || ""}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               {/* Item do fundo */}
@@ -217,7 +219,7 @@ export default function Footer({
                 <ul className="flex flex-col gap-0">
                   <li>
                     <Link
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200 lowercase"
                       href="/"
                     >
                       home
@@ -225,7 +227,7 @@ export default function Footer({
                   </li>
                   <li>
                     <Link
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
+                      className="hover:underline hover:text-basic-off-white transition-all duration-200 lowercase"
                       href="/cases"
                     >
                       cases
@@ -259,37 +261,29 @@ export default function Footer({
               </div>
               <a
                 className="hover:underline hover:text-basic-off-white transition-all duration-200 whitespace-nowrap"
-                href="/Soteria - Política de Dados.pdf"
+                href={footerData?.privacyPolicyFile?.url || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                política de privacidade
+                {footerData?.privacyPolicyText || ""}
               </a>
             </div>
             <div className="flex flex-col gap-0 text-xs justify-between">
               <div className="flex flex-col gap-4">
                 <span className="uppercase">Social</span>
                 <ul className="flex flex-col gap-0">
-                  <li>
-                    <a
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="https://www.linkedin.com/company/soteriaconsulting/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      linkedin
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      className="hover:underline hover:text-basic-off-white transition-all duration-200"
-                      href="https://www.instagram.com/soteria.consulting"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      instagram
-                    </a>
-                  </li>
+                  {footerData?.social?.map((socialItem: SocialItem) => (
+                    <li key={socialItem.id}>
+                      <a
+                        className="hover:underline hover:text-basic-off-white transition-all duration-200 lowercase"
+                        href={socialItem.link || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {socialItem.socialName || ""}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <span>curitiba, brasil</span>

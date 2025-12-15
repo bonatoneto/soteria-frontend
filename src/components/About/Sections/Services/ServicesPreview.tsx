@@ -237,7 +237,6 @@ export default function ServicesPreview({
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Terceira coluna - Segundo conteúdo */}
         <GridItem
           colStart={9}
@@ -265,7 +264,6 @@ export default function ServicesPreview({
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Botões de navegação do carousel */}
         <motion.div
           variants={itemFadeUp}
@@ -292,7 +290,6 @@ export default function ServicesPreview({
             <ArrowRight className="w-8 h-8 3xl:w-12 3xl:h-12 4xl:w-16 4xl:h-16" strokeWidth={1} />
           </button>
         </motion.div>
-
         {/* Imagem na direita, parte inferior (linha 2, colunas 5-6) */}
         <GridItem
           colStart={1}

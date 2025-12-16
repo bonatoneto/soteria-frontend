@@ -13,7 +13,6 @@ type TechPreviewProps = {
 export default function TechPreview({ uid, title, logos }: TechPreviewProps) {
   // Duplica os logos para garantir espaçamento consistente no loop
   const duplicatedLogos = [...logos, ...logos];
-  console.log(logos);
   return (
     <section id={uid} className="relative w-full h-dvh flex items-center">
       <GridContainer cols={6} rows={2} textMiddle={false}>

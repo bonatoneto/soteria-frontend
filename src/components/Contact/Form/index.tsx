@@ -54,17 +54,19 @@ export const itemFadeUp = {
 };
 
 export type CasePreviewProps = {
-  title: string;
-  text: string;
-  cover: string;
-  uid: string;
+  title?: string;
+  privacyPolicyText?: string;
+  privacyPolicyFileText?: string;
+  privacyPolicyFile?: {
+    url: string;
+  };
 };
 
 export default function ContactUs({
   title,
-  text,
-  cover,
-  uid,
+  privacyPolicyText,
+  privacyPolicyFileText,
+  privacyPolicyFile,
 }: CasePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -146,7 +148,7 @@ export default function ContactUs({
       whileInView="show"
       viewport={{ amount: 0.3, once: true }}
     >
-      <GridContainer cover={cover} cols={12} rows={2} textMiddle={false}>
+      <GridContainer cols={12} rows={2} textMiddle={false}>
         {/* Título - fica na row 1, alinhado embaixo */}
         <GridItem colSpan={4} rowStart={1} className="self-end">
           <motion.h2
@@ -157,8 +159,7 @@ export default function ContactUs({
             {title}
           </motion.h2>
         </GridItem>
-
-        {/* Formulário - começa na row 2 */}
+        {/* Formulário */}
         <GridItem
           rowStart={2}
           colStart={1}
@@ -169,7 +170,6 @@ export default function ContactUs({
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-2 md:gap-4 w-full"
           >
-            {/* Primeira linha - Nome e Posição lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
               className="text-rp-form leading-rp-text flex flex-wrap gap-2 md:gap-1.5"
@@ -253,8 +253,6 @@ export default function ContactUs({
                 </select>
               </div>
             </motion.div>
-
-            {/* Segunda linha - Descrição */}
             <motion.div
               variants={itemFadeUp}
               className="text-rp-form leading-rp-text flex flex-wrap items-start gap-2"
@@ -278,8 +276,6 @@ export default function ContactUs({
                 .
               </div>
             </motion.div>
-
-            {/* Email e Telefone - lado a lado no mobile */}
             <motion.div
               variants={itemFadeUp}
               className="text-rp-form leading-rp-text flex flex-wrap gap-1 md:gap-2"
@@ -323,8 +319,6 @@ export default function ContactUs({
                 .
               </div>
             </motion.div>
-
-            {/* Botão Enviar */}
             <motion.div variants={itemFadeUp} className="flex">
               <div>
                 <button
@@ -367,20 +361,19 @@ export default function ContactUs({
               </div>
             </motion.div>
           </form>
-
-          {/* Política de Privacidade - fora do form, mas dentro do GridItem */}
+          {/* Política de Privacidade */}
           <motion.p
             variants={itemFadeUp}
             className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-8"
           >
-            Ao clicar no botão &ldquo;enviar&rdquo;, concordo com a{" "}
+            {privacyPolicyText}{" "}
             <Link
               className="underline hover:text-basic-off-white transition-colors duration-200"
-              href="/Soteria - Política de Dados.pdf"
+              href={privacyPolicyFile?.url || "#"}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Política de Privacidade.
+              {privacyPolicyFileText}
             </Link>
           </motion.p>
         </GridItem>

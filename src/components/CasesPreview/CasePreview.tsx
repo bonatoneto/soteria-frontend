@@ -76,7 +76,10 @@ export default function CasePreview({
   return (
     <>
       <div className="hidden lg:block">
-        <Link href={`/cases/${uid}`} className={isNearMenuButton ? "" : "cursor-none"}>
+        <Link
+          href={`/cases/${uid}`}
+          className={isNearMenuButton ? "" : "cursor-none"}
+        >
           <div className="relative">
             <GridContainer
               cover={cover}
@@ -106,7 +109,10 @@ export default function CasePreview({
                   colStart={9}
                   className="flex h-full items-center"
                 >
-                  <motion.p variants={itemFadeUp} className="mb-12 text-rp-text leading-rp-text">
+                  <motion.p
+                    variants={itemFadeUp}
+                    className="mb-12 text-rp-text leading-rp-text"
+                  >
                     {text}
                   </motion.p>
                 </GridItem>

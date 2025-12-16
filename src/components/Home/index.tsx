@@ -1,22 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
-import AnimatedMenu from "@/components/Menu";
-import { useFooter } from "@/contexts/FooterContext";
-import { MenuProvider } from "@/contexts/MenuContext";
+import ClientsHorizontal from "@/components/ClientsHorizontal";
 import Footer from "@/components/Footer";
+import FullpageScroller from "@/components/FullpageScroller";
+import Circle from "@/components/HomeSections/Circle";
 import Drivers from "@/components/HomeSections/Drivers";
 import Hero from "@/components/HomeSections/Hero";
 import ManifestSection from "@/components/HomeSections/ManifestSection";
 import Services from "@/components/HomeSections/Services";
+import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
 import Testimonials from "@/components/HomeSections/Testimonials";
 import VideoSection from "@/components/HomeSections/Video";
-import Section from "@/components/Section";
-import ClientsHorizontal from "@/components/ClientsHorizontal";
-import FullpageScroller from "@/components/FullpageScroller";
-import Circle from "@/components/HomeSections/Circle";
-import HomeTechPreview from "@/components/HomeSections/TechPreview/TechPreview";
 import HorizontalGrid from "@/components/HorizontalGrid";
+import AnimatedMenu from "@/components/Menu";
 import Numbers from "@/components/Numbers";
+import Section from "@/components/Section";
+import { useFooter } from "@/contexts/FooterContext";
+import { MenuProvider } from "@/contexts/MenuContext";
+import { useEffect, useMemo, useState } from "react";
 import { ClientApresentationProps } from "../HomeSections/ClientApresentation";
 
 interface HomePageClientProps {
@@ -45,7 +45,8 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
   const servicesSection = homepage?.ServicesSection;
   const driversSection = homepage?.DriversSection;
   const testimonialsSection = homepage?.DepositionsSection;
-  const numbersSection = {
+
+  const numbersSection = useMemo(() => ({
     sectionTitle: {
       title: homepage.NumbersTitle,
       colSpan: 8,
@@ -85,24 +86,27 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
         marginLeft: "ml-7",
       },
     ],
-  };
-  const clientsCases = clientsCasesData.cases.map(
-    (caseItem: ClientApresentationProps) => ({
-      uid: caseItem.uid,
-      name: caseItem.name,
-      case: caseItem.case,
-      overview: caseItem.overview,
-      overviewCover: caseItem.overviewCover,
-    })
+  }), [homepage.NumbersTitle, homepage?.Number]);
+
+  const clientsCases = useMemo(() =>
+    clientsCasesData.cases.map(
+      (caseItem: ClientApresentationProps) => ({
+        uid: caseItem.uid,
+        name: caseItem.name,
+        case: caseItem.case,
+        overview: caseItem.overview,
+        overviewCover: caseItem.overviewCover,
+      })
+    ), [clientsCasesData.cases]
   );
 
-  function mapDriversSection(driversSection: DriversSectionProps[]) {
-    return driversSection.map((driver) => ({
+  const mappedDrivers = useMemo(() =>
+    driversSection.map((driver: DriversSectionProps) => ({
       uid: driver.uid,
       title: driver.title,
       text: driver.text,
-    }));
-  }
+    })), [driversSection]
+  );
 
   useEffect(() => {
     return () => setScrollToTopHandler(null);
@@ -115,7 +119,6 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
   return (
     <MenuProvider>
       <AnimatedMenu />
-
       <main className="font-primary">
         <h1 className="sr-only">{pageTitle}</h1>
         <HorizontalGrid
@@ -161,7 +164,7 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
             </Section>
             <Section variant="primary">
               <Drivers
-                drivers={mapDriversSection(driversSection)}
+                drivers={mappedDrivers}
                 isActive={active === 6}
               />
             </Section>

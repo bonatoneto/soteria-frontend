@@ -33,10 +33,10 @@ export const itemFadeUp = {
 };
 
 export type HeroSectionProps = {
-  title: string;
-  text: BlocksContent;
-  cover: string;
-  uid: string;
+  title?: string;
+  text?: BlocksContent;
+  cover?: string;
+  uid?: string;
 };
 
 export default function InitialPreview({

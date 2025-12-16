@@ -65,8 +65,6 @@ export default function Footer({
     return () => observer.disconnect();
   }, [showBackToTop, setShowBackToTop]);
 
-  console.log(footerData);
-
   return (
     <div ref={footerRef}>
       <GridContainer rows={2} cols={12} fullWidth={fullWidth}>

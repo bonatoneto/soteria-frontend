@@ -12,6 +12,7 @@ type DriverItem = {
   uid: string;
   title: string;
   text: string;
+  coverUrl: string;
 };
 
 type DriversProps = {
@@ -235,13 +236,13 @@ export default function Drivers({ drivers, isActive = false }: DriversProps) {
                 cols={12}
                 textMiddle={false}
                 coverType="image"
-                cover="/assets/images/bg-drivers.png"
+                cover={drivers[0].coverUrl}
                 coverOpacity={1}
                 noCoverTransition={true}
               >
                 <GridItem rowStart={1} colStart={1} colSpan={2}>
                   <h3 className="text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative right-0.5 lg:right-3">
-                    Drivers
+                    {drivers[0].title || ""}
                   </h3>
                 </GridItem>
 
@@ -252,8 +253,7 @@ export default function Drivers({ drivers, isActive = false }: DriversProps) {
                     xl:col-start-9 xl:col-span-3 md:mr-20"
                 >
                   <p className="text-rp-text leading-[120%] mb-12">
-                    Os drivers traduzem nossos valores e ações, expressando como
-                    fazemos o que fazemos.
+                    {drivers[0].text || ""}
                   </p>
                 </GridItem>
               </GridContainer>

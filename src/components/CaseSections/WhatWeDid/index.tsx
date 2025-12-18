@@ -1,16 +1,21 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
-import { Fragment } from "react/jsx-runtime";
+import RichText from "@/components/RichText";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
+
+interface WhatWeDidSectionProps {
+  whatWeDid?: string;
+  whatWeDidList?: BlocksContent;
+}
 
 export default function WhatWeDidSection({
   whatWeDid,
-}: {
-  whatWeDid: string[];
-}) {
+  whatWeDidList,
+}: WhatWeDidSectionProps) {
   return (
     <GridContainer textMiddle={false}>
       <GridItem rowStart={1} colSpan={4} colStart={1} className="">
         <h2 className="text-6xl leading-[100%] md:text-[14.8vh] md:leading-[95%]">
-          O que fizemos?
+          {whatWeDid}
         </h2>
       </GridItem>
       <GridItem
@@ -19,14 +24,10 @@ export default function WhatWeDidSection({
         colStart={1}
         className="flex h-full items-center mb-4"
       >
-        <ul className="text-lg leading-5 mt-6">
-          {whatWeDid.map((item, index) => (
-            <Fragment key={`${item}-${index}`}>
-              <li>{item}</li>
-              <br />
-            </Fragment>
-          ))}
-        </ul>
+        <RichText
+          className="text-lg leading-5 mt-6"
+          content={whatWeDidList}
+        ></RichText>
       </GridItem>
     </GridContainer>
   );

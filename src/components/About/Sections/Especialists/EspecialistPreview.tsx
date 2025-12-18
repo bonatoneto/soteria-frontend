@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ViewInline from "./ViewInline";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
+import RichText from "@/components/RichText";
 
 export const easeExpo = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -35,7 +37,7 @@ export const itemFadeUp = {
 
 export type CasePreviewProps = {
   title: string;
-  text: string;
+  text: BlocksContent;
   cover: string;
   uid: string;
   linkLinkedin?: string;
@@ -143,15 +145,15 @@ export default function EspecialistPreview({
           <motion.div
             ref={textContainerRef}
             variants={itemFadeUp}
-            className="relative text-[#737373] flex overflow-hidden will-change-transform flex-1 items-start md:items-center mb-8 top-4"
+            className="relative text-[#737373] flex overflow-hidden will-change-transform flex-1 items-start md:items-center mb-8 md:mb-2 top-4"
             style={{ transform: "translateZ(0)" }}
           >
-            <p
+            <RichText
               ref={textRef}
               className="relative whitespace-pre-line wrap-break-word text-xs md:text-rp-text leading-rp-text transition-transform duration-500 ease-out overflow-hidden"
               style={{ transform: `translateY(-${translateY}px)` }}
-              dangerouslySetInnerHTML={{ __html: text }}
-            ></p>
+              content={text}
+            ></RichText>
           </motion.div>
 
           <div className="flex md:hidden gap-2 items-center text-[#737373] text-xs underline underline-offset-4">

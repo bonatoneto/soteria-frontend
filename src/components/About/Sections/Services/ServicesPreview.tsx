@@ -1,4 +1,6 @@
 import GridContainer, { GridItem } from "@/components/GridContainer";
+import RichText from "@/components/RichText";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -37,7 +39,7 @@ export type ServicesPreviewProps = {
     name: string;
     cover: string;
     slides: Array<{
-      content: string[];
+      content: BlocksContent[];
     }>;
   }>;
 };
@@ -58,7 +60,7 @@ export default function ServicesPreview({
       categoryCover: category.cover,
       categoryIndex: catIdx,
       slideIndex: slideIdx,
-      content: slide.content.map((text) => text.split("\n").filter((p) => p.trim())),
+      content: slide.content,
     }))
   );
 
@@ -168,7 +170,6 @@ export default function ServicesPreview({
       viewport={{ amount: 0.6, once: false }}
     >
       <GridContainer cols={12} rows={2} textMiddle={false}>
-        {/* Título no topo (linha 1), ocupando a largura toda */}
         <GridItem
           colStart={1}
           colEnd={13}
@@ -185,8 +186,6 @@ export default function ServicesPreview({
             {title}
           </motion.h2>
         </GridItem>
-
-        {/* Carousel inline: linha 2, usando GridItem para cada coluna */}
         {/* Primeira coluna - Categoria */}
         <GridItem
           colStart={2}
@@ -211,7 +210,6 @@ export default function ServicesPreview({
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Segunda coluna - Primeiro conteúdo */}
         <GridItem
           colStart={4}
@@ -230,21 +228,15 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 {currentSlideData.content[0] && (
-                  <div className="space-y-2">
-                    {currentSlideData.content[0].map((paragraph: string, idx: number) => (
-                      <p
-                        key={idx}
-                        className="text-basic-gray-02 pl-8 text-rp-text -indent-4.5 leading-rp-text pr-12"
-                        dangerouslySetInnerHTML={{ __html: paragraph }}
-                      />
-                    ))}
-                  </div>
+                  <RichText
+                    className="space-y-2 text-basic-gray-02 text-rp-text leading-rp-text pr-12"
+                    content={currentSlideData.content[0]}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Terceira coluna - Segundo conteúdo */}
         <GridItem
           colStart={9}
@@ -263,21 +255,15 @@ export default function ServicesPreview({
                 exit="exit"
               >
                 {currentSlideData.content[1] && (
-                  <div className="space-y-2">
-                    {currentSlideData.content[1].map((paragraph: string, idx: number) => (
-                      <p
-                        key={idx}
-                        className="text-basic-gray-02 text-rp-text -indent-4.5 pl-8 leading-rp-text pr-12"
-                        dangerouslySetInnerHTML={{ __html: paragraph }}
-                      />
-                    ))}
-                  </div>
+                  <RichText
+                    className="space-y-2 text-basic-gray-02 text-rp-text leading-rp-text pr-12"
+                    content={currentSlideData.content[1]}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
         </GridItem>
-
         {/* Botões de navegação do carousel */}
         <motion.div
           variants={itemFadeUp}
@@ -304,7 +290,6 @@ export default function ServicesPreview({
             <ArrowRight className="w-8 h-8 3xl:w-12 3xl:h-12 4xl:w-16 4xl:h-16" strokeWidth={1} />
           </button>
         </motion.div>
-
         {/* Imagem na direita, parte inferior (linha 2, colunas 5-6) */}
         <GridItem
           colStart={1}

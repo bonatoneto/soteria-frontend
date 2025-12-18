@@ -4,13 +4,14 @@
 
 import EspecialistPreview from "./EspecialistPreview";
 import Section from "@/components/Section";
+import { BlocksContent } from "@strapi/blocks-react-renderer";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type EspecialistItem = {
   uid: string;
   title: string;
-  text: string;
+  text: BlocksContent;
   cover: string;
   linkLinkedin?: string;
 };

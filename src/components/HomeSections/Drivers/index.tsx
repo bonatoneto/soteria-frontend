@@ -15,7 +15,7 @@ type DriverItem = {
 };
 
 type DriversProps = {
-  drives: DriverItem[];
+  drivers: DriverItem[];
   isActive?: boolean;
 };
 
@@ -38,13 +38,14 @@ const slideVariants = {
   }),
 };
 
-export default function Drivers({ drives, isActive = false }: DriversProps) {
+export default function Drivers({ drivers, isActive = false }: DriversProps) {
   const [index, setIndex] = useState(0); // 0 = slide intro
   const [direction, setDirection] = useState<1 | -1>(1);
   const [isMobile, setIsMobile] = useState(false);
   const animatingRef = useRef(false);
 
-  const totalSlides = 1 + drives.length;
+  // Total de slides = tamanho do array (intro mostra drivers[0], depois drivers[1], [2], [3]...)
+  const totalSlides = drivers.length;
   const lastIndex = totalSlides - 1;
 
   const clamp = useCallback(
@@ -207,7 +208,8 @@ export default function Drivers({ drives, isActive = false }: DriversProps) {
   }, [index, lastIndex]);
 
   const isIntroSlide = index === 0;
-  const driveSlide = !isIntroSlide ? drives[index - 1] : null;
+  // Pula o primeiro driver (já mostrado no intro) e pega do segundo em diante
+  const driveSlide = !isIntroSlide ? drivers[index] : null;
 
   return (
     <div

@@ -17,7 +17,7 @@ export default function ProblemSection({
       >
         <h2
           className="text-4xl lg:text-[4.583vw] leading-[105%] relative z-40"
-          dangerouslySetInnerHTML={{ __html: title }}
+          dangerouslySetInnerHTML={{ __html: title || "" }}
         ></h2>
       </GridItem>
       <GridItem
@@ -42,8 +42,8 @@ export default function ProblemSection({
           <Image
             width={808}
             height={1006}
-            src={coverImage}
-            alt={title}
+            src={coverImage || ""}
+            alt={title || ""}
             className="object-cover h-full w-full"
             unoptimized
             priority

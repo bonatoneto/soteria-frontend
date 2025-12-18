@@ -1,6 +1,8 @@
 "use client";
 
 import GridContainer from "@/components/GridContainer";
+import RichText from "@/components/RichText";
+import { BlocksContent, BlocksRenderer } from "@strapi/blocks-react-renderer";
 import { cubicBezier, motion } from "framer-motion";
 import { MouseEvent, useEffect, useRef, useState } from "react";
 
@@ -36,7 +38,7 @@ export type CasePreviewProps = {
     name: string;
     cover: string;
     slides: Array<{
-      content: string[];
+      content: BlocksContent[];
     }>;
   }>;
 };
@@ -54,12 +56,8 @@ export default function MessagePreview({
   const category = categories[0];
   const title = category.name;
 
-  // Achatar todos os conteúdos da categoria processando quebras de linha
-  const items = category.slides.flatMap((slide) =>
-    slide.content
-      .filter((text) => text.trim())
-      .map((text) => text.split("\n").filter((p) => p.trim()))
-  );
+  // Processar slides - cada slide tem um array de BlocksContent
+  const items = category.slides;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
@@ -188,28 +186,17 @@ export default function MessagePreview({
             className="w-full flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {items.map((paragraphs, idx) => (
+            {items.map((slide, idx) => (
               <div
                 key={idx}
                 className="shrink-0 w-full snap-center px-18 flex flex-col items-start"
               >
-                {/* <div className="w-full flex items-center justify-start mb-4">
-                  <Image
-                    src={item.logo}
-                    alt={`logo-${idx + 1}`}
-                    width={0}
-                    height={0}
-                    sizes="100vw"
-                    className="w-auto h-auto"
-                    priority={idx === 0}
-                  />
-                </div> */}
                 <div className="space-y-2 w-full">
-                  {paragraphs.map((paragraph: string, pIdx: number) => (
-                    <p
-                      key={pIdx}
+                  {slide.content.map((blockContent: BlocksContent, contentIdx: number) => (
+                    <RichText
+                      key={contentIdx}
                       className="text-[#737373] text-rp-text leading-rp-text mr-14"
-                      dangerouslySetInnerHTML={{ __html: paragraph }}
+                      content={blockContent}
                     />
                   ))}
                 </div>

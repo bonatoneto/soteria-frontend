@@ -24,7 +24,12 @@ const slideVariants = {
   }),
 };
 
-export default function Services() {
+type ServicesProps = {
+  title?: string;
+  text?: string;
+};
+
+export default function Services({ title, text }: ServicesProps) {
   const [index, setIndex] = useState(0); // 0 = texto, 1 = círculo
   const [direction, setDirection] = useState<1 | -1>(1);
 
@@ -207,7 +212,7 @@ export default function Services() {
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>
               <h3 className="text-[3.75rem] w-full leading-lg-text md:text-lg-title md:leading-lg-title relative right-0.5 lg:right-3">
-                Soluções
+                {title || ""}
               </h3>
             </GridItem>
             <GridItem
@@ -216,9 +221,7 @@ export default function Services() {
                   lg:col-start-7 lg:col-span-8
                   xl:col-start-9 xl:col-span-3"
             >
-              <p className="text-rp-text leading-rp-text">
-                Nossa metodologia alinha estratégia, cultura e tecnologia com um único objetivo: conectar negócios e pessoas, construindo relacionamentos que redefinem o futuro das organizações.
-              </p>
+              <p className="text-rp-text leading-rp-text">{text || ""}</p>
             </GridItem>
           </GridContainer>
         </motion.div>

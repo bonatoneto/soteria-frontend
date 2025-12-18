@@ -27,9 +27,10 @@ const slideVariants = {
 type ServicesProps = {
   title?: string;
   text?: string;
+  coverUrl?: string;
 };
 
-export default function Services({ title, text }: ServicesProps) {
+export default function Services({ title, text, coverUrl }: ServicesProps) {
   const [index, setIndex] = useState(0); // 0 = texto, 1 = círculo
   const [direction, setDirection] = useState<1 | -1>(1);
 
@@ -190,6 +191,9 @@ export default function Services({ title, text }: ServicesProps) {
 
   const isIntroSlide = index === 0;
 
+  console.log(coverUrl);
+
+
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       <AnimatePresence mode="wait" custom={direction}>
@@ -207,7 +211,7 @@ export default function Services({ title, text }: ServicesProps) {
             cols={12}
             textMiddle={false}
             coverType="image"
-            cover="/assets/images/bg-services.png"
+            cover={coverUrl || ""}
             coverOpacity={1}
           >
             <GridItem rowStart={1} colSpan={12} colStart={1}>

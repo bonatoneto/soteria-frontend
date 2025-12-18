@@ -28,6 +28,9 @@ interface DriversSectionProps {
   uid: string;
   title: string;
   text: string;
+  cover?: {
+    url: string;
+  }
 }
 
 export default function HomePageClient({ homepage }: HomePageClientProps) {
@@ -105,6 +108,7 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
       uid: driver.uid,
       title: driver.title,
       text: driver.text,
+      coverUrl: driver.cover?.url || null,
     })), [driversSection]
   );
 
@@ -115,6 +119,9 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
   const handleScrollToIndexReady = (scrollToIndex: (index: number) => void) => {
     setScrollToTopHandler(() => scrollToIndex(0));
   };
+
+  console.log(servicesSection);
+
 
   return (
     <MenuProvider>
@@ -172,6 +179,7 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
               <Services
                 title={servicesSection?.title}
                 text={servicesSection?.text}
+                coverUrl={servicesSection?.cover?.url}
               />
             </Section>
             <Section variant="secondary">

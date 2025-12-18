@@ -23,12 +23,11 @@ export default function Footer({
   showBackToTop = false,
   fullWidth = false,
 }: FooterProps) {
-  const footerResponse = useFooterData();
+  const footerData= useFooterData();
   const { setShowBackToTop } = useFooter();
   const footerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
-  const footerData = footerResponse?.footer;
 
   const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

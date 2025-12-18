@@ -10,5 +10,5 @@ export function useFooterData() {
       .catch(error => console.error("Error fetching footer data:", error));
   }, [])
 
-  return { footer };
+  return footer;
 }

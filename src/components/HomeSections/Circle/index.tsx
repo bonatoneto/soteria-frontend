@@ -577,10 +577,9 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
 
   // 🔄 CALCULA TAMANHO DA FONTE SVG PARA MATCH COM REM
   const getSvgFontSize = () => {
-    let targetRem = 0.7; // Default (< 768px)
-    if (windowWidth >= 1280) targetRem = 1.0; // xl
-    else if (windowWidth >= 1024) targetRem = 0.9; // lg
-    else if (windowWidth >= 768) targetRem = 0.8; // md
+    let targetRem = 0.6;
+    if (windowWidth >= 1024) targetRem = 0.9;
+    else if (windowWidth >= 768) targetRem = 0.7;
 
     // 1 unidade SVG = baseSize / 100 (em rem)
     const safeBaseSize = baseSize || 18;
@@ -719,7 +718,7 @@ export default function Circle({ isActive = false }: { isActive?: boolean }) {
                             }}
                             fill="#737373"
                             style={{ fontSize: svgFontSize }}
-                            className="font-normal whitespace-nowrap text-[0.7rem] md:text-[0.8rem] lg:text-[0.9rem] xl:text-[1rem]"
+                            className="whitespace-nowrap text-[0.7rem] md:text-[0.8rem] lg:text-[0.9rem] xl:text-[1rem]"
                           >
                             <textPath href="#circlePath" startOffset="0%">
                               ciclo virtuoso

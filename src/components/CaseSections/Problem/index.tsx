@@ -6,7 +6,11 @@ export default function ProblemSection({
   title,
   text,
   coverImage,
+  invertBoxesImages,
 }: SectionProps) {
+
+  console.log(invertBoxesImages);
+  
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem
@@ -37,7 +41,9 @@ export default function ProblemSection({
           rowEnd={2}
           colStart={1}
           colEnd={13}
-          className="flex h-full object-center object-cover lg:col-start-8! lg:row-end-3! lg:col-end-13! lg:mb-18 -mr-4 md:-mr-12"
+          className={`flex h-full object-center object-cover ${
+            invertBoxesImages ? "lg:col-start-7!" : "lg:col-start-8!"
+          } lg:row-end-3! lg:col-end-13! lg:mb-18 -mr-4 md:-mr-12`}
         >
           <Image
             width={808}

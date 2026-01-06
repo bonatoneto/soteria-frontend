@@ -191,9 +191,6 @@ export default function Services({ title, text, coverUrl }: ServicesProps) {
 
   const isIntroSlide = index === 0;
 
-  console.log(coverUrl);
-
-
   return (
     <div className="h-full w-full overflow-hidden" onWheel={handleWheel}>
       <AnimatePresence mode="wait" custom={direction}>

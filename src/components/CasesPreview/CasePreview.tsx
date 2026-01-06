@@ -160,7 +160,7 @@ export default function CasePreview({
                   <p className="text-xs leading-sm-text">{text}</p>
                   <Link
                     href={`/cases/${uid}`}
-                    className="flex items-center gap-2 p-3 text-lg"
+                    className="flex items-center w-fit gap-2 text-base"
                   >
                     ver case
                     <Image

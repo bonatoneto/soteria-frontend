@@ -245,7 +245,7 @@ export default function ContactUs({
                   <option value="selecione a quantidade">
                     selecione a quantidade
                   </option>
-                  <option value="25">25</option>
+                  <option value="1-25">1-25</option>
                   <option value="26-50">26-50</option>
                   <option value="51-100">51-100</option>
                   <option value="101-250">101-250</option>
@@ -364,7 +364,7 @@ export default function ContactUs({
           {/* Política de Privacidade */}
           <motion.p
             variants={itemFadeUp}
-            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-8"
+            className="text-rp-text leading-rp-text text-[#737373] mb-14 opacity-1 md:mt-14"
           >
             {privacyPolicyText}{" "}
             <Link

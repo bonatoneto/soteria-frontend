@@ -31,6 +31,7 @@ interface CaseSectionData {
 
 interface CaseData {
   name: string;
+  invertBoxImages?: boolean;
   case: {
     name: string;
   };
@@ -57,6 +58,7 @@ export default function CaseInternalContent({
   const solutionSection = caseData?.caseSection?.[2];
   const resultSection = caseData?.caseSection?.[3];
   const keyMomentsSection = caseData?.caseSection?.[4];
+  const invertBoxesImages = caseData?.invertBoxImages;
 
   const labels = useMemo(() => {
     if (showFooter) {
@@ -120,6 +122,7 @@ export default function CaseInternalContent({
         title={problemSection.title}
         text={problemSection.text}
         coverImage={problemSection.cover.url}
+        invertBoxesImages={invertBoxesImages}
       />
     </Section>
     ),
@@ -129,6 +132,7 @@ export default function CaseInternalContent({
           title={solutionSection.title}
           text={solutionSection.text}
           coverImage={solutionSection.cover.url}
+          invertBoxesImages={invertBoxesImages}
         />
       </Section>
     ),
@@ -197,7 +201,7 @@ export default function CaseInternalContent({
     <Section as={"footer"} variant="secondary" key="footer">
       <Footer showBackToTop={false} />
     </Section>,
-  ].filter(Boolean), [aboutSection, problemSection, solutionSection, resultSection, keyMomentsSection, isMobile]);
+  ].filter(Boolean), [aboutSection, problemSection, solutionSection, resultSection, keyMomentsSection, isMobile, invertBoxesImages]);
 
   useEffect(() => {
     const isLastSlide = activeIndex === slidesLength - 1;

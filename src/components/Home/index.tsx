@@ -120,9 +120,6 @@ export default function HomePageClient({ homepage }: HomePageClientProps) {
     setScrollToTopHandler(() => scrollToIndex(0));
   };
 
-  console.log(servicesSection);
-
-
   return (
     <MenuProvider>
       <AnimatedMenu />

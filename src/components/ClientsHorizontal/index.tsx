@@ -3,7 +3,11 @@
 
 import GridContainer, { GridItem } from "@/components/GridContainer";
 import type { ClientApresentationProps } from "@/components/HomeSections/ClientApresentation";
+import View from "@/components/CasesPreview/View";
+import { useDividers } from "@/contexts/DividersContext";
 import { AnimatePresence, cubicBezier, motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type ClientsHorizontalProps = {
@@ -62,8 +66,6 @@ export default function ClientsHorizontal({
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const swipeIntent = useRef<"none" | "horizontal" | "vertical">("none");
-  // Mantido para evitar refs inexistentes em builds antigos
-  const isHorizontalSwipe = useRef(false);
 
   const totalSlides = clients.length;
   const lastIndex = totalSlides - 1;
@@ -232,122 +234,224 @@ export default function ClientsHorizontal({
   const current = clients[index] ?? clients[0];
 
   return (
-    <div
-      className="h-full w-full overflow-hidden"
-      onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
-      <AnimatePresence mode="popLayout" custom={direction}>
-        <motion.div
-          key={current?.uid}
-          className="h-full w-full"
-          variants={slideVariants}
-          custom={direction}
-          initial="enter"
-          animate="center"
-          exit="exit"
+    <>
+      {/* Desktop version - with View cursor */}
+      <div className="hidden lg:block h-full w-full">
+        <div
+          className="h-full w-full overflow-hidden"
+          data-show-view-cursor="true"
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
-          <GridContainer
-            rows={2}
-            cols={12}
-            textMiddle={false}
-            coverType="image"
-            cover={current?.overviewCover?.url}
-            coverOpacity={1}
-            animateCover={false}
-            coverKey={current?.uid}
-            noCoverTransition={true}
-          >
-            <GridItem rowStart={1} colStart={1} colSpan={2}>
-              <div className="relative">
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.h3
-                    key={current?.uid}
-                    variants={textVariants}
-                    custom={direction}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className={`text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title relative ${
-                      current?.uid === "gazin" ? "lg:-ml-[0.4rem]" : ""
-                    }`}
-                  >
-                    {current?.name}
-                  </motion.h3>
-                </AnimatePresence>
-              </div>
-            </GridItem>
+          <AnimatePresence mode="popLayout" custom={direction}>
+            <motion.div
+              key={current?.uid}
+              className="h-full w-full"
+              variants={slideVariants}
+              custom={direction}
+              initial="enter"
+              animate="center"
+              exit="exit"
+            >
+              <Link
+                href={`/cases/${current?.uid}`}
+                className="cursor-none block h-full"
+              >
+              <GridContainer
+                rows={2}
+                cols={12}
+                textMiddle={false}
+                coverType="image"
+                cover={current?.overviewCover?.url}
+                coverOpacity={1}
+                animateCover={false}
+                coverKey={current?.uid}
+                noCoverTransition={true}
+              >
+                <GridItem rowStart={1} colStart={1} colSpan={2}>
+                  <div className="relative">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      <motion.h3
+                        key={current?.uid}
+                        variants={textVariants}
+                        custom={direction}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className={`text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title relative ${
+                          current?.uid === "gazin" ? "lg:-ml-[0.4rem]" : ""
+                        }`}
+                      >
+                        {current?.name}
+                      </motion.h3>
+                    </AnimatePresence>
+                  </div>
+                </GridItem>
 
-            <GridItem
-              className="lg:mb-3.5 items-center justify-end
+                <GridItem
+                  className="lg:mb-3.5 items-center justify-end
               col-start-9 row-start-1 col-span-12
               md:col-start-10
               lg:col-start-10 lg:col-span-8
               xl:col-start-9 xl:col-span-3 xl:justify-start"
-            >
-              <div className="relative">
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.h3
-                    key={current?.uid}
-                    variants={textVariants}
-                    custom={direction}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="text-rp-text leading-rp-text whitespace-nowrap text-end lg:text-start"
-                  >
-                    {current?.case.name}
-                  </motion.h3>
-                </AnimatePresence>
-              </div>
-            </GridItem>
+                >
+                  <div className="relative">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      <motion.h3
+                        key={current?.uid}
+                        variants={textVariants}
+                        custom={direction}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="text-rp-text leading-rp-text whitespace-nowrap text-end lg:text-start"
+                      >
+                        {current?.case.name}
+                      </motion.h3>
+                    </AnimatePresence>
+                  </div>
+                </GridItem>
 
-            <GridItem
-              className="h-full flex items-center
+                <GridItem
+                  className="h-full flex items-center
               col-start-1 row-start-2 col-span-9
               md:col-start-1
               lg:col-start-2 lg:col-span-8
               xl:col-start-9 xl:col-span-3"
+                >
+                  <div className="relative">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      {current?.descriptionLines ? (
+                        <motion.div
+                          key={(current?.uid ?? "") + "-desc-lines"}
+                          variants={textVariants}
+                          custom={direction}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          className="text-rp-text leading-rp-text mb-10"
+                        >
+                          {current.descriptionLines.map((line, idx) => (
+                            <p key={idx} className="m-0">
+                              {line}
+                            </p>
+                          ))}
+                        </motion.div>
+                      ) : (
+                        <motion.p
+                          key={(current?.uid ?? "") + "-desc"}
+                          variants={textVariants}
+                          custom={direction}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          className="text-rp-text leading-rp-text mb-10"
+                        >
+                          {current?.overview}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </GridItem>
+              </GridContainer>
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {isActive && <View />}
+      </div>
+
+      {/* Mobile version - with "ver case" button */}
+      <div className="block lg:hidden h-full w-full">
+        <div
+          className="h-full w-full overflow-hidden"
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          <AnimatePresence mode="popLayout" custom={direction}>
+            <motion.div
+              key={current?.uid}
+              className="h-full w-full"
+              variants={slideVariants}
+              custom={direction}
+              initial="enter"
+              animate="center"
+              exit="exit"
             >
-              <div className="relative">
-                <AnimatePresence mode="wait" custom={direction}>
-                  {current?.descriptionLines ? (
-                    <motion.div
-                      key={(current?.uid ?? "") + "-desc-lines"}
-                      variants={textVariants}
-                      custom={direction}
-                      initial="enter"
-                      animate="center"
-                      exit="exit"
-                      className="text-rp-text leading-rp-text mb-10"
-                    >
-                      {current.descriptionLines.map((line, idx) => (
-                        <p key={idx} className="m-0">
-                          {line}
+              <GridContainer
+                rows={2}
+                cols={12}
+                textMiddle={false}
+                coverType="image"
+                cover={current?.overviewCover?.url}
+                coverOpacity={0.6}
+                animateCover={false}
+                coverKey={current?.uid}
+                noCoverTransition={true}
+              >
+                <GridItem rowStart={1} colStart={1} colSpan={2}>
+                  <div className="relative">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      <motion.h3
+                        key={current?.uid}
+                        variants={textVariants}
+                        custom={direction}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="text-[3.75rem] w-full leading-[100%] md:text-lg-title md:leading-lg-title relative"
+                      >
+                        {current?.name}
+                      </motion.h3>
+                    </AnimatePresence>
+                  </div>
+                </GridItem>
+
+                <GridItem
+                  rowStart={2}
+                  colStart={1}
+                  colEnd={9}
+                  className="flex h-full items-center"
+                >
+                  <div className="relative w-full">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      <motion.div
+                        key={current?.uid}
+                        variants={textVariants}
+                        custom={direction}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="flex flex-col gap-3 mb-[5%]"
+                      >
+                        <p className="text-xs leading-sm-text">
+                          {current?.overview}
                         </p>
-                      ))}
-                    </motion.div>
-                  ) : (
-                    <motion.p
-                      key={(current?.uid ?? "") + "-desc"}
-                      variants={textVariants}
-                      custom={direction}
-                      initial="enter"
-                      animate="center"
-                      exit="exit"
-                      className="text-rp-text leading-rp-text mb-10"
-                    >
-                      {current?.overview}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-            </GridItem>
-          </GridContainer>
-        </motion.div>
-      </AnimatePresence>
-    </div>
+                        <Link
+                          href={`/cases/${current?.uid}`}
+                          className="flex items-center w-fit gap-2 px-0 text-base"
+                        >
+                          ver case
+                          <Image
+                            src="/assets/icons/top-right-arrow.svg"
+                            alt="Top right arrow"
+                            width={12}
+                            height={12}
+                          />
+                        </Link>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </GridItem>
+              </GridContainer>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </>
   );
 }

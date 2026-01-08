@@ -14,6 +14,7 @@ export default function View() {
   const [visible, setVisible] = useState(false);
   const [shouldShow, setShouldShow] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
+  const [isNearBottom, setIsNearBottom] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isOverVideoSection, setIsOverVideoSection] = useState(false);
   const { isMenuOpen } = useMenu();
@@ -61,7 +62,7 @@ export default function View() {
       targetPosition.current = { x: e.clientX, y: e.clientY };
 
       const target = e.target as HTMLElement;
-      const videoSection = target.closest('[data-show-view-cursor="true"]');
+      const videoSection = target.closest('[data-show-video-cursor="true"]');
       setIsOverVideoSection(!!videoSection);
 
       const menuButtonX = window.innerWidth - 48 - 48;
@@ -77,6 +78,11 @@ export default function View() {
         e.clientY <= menuButtonY + menuButtonHeight + proximityMargin;
 
       setIsNearMenuButton(isNear);
+
+      // Detecta proximidade da borda inferior da tela
+      const bottomProximityMargin = 150; // 150px da borda inferior
+      const isNearBottomEdge = e.clientY >= window.innerHeight - bottomProximityMargin;
+      setIsNearBottom(isNearBottomEdge);
     };
 
     const animate = () => {
@@ -107,7 +113,7 @@ export default function View() {
           targetPosition.current.y
         );
         if (element) {
-          const videoSection = element.closest('[data-show-view-cursor="true"]');
+          const videoSection = element.closest('[data-show-video-cursor="true"]');
           setIsOverVideoSection(!!videoSection);
         }
       }
@@ -129,7 +135,7 @@ export default function View() {
   if (!mounted || !visible || !shouldShow || isMobile)
     return null;
 
-  const showView = shouldShow && !isNearMenuButton && isOverVideoSection;
+  const showView = shouldShow && !isNearMenuButton && !isNearBottom && isOverVideoSection;
 
   return createPortal(
     <AnimatePresence>

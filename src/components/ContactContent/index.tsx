@@ -219,10 +219,8 @@ export default function ContactContent({ contactData }: ContactContentProps) {
         <FullpageScroller activeIndex={active} onIndexChange={setActive}>
           <Section variant="primary">
             <InitialPreview
-              key={heroSection?.uid}
               title={heroSection?.title}
               cover={heroSection?.cover.url}
-              uid={heroSection?.uid}
             />
           </Section>
           <Section id="form" variant="secondary">

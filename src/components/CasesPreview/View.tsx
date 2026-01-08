@@ -48,7 +48,7 @@ export default function View() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 2500);
+    const timer = setTimeout(() => setVisible(true), 500);
     return () => clearTimeout(timer);
   }, []);
 

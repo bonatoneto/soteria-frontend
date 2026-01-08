@@ -6,6 +6,7 @@ export default function SolutionSection({
   title,
   text,
   coverImage,
+  invertBoxesImages,
 }: SectionProps) {
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
@@ -37,7 +38,9 @@ export default function SolutionSection({
         rowEnd={2}
         colStart={1}
         colEnd={13}
-        className="flex h-full object-center object-cover lg:col-start-6! lg:col-span-12! lg:row-end-3! 2xl:col-start-7! lg:mb-18 -mr-4 md:-mr-12"
+        className={`flex h-full object-center object-cover lg:col-start-6! lg:col-span-12! lg:row-end-3! ${
+          invertBoxesImages ? "2xl:col-start-8!" : "2xl:col-start-7!"
+        } lg:mb-18 -mr-4 md:-mr-12`}
       >
         <Image
           width={648}

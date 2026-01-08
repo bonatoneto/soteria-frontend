@@ -3,4 +3,5 @@ export type SectionProps = {
   text?: string;
   numbers?: { label: string; value: string }[];
   coverImage: string;
+  invertBoxesImages?: boolean;
 };

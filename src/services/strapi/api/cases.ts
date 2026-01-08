@@ -22,6 +22,7 @@ export const casesApi = {
             fields: ['name'],
           },
         },
+        sort: ['name:asc'],
       },
     });
     return response.data;

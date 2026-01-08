@@ -11,12 +11,13 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [showRipple, setShowRipple] = useState(false);
   const [isNearMenuButton, setIsNearMenuButton] = useState(false);
+  const [isNearBottom, setIsNearBottom] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const { setIsPlaying: setGlobalIsPlaying } = useVideo();
 
   // Hook HLS para streaming adaptativo
-  const { currentQuality, isBuffering, error } = useHLSVideo({
+  const { error } = useHLSVideo({
     videoRef,
     src: videoPath,
     isInView,
@@ -78,7 +79,7 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
     return () => observer.disconnect();
   }, []);
 
-  // Detecta proximidade do botão de menu (otimizado com throttle)
+  // Detecta proximidade do botão de menu e borda inferior (otimizado com throttle)
   useEffect(() => {
     let throttleTimeout: NodeJS.Timeout | null = null;
 
@@ -102,6 +103,11 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
         e.clientY <= menuButtonY + menuButtonHeight + proximityMargin;
 
       setIsNearMenuButton(isNear);
+
+      // Detecta proximidade da borda inferior da tela
+      const bottomProximityMargin = 150;
+      const isNearBottomEdge = e.clientY >= window.innerHeight - bottomProximityMargin;
+      setIsNearBottom(isNearBottomEdge);
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -132,13 +138,17 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
   return (
     <section
       ref={sectionRef}
-      className={`w-full h-dvh relative snap ${isNearMenuButton ? '' : 'cursor-none'}`}
-      data-show-view-cursor="true"
+      className={`w-full h-dvh relative snap ${
+        isNearMenuButton || isNearBottom ? "" : "cursor-none"
+      }`}
+      data-show-video-cursor="true"
       data-hide-dividers="true"
     >
       <View />
       <div
-        className={`relative w-full h-full ${isNearMenuButton ? '' : 'cursor-none'}`}
+        className={`relative w-full h-full ${
+          isNearMenuButton || isNearBottom ? "" : "cursor-none"
+        }`}
         onClick={handleVideoClick}
       >
         {isInView ? (
@@ -152,7 +162,6 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
               className="w-full h-full object-contain will-change-auto"
             />
 
-
             {/* Indicador de erro */}
             {error && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/80">
@@ -164,7 +173,9 @@ export default function VideoSection({ videoPath }: { videoPath: string }) {
           </>
         ) : (
           <div className="w-full h-full bg-black flex items-center justify-center">
-            <div className="animate-pulse text-white/50">Carregando vídeo...</div>
+            <div className="animate-pulse text-white/50">
+              Carregando vídeo...
+            </div>
           </div>
         )}
 

@@ -49,10 +49,12 @@ export default function InitialPreview({
   return (
     <GridContainer
       cover={cover}
-      textMiddle={false}
+      coverType="video"
       cols={12}
       rows={2}
+      coverOpacity={1}
       visible={hasPlayedIntro}
+      textMiddle={false}
     >
       <motion.div
         variants={containerStagger}

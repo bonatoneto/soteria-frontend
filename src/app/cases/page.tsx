@@ -1,10 +1,10 @@
 import CasesPageContent from "@/components/CasesPreviewContent";
-import { casesPreviewApi } from "@/services/strapi/api/cases-page";
+import { casesPageApi } from "@/services/strapi/api/cases-page";
 import { Metadata } from "next";
 
 async function getCasesPageData() {
-  const casesPageResponse = await casesPreviewApi.getAllCasesPreview();
-  const casesPageSeo = await casesPreviewApi.getSeo();
+  const casesPageResponse = await casesPageApi.getAllCasesPreview();
+  const casesPageSeo = await casesPageApi.getSeo();
   return {
     data: casesPageResponse?.data,
     seoData: casesPageSeo?.data

@@ -7,7 +7,7 @@ async function getContactPageData() {
   return contactResponse?.data;
 }
 
-export async function generateMetadata(): Promise<Metadata>{
+export async function generateMetadata(): Promise<Metadata> {
   const contactData = await getContactPageData();
   const seo = contactData?.seo;
 
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata>{
             },
           ]
         : [],
-    }
+    },
   };
 }
 

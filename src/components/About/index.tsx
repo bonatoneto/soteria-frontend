@@ -186,10 +186,10 @@ export default function AboutPageContent({ aboutData }: AboutPageContentProps) {
         <OpacityTransitionPolygon key="polygon">
           <TriangleStep />
           <TriangleStep src="/assets/images/polygon-1.svg" />
-          <TriangleStep src="/assets/images/polygon-2.svg" />
-          <TriangleStep src="/assets/images/polygon-3.svg" />
-          <TriangleStep src="/assets/images/polygon-4.svg" />
-          <TriangleStep src="/assets/images/polygon-5.svg" />
+          <TriangleStep src="/assets/images/polygon-2-new.svg" />
+          <TriangleStep src="/assets/images/polygon-3-new.svg" />
+          {/* <TriangleStep src="/assets/images/polygon-4.svg" />
+          <TriangleStep src="/assets/images/polygon-5.svg" /> */}
         </OpacityTransitionPolygon>,
         // isMobile && (
         //   <Section variant="secondary" key={`${SERVICE_INFORMATIONS.uid}-1`}>

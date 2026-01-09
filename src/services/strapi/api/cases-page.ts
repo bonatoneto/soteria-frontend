@@ -1,6 +1,6 @@
-import { strapiClient } from "../client"
+import { strapiClient } from "../client";
 
-export const casesPreviewApi = {
+export const casesPageApi = {
   getAllCasesPreview: async () => {
     const response = await strapiClient.get('/cases', {
       params: {

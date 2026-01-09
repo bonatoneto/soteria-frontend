@@ -3,10 +3,10 @@ import { DividersProvider } from "@/contexts/DividersContext";
 import { FooterProvider } from "@/contexts/FooterContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { VideoProvider } from "@/contexts/VideoContext";
+import { GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { GoogleTagManager } from "@next/third-parties/google";
 
 const soteriaDiatype = localFont({
   src: [
@@ -26,56 +26,23 @@ const soteriaDiatype = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Soteria Consulting",
-  description: "Consultoria boutique que transforma empresas através de estratégia, tecnologia e pessoas. Orquestramos sua jornada para o futuro com profundidade e maestria.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   appleWebApp: {
     title: "Soteria Consulting",
     statusBarStyle: "black",
     capable: true,
   },
-  alternates: {
-    canonical: '/',
-  },
-  keywords: [
-    'Transformação Digital',
-    'Consultoria Salesforce',
-    'CRM Salesforce',
-    'Estratégia Empresarial',
-    'Cultura Organizacional',
-    'Automação de Processos',
-    'Marketing Cloud',
-    'Sales Cloud',
-    'Service Cloud',
-    'Digital Engagement',
-    'WhatsApp Business',
-    'Inteligência Artificial',
-    'Business Intelligence',
-    'Customer Experience',
-    'Jornada do Cliente',
-    'Implementação CRM',
-    'Consultoria Tecnológica',
-    'Transformação Cultural',
-    'Diagnóstico Empresarial',
-    'Data Analytics',
-    'Integração de Sistemas',
-    'Planejamento Estratégico',
-    'Design Organizacional',
-    'Soteria',
-  ],
   openGraph: {
-    title: 'Soteria | Transformação Digital, CRM e Estratégia Empresarial',
-    description:
-      'Consultoria estratégica que conecta estratégia, cultura e tecnologia. Especialistas em Salesforce, transformação digital e crescimento sustentável para empresas de alto impacto.',
-    // url: 'https://soteria.com.br',
-    siteName: 'Soteria',
-    // images: [
-    //   {
-    //     url: '/og-image.png',
-    //     width: 1200,
-    //     height: 630,
-    //     alt: 'Soteria - Transformação Digital e Estratégia Empresarial',
-    //   },
-    // ],
     locale: 'pt_BR',
     type: 'website',
   },

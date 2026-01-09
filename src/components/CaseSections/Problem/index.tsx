@@ -8,9 +8,6 @@ export default function ProblemSection({
   coverImage,
   invertBoxesImages,
 }: SectionProps) {
-
-  console.log(invertBoxesImages);
-  
   return (
     <GridContainer rows={2} cols={12} textMiddle={false}>
       <GridItem

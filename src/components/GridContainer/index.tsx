@@ -111,7 +111,6 @@ export default function GridContainer({
   visible = true,
   noCoverTransition = false,
 }: GridContainerProps) {
-  console.log("GridContainer cover:", cover);
   return (
     <div
       className={`relative ${

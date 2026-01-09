@@ -1,44 +1,29 @@
-import { strapiClient } from '../client';
+import { strapiClient } from "../client";
 
 export const casesApi = {
   getAll: async () => {
-    const response = await strapiClient.get('/cases', {
+    const response = await strapiClient.get("/cases", {
       params: {
-        populate: '*',
-      },
-    });
-    return response.data;
-  },
-
-  getAllCasesPreview: async () => {
-    const response = await strapiClient.get('/cases', {
-      params: {
-        fields: ['name', 'uid', 'overview'],
-        populate: {
-          overviewCover: {
-            fields: ['url', 'alternativeText', 'name', 'width', 'height'],
-          },
-          case: {
-            fields: ['name'],
-          },
-        },
-        sort: ['name:asc'],
+        populate: "*",
       },
     });
     return response.data;
   },
 
   getByUid: async (uid: string) => {
-    const response = await strapiClient.get('/cases', {
+    const response = await strapiClient.get("/cases", {
       params: {
-        'filters[uid][$eq]': uid,
+        "filters[uid][$eq]": uid,
         populate: {
-        caseSection: {
-          populate: '*'
+          caseSection: {
+            populate: "*",
+          },
+          overviewCover: true,
+          case: true,
+          seo: {
+            populate: "*",
+          },
         },
-        overviewCover: true,
-        case: true,
-      }
       },
     });
     return response.data;
@@ -47,7 +32,7 @@ export const casesApi = {
   getById: async (id: number) => {
     const response = await strapiClient.get(`/cases/${id}`, {
       params: {
-        populate: '*',
+        populate: "*",
       },
     });
     return response.data;
